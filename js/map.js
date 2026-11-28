@@ -1973,10 +1973,14 @@ function moveMarkerToOverlay(marker, overlayName) {
   if (marker._data) {
     marker._data.overlay = normalized;
   }
+  marker.updateDestructionFade?.(dateField.value);
 }
 
 function detachMarker(marker) {
   if (!marker) return;
+  if (marker.destructionDateListener) {
+    document.removeEventListener('mapdatechange', marker.destructionDateListener);
+  }
   if (marker._overlayLayer) {
     marker._overlayLayer.removeLayer(marker);
   } else {
@@ -2055,6 +2059,24 @@ function addMarkerToMap(data) {
   customMarker._overlayName = overlayName;
   data.overlay = overlayName;
   customMarker._data = data;
+  // Fort Mystic is the fortified Pequot village at the massacre site.
+  // The separate Misticke settlement marker on the Mystic River is unrelated.
+  if (data.name === 'Fort Mystic' && data.icon === 'forts') {
+    const destroyed = Date.parse('1637-06-05');
+    customMarker.updateDestructionFade = date => {
+      const opacity = eventFadeOpacity(date, destroyed);
+      const layer = customMarker._overlayLayer || map;
+      if (opacity === 0) {
+        layer.removeLayer(customMarker);
+      } else {
+        customMarker.setOpacity(opacity);
+        if (!layer.hasLayer(customMarker)) layer.addLayer(customMarker);
+      }
+    };
+    customMarker.destructionDateListener = event => customMarker.updateDestructionFade(event.detail);
+    document.addEventListener('mapdatechange', customMarker.destructionDateListener);
+    customMarker.updateDestructionFade(dateField.value);
+  }
   customMarker.on('contextmenu', function () {
     detachMarker(customMarker);
     customMarkers = customMarkers.filter(function (m) {
@@ -3183,6 +3205,11 @@ const pequotWarEvents = [
 for (const [start, end, point, title, detail, source = pequotWarTimeline, icon = 'battle'] of pequotWarEvents) {
   addWarEvent('Pequot War', start, end, point, title, detail, source, icon);
 }
+function eventFadeOpacity(date, endTime) {
+  const elapsedDays = (Date.parse(date) - endTime) / 86400000;
+  return Math.max(0, 1 - Math.max(0, elapsedDays) / 32);
+}
+
 function addWarEvent(war, start, end, point, title, detail, source, icon = 'battle') {
   const marker = L.marker(point, { icon: iconMap[icon], title, alt: title })
     .bindPopup('<strong>' + title + '</strong><br>' + war + ' · ' + start +
@@ -3190,14 +3217,13 @@ function addWarEvent(war, start, end, point, title, detail, source, icon = 'batt
       '</p>Approximate location. <a href="' + source + '">Historical source</a>');
   registerTimelineNews(start, title + ' — ' + detail, source);
   const endTime = Date.parse(end);
-  const fadeDays = 31;
   const updateBattle = date => {
-    const elapsedDays = (Date.parse(date) - endTime) / 86400000;
-    if (date < start || elapsedDays > fadeDays) {
+    const opacity = eventFadeOpacity(date, endTime);
+    if (date < start || opacity === 0) {
       battles.removeLayer(marker);
       return;
     }
-    marker.setOpacity(1 - Math.max(0, elapsedDays) / (fadeDays + 1));
+    marker.setOpacity(opacity);
     battles.addLayer(marker);
   };
   document.addEventListener('mapdatechange', event => updateBattle(event.detail));

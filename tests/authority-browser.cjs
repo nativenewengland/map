@@ -46,6 +46,15 @@ async function main() {
       });
       assert.equal(plymouth, visible ? 'icons/settlement-english.png' : undefined);
     }
+    for (const [day, opacity] of [['1637-06-04', 1], ['1637-06-05', 1], ['1637-06-21', 0.5], ['1637-07-07', null], ['1637-06-04', 1]]) {
+      await page.locator('#map-date').fill(day);
+      const actual = await page.evaluate(() => {
+        const marker = allMarkers.find(marker => marker._data?.name === 'Fort Mystic');
+        if (!marker) throw new Error('Fort Mystic missing from settlement data');
+        return marker._overlayLayer.hasLayer(marker) ? marker.options.opacity : null;
+      });
+      assert.equal(actual, opacity, day);
+    }
     await page.evaluate(() => map.fire('click', {latlng: map.getCenter()}));
     assert.equal(await page.locator('.authority-popup').count(), 0);
     assert.deepEqual(errors, []);
