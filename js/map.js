@@ -3161,6 +3161,12 @@ for (const site of colonialSites) {
   update(document.getElementById('map-date').value);
 }
 
+registerTimelineNews('1641', 'Hammonasset homeland • Deeds involving Weekwash and Uncas document overlapping claims along the lower Hammonasset River.', 'https://libanswers.masshist.org/reference/faq/399023');
+registerTimelineNews('1646', 'Weantinock • Around this year, records place a Weantinock community near the Housatonic trading island at present-day New Milford.', 'https://www.bia.gov/sites/default/files/media_document/079_fd.pdf');
+registerTimelineNews('1657', 'Aucocisco homeland, Casco Bay • A conveyance involving Capisic and Ammoncongan identifies Scitterygusset as a Casco Bay sagamore.', 'https://upload.wikimedia.org/wikipedia/commons/f/fa/Collections_of_the_Maine_Historical_Society_%28IA_acg3054.0001.001.umich.edu%29.pdf');
+registerTimelineNews('1694', 'Nanrantsouak (Norridgewock) homeland, upper Kennebec • Sébastien Rale arrived at an existing Abenaki community.', 'https://collections.dartmouth.edu/archive/text/occom/ctx/orgography/org0072.ocp.html');
+registerTimelineNews('1699', 'Schaghticoke homeland, Housatonic Valley • The Tribal Nation cites a description of its people in northwestern Connecticut and eastern New York.', 'https://www.schaghticoke.com/copy-of-about');
+
 const pequotWarTimeline = 'https://pequotwar.org/about/timeline/';
 const pequotWarEvents = [
   // Gregorian first and last days, followed by approximate positions on the main artwork.
