@@ -56,7 +56,44 @@ async function main() {
       assert.equal(actual, opacity, day);
     }
     await page.evaluate(() => map.fire('click', {latlng: map.getCenter()}));
+    const occupationChecks = [
+      ['Patuxet', '1620-01-17', 0.5], ['Patuxet', '1620-02-02', null],
+      ['Pocumtuck', '1665-03-09', null], ['Pocumtuck', '1676-01-01', 1],
+      ['Natick', '1675-11-08', 1], ['Natick', '1675-11-25', 0.5], ['Natick', '1675-12-11', null], ['Natick', '1676-05-01', 1],
+      ['Hassanamesit', '1676-03-01', null], ['Hassanamesit', '1698-01-01', 1],
+      ['Patuxet', '1616-01-01', 1],
+      ['Peskeomskut', '1676-06-14', 0.5], ['Peskeomskut', '1676-06-30', null],
+      ['Montaup', '1675-07-09', 1], ['Montaup', '1675-07-26', 0.5], ['Montaup', '1675-08-11', null],
+      ['Nashobah', '1676-01-08', 0.5], ['Nashobah', '1677-01-01', null],
+      ['Wamesit', '1676-02-19', 1], ['Wamesit', '1676-03-07', 0.5], ['Wamesit', '1677-01-01', null], ['Wamesit', '1684-01-01', 1],
+      ['Noank', '1665-12-31', 1], ['Noank', '1666-03-01', null],
+    ];
+    for (const [name, day, opacity] of occupationChecks) {
+      await page.locator('#map-date').fill(day);
+      const values = await page.evaluate(name => allMarkers
+        .filter(marker => marker._data?.name?.trim() === name && marker.updateDestructionFade)
+        .map(marker => (marker._overlayLayer || map).hasLayer(marker) ? marker.options.opacity : null), name);
+      assert.ok(values.length && values.every(value => value === opacity), name + ' on ' + day);
+    }
     assert.equal(await page.locator('.authority-popup').count(), 0);
+    assert.equal(await page.evaluate(() => allMarkers.filter(marker =>
+      marker._data?.name === 'Noank' && marker.updateDestructionFade).length), 1);
+    for (const [name, day, opacity] of [
+      ['Providence', '1676-04-24', 0.5], ['Providence', '1676-05-10', null], ['Providence', '1676-08-24', 1],
+      ['Brookfield, MA', '1675-10-01', null], ['Brookfield, MA', '1686-01-01', 1],
+      ['Groton, MA', '1676-04-02', null], ['Groton, MA', '1678-01-01', 1],
+      ['Mendon, MA', '1676-05-03', null], ['Mendon, MA', '1680-01-01', 1],
+      ['Middleborough, MA', '1675-10-01', null], ['Middleborough, MA', '1677-07-07', 1],
+      ['Deerfield, MA', '1675-11-01', null], ['Deerfield, MA', '1682-01-01', 1],
+      ['Lancaster, MA', '1676-04-01', null], ['Lancaster, MA', '1681-01-01', 1],
+      ['Northfield, MA', '1676-01-01', null], ['Northfield, MA', '1683-01-01', 1],
+      ['Northfield, MA', '1700-12-31', null], ['Northfield, MA', '1675-08-31', 1],
+    ]) {
+      await page.locator('#map-date').fill(day);
+      const actual = await page.evaluate(name => Settlements.getLayers()
+        .find(marker => marker.options.title === name)?.options.opacity ?? null, name);
+      assert.equal(actual, opacity, name + ' on ' + day);
+    }
     assert.deepEqual(errors, []);
     console.log('Settlement marker and map overlay checks passed.');
   } finally {

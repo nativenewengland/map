@@ -2031,6 +2031,27 @@ function detachTextLabel(labelMarker) {
   labelMarker._overlayName = '';
 }
 
+// Month-only evidence uses the start of the month. Year ranges use the
+// following January for an end attested only by the end of the year.
+const villageOccupationBreaks = {
+  'Fort Mystic': {icon: 'forts', fadeFrom: '1637-06-05'},
+  Patuxet: {icon: 'settlement', fadeFrom: '1620-01-01'}, // Epidemic of 1616–1619.
+  Pocumtuck: {icon: 'capital', fadeFrom: '1665-02-01', returnFrom: '1676-01-01'},
+  // Gookin dates the Natick embarkation to October 30 Old Style and
+  // places the news of Hassanamesit’s displacement in early November Old Style.
+  Natick: {icon: 'settlement', fadeFrom: '1675-11-09', returnFrom: '1676-05-01'},
+  Hassanamesit: {icon: 'settlement', fadeFrom: '1675-11-11', returnFrom: '1698-01-01'},
+  Peskeomskut: {icon: 'settlement', fadeFrom: '1676-05-29'},
+  // Metacom’s party had withdrawn to Pocasset by June 30 Old Style.
+  Montaup: {icon: 'settlement', fadeFrom: '1675-07-10'},
+  // The visit documented Nashobah residents already in Concord.
+  Nashobah: {icon: 'settlement', fadeFrom: '1675-12-23'},
+  // Gookin places the second flight a few days after the February 5 O.S. petition.
+  Wamesit: {icon: 'settlement', fadeFrom: '1676-02-20', returnFrom: '1684-01-01'},
+  // Morgan's Point locality. Other Noank markers have separate occupation histories.
+  Noank: {icon: 'settlement', fadeFrom: '1666-01-01', point: [-60.29429873400916, -4.042968750000001]},
+};
+
 function addMarkerToMap(data) {
   var icon = iconMap[data.icon] || WigwamIcon;
   if (data.subheader === undefined || data.subheader === null) {
@@ -2059,12 +2080,12 @@ function addMarkerToMap(data) {
   customMarker._overlayName = overlayName;
   data.overlay = overlayName;
   customMarker._data = data;
-  // Fort Mystic is the fortified Pequot village at the massacre site.
-  // The separate Misticke settlement marker on the Mystic River is unrelated.
-  if (data.name === 'Fort Mystic' && data.icon === 'forts') {
-    const destroyed = Date.parse('1637-06-05');
+  const occupationBreak = villageOccupationBreaks[data.name?.trim()];
+  const site = occupationBreak?.point;
+  if (occupationBreak?.icon === data.icon && (!site || (site[0] === data.lat && site[1] === data.lng))) {
+    const fadeStart = Date.parse(occupationBreak.fadeFrom);
     customMarker.updateDestructionFade = date => {
-      const opacity = eventFadeOpacity(date, destroyed);
+      const opacity = occupationFadeOpacity(date, fadeStart, occupationBreak.returnFrom);
       const layer = customMarker._overlayLayer || map;
       if (opacity === 0) {
         layer.removeLayer(customMarker);
@@ -3168,6 +3189,23 @@ for (const [town, state, year, point, event, source = state, country = 'english'
   });
 }
 
+// Gregorian dates. Month and year boundaries represent the precision of the record.
+const englishSettlementBreaks = {
+  Providence: [{fadeFrom: '1676-04-08', returnFrom: '1676-08-24'}],
+  'Brookfield, MA': [{fadeFrom: '1675-08-01', returnFrom: '1686-01-01'}],
+  'Deerfield, MA': [{fadeFrom: '1675-09-01', returnFrom: '1682-01-01'}],
+  'Groton, MA': [{fadeFrom: '1676-03-01', returnFrom: '1678-01-01'}],
+  'Lancaster, MA': [{fadeFrom: '1676-02-01', returnFrom: '1681-01-01'}],
+  // Use the documented rebuilding milestone where accounts differ on first returns.
+  'Mendon, MA': [{fadeFrom: '1676-04-01', returnFrom: '1680-01-01'}],
+  'Middleborough, MA': [{fadeFrom: '1675-08-01', returnFrom: '1677-07-07'}],
+  'Northfield, MA': [
+    {fadeFrom: '1675-09-01', returnFrom: '1683-01-01'},
+    // Accounts place the second withdrawal between 1688 and 1690.
+    {fadeFrom: '1690-01-01'},
+  ],
+};
+
 for (const site of colonialSites) {
   registerTimelineNews(site.from, site.name + ' — ' + site.detail, site.source);
   const icon = iconMap['settlement-' + site.country] || iconMap.settlement;
@@ -3175,9 +3213,15 @@ for (const site of colonialSites) {
     .bindPopup('<strong>' + site.name + '</strong><br>' + site.detail + ' <a href="' + site.source + '">Source</a>');
   marker._baseIconOptions = icon.options;
   allMarkers.push(marker);
+  const breaks = site.country === 'english'
+    ? (englishSettlementBreaks[site.name] || []).map(period => ({
+        fadeStart: Date.parse(period.fadeFrom), returnFrom: period.returnFrom,
+      }))
+    : [];
   const update = date => {
-    const visible = date.slice(0, site.from.length) >= site.from;
-    if (site.until && date >= site.until) { Settlements.removeLayer(marker); return; }
+    const opacity = Math.min(1, ...breaks.map(period => occupationFadeOpacity(date, period.fadeStart, period.returnFrom)));
+    const visible = opacity > 0 && date.slice(0, site.from.length) >= site.from && (!site.until || date < site.until);
+    if (visible) marker.setOpacity(opacity);
     if (visible && !Settlements.hasLayer(marker)) Settlements.addLayer(marker);
     if (!visible && Settlements.hasLayer(marker)) Settlements.removeLayer(marker);
   };
@@ -3205,6 +3249,10 @@ const pequotWarEvents = [
 for (const [start, end, point, title, detail, source = pequotWarTimeline, icon = 'battle'] of pequotWarEvents) {
   addWarEvent('Pequot War', start, end, point, title, detail, source, icon);
 }
+function occupationFadeOpacity(date, fadeStart, returnFrom) {
+  return returnFrom && date >= returnFrom ? 1 : eventFadeOpacity(date, fadeStart);
+}
+
 function eventFadeOpacity(date, endTime) {
   const elapsedDays = (Date.parse(date) - endTime) / 86400000;
   return Math.max(0, 1 - Math.max(0, elapsedDays) / 32);
