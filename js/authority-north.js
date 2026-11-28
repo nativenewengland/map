@@ -49,7 +49,7 @@
   const ipswich = [6158,2666];
   const wamesit = [5268,2789];
   const pocumtuck = [2966,2972];
-  const deerfield = [2982,2986];
+  const deerfieldVillage = [[2972,2972],[2985,2968],[2995,2979],[2993,2996],[2982,3005],[2973,2999]];
   const natick = [5131,3602];
   const hassan = [4600,3850];
   const ponkapoag = [5565,3810];
@@ -93,9 +93,9 @@
   add(bay,'1600','1665-02','Pocumtuck at the Deerfield River','indigenous','Pocumtuck settlements, planting grounds and a fortified place are documented along the river. The symbol denotes the artwork’s Pocumtuck locality. No surveyed outer edge or exact fort site is established.',source.deerfield,pocumtuck);
   add(bay,'1665-02','1667','Pocumtuck after the attack on their fort','contested','Historic Deerfield?s narrative dates the attack to early February 1665. Its timeline labels the attack 1664. Survivors moved among neighboring communities and continued using the valley.',source.deerfield,pocumtuck);
   add(bay,'1667','1675','Pocumtuck retained use at Deerfield','indigenous','The first land agreement expressly retained hunting, fishing and gathering rights. English surveys and town incorporation followed. The retained rights had no surveyed boundary in the evidence used here.',source.deerfield,pocumtuck);
-  add(bay,'1673','1675-09','Town of Deerfield','english','The 1673 charter established a town where English households had begun settling in 1669. The site is approximate along the Deerfield River.',source.deerfield,deerfield);
+  add(bay,'1673','1675-09','Town of Deerfield','english','The 1673 charter established a town where English households had begun settling in 1669. The outline approximates the occupied village along the Deerfield River.',source.deerfield,deerfieldVillage);
   add(bay,'1675-09','1682','Pocumtuck reoccupation at Deerfield','contested','Allied Native forces drove the English from the town in September 1675. Pocumtuck people planted the fields again in 1676. Wartime violence and dispersal leave the distribution of authority unresolved.',source.reoccupation,pocumtuck);
-  add(bay,'1682',null,'Resettled town of Deerfield','english','English settlers reoccupied the town site in 1682. Its persistence establishes local administration. The source describes continuing Indigenous ties and conflict in the wider valley.',source.reoccupation,deerfield);
+  add(bay,'1682',null,'Resettled town of Deerfield','english','English settlers reoccupied the town site in 1682. The outline approximates the reoccupied village. The source describes continuing Indigenous ties and conflict in the wider valley.',source.reoccupation,deerfieldVillage);
   add(bay,'1686','1689-04-28','Dominion government in Boston','english','The Crown replaced the charter government with royal officials. The seat of the administration was Boston. Local territorial changes need town-level evidence.',source.archives,boston);
   add(bay,'1689-04-28','1692-05-26','Provisional Massachusetts government','english','The overthrow of Andros in Boston restored a provisional government. It operated until the new charter arrived.',source.archives,boston);
   add(bay,'1692-05-26',null,'Province of Massachusetts Bay','english','William Phips took the oath and the charter was read publicly in Boston on May 16 Old Style, May 26 Gregorian.', 'https://www.colonialsociety.org/node/350',boston);
@@ -207,6 +207,60 @@
     'The original village lots followed High and East streets, Wigwam Brook and the Charles River loop. This outline approximates the occupied core as shown by the lot reconstruction and the state survey. The large Dedham grant included lands much farther south and west, with settlements that developed at different times.',
     'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/ded.pdf',
     [[5318,3563],[5342,3557],[5362,3565],[5373,3578],[5364,3597],[5342,3601],[5322,3591]]);
+  add(bay,'1629',null,'Salem • North and South River town core','english',
+    'The first meetinghouse dates to 1629. The original layout occupied the peninsula between the North and South rivers. This outline follows the illustrated peninsula near the meetinghouse and early house lots. Outlying farms and later towns had distinct limits.',
+    'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/sal.pdf',
+    [[5918,2967],[5932,2954],[5963,2955],[5972,2965],[5962,2973],[5949,2978],[5940,2987],[5928,2981]]);
+  add(bay,'1630',null,'Charlestown • Town Hill and harbor settlement','english',
+    'The Massachusetts Historical Commission locates the seventeenth-century town grid and Great House at Town Hill, near City Square on the Mishawum peninsula. The outline covers the original village vicinity between the rivers. Inland town lands and later filled shoreline are outside this footprint.',
+    'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/bos.pdf',
+    [[5568,3346],[5581,3341],[5594,3348],[5606,3361],[5594,3373],[5581,3369],[5567,3358]]);
+  add(bay,'1634',null,'Ipswich • Meetinghouse Green and river village','english',
+    'The incorporated town developed a village at Meetinghouse Green and along the river, with early lots following the High Street and North Main corridors. This outline is limited to the village vicinity. Ipswich administered lands elsewhere and Masconomet retained a distinct Indigenous authority.',
+    'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/ips.pdf',
+    [[6144,2653],[6160,2651],[6173,2660],[6176,2671],[6164,2681],[6150,2678],[6140,2666]]);
+  add(bay,'1635-09-28',null,'Hingham • Town Street and Broad Cove lots','english',
+    'The house lots drawn September 18 Old Style lay along Town Street and extended toward Broad Cove Lane. The town’s harbor history and early lot map place this occupied strip at the head of the inner harbor. The polygon approximates that strip on the artwork.',
+    'https://www.hingham-ma.gov/839/History-of-Hingham-Harbor',
+    [[5899,3647],[5905,3638],[5929,3640],[5935,3649],[5922,3659],[5904,3657]]);
+  add(bay,'1633',null,'Dorchester • Allen’s Plain and Savin Hill','english',
+    'The original village ran from the first meetinghouse on Allen’s Plain toward Savin Hill. The survey documents estates on the hill by 1633. The ribbon approximates the early house corridor and ends at the illustrated shore.',
+    'https://www.cityofboston.gov/Images_Documents/Guide%20to%20the%20Town%20of%20Dorchester%20records_tcm3-30011.pdf',
+    [[5562,3545],[5577,3543],[5594,3550],[5604,3564],[5594,3574],[5577,3569],[5565,3559]]);
+  add(bay,'1632',null,'Roxbury • meetinghouse village and Fort Hill','english',
+    'The survey locates the early meetinghouse at Eliot Square, the defensive site at Fort Hill and nearby houses above Boston Neck. The polygon represents the occupied ridge around the meetinghouse and fort. The later farms and outlying town lands extend beyond it.',
+    'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/bos.pdf',
+    [[5516,3495],[5531,3493],[5542,3502],[5544,3515],[5530,3526],[5515,3519]]);
+  add(bay,'1633',null,'Scituate • palisaded Kent Street settlement','english',
+    'The state survey records nine palisaded houses along Kent Street at the harbor in 1633. The outline approximates the narrow house-lot corridor near the existing Scituate locality. It covers the original village and leaves the later North River shipyards and township limits open.',
+    'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/sci.pdf',
+    [[6157,3805],[6169,3802],[6180,3814],[6177,3830],[6168,3837],[6160,3826]]);
+  add(bay,'1636',null,'Weymouth • North Weymouth settlement','english',
+    'The state survey locates the early settlement around North and Sea streets at the head of the harbor between the Fore and Back rivers. The 1630s town incorporated a much larger area. This schematic polygon represents the northern settlement core.',
+    'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/wey.pdf',
+    [[5823,3676],[5834,3675],[5848,3682],[5858,3694],[5849,3703],[5831,3699],[5825,3691]]);
+  // Generalized deed extents use the river frontage and approximate inland
+  // distances on the artwork. Dashes signal the limits of that reconstruction.
+  add(bay,'1653-09',null,'Nonotuck west-bank deed • Northampton','deed-extent',
+    'Seven Nonotuck signatories conveyed land from Saukwonk below the Manhan to Masquomp near Capawonk, approximately nine miles west from the river. The outer line and brook mouths are schematic. Pynchon owed sixteen acres of plowed land on the east bank and the deed allowed another spring of planting on the west. The extent depicts the deed and its reservations.',
+    'https://historicnorthampton.org/topic/native-histories/nonotuck-to-northampton-recovering-indigenous-stories/',
+    [[2672,3370],[2990,3378],[2990,3420],[3010,3458],[2990,3480],[2974,3520],[2956,3554],[2965,3595],[2647,3591]]);
+  add(bay,'1658-12-25',null,'Nolwotogg east-bank deed • Hadley','deed-extent',
+    'The deed describes land between Fort River and Mohawk Brook, from the Connecticut east about nine to ten miles. The mouths and back line are generalized on the artwork. The signatories retained a cornfield and rights to fish, hunt, trap, camp and take firewood.',
+    'https://www.digitalamherst.org/exhibits/show/before1759/indiandeeds',
+    [[3011,3180],[3335,3175],[3340,3432],[3001,3420],[2989,3380],[2993,3340],[3000,3308],[3013,3280],[3004,3240]]);
+  add(bay,'1660-07-10',null,'Cappowoungonuck to Mincomonk deed • Hatfield','deed-extent',
+    'Umpanchala conveyed west-bank land above Northampton from the Mill River vicinity to Mincomonk, running nine miles west. The marked trees and exact northern river point are unresolved. The schematic deed extent includes reserved planting land and continued hunting, fishing, camping and wood gathering.',
+    'https://www.emergingamerica.org/media/source-deed-hadley-1660.pdf',
+    [[2681,3177],[2999,3190],[3001,3240],[3010,3280],[2993,3320],[2987,3359],[2990,3378],[2672,3370]]);
+  add(bay,'1665',null,'Dedham proprietors’ initial grant • Deerfield','deed-extent',
+    'Massachusetts allotted 8,000 acres to the Dedham proprietors and Joshua Fisher surveyed the first tract in the mid-1660s. This schematic footprint locates that original allotment at the Deerfield River floodplain and uses the recorded acreage for scale. Chauk and other Pocumtuck landholders signed separate deeds from 1667. Chauk retained hunting, fishing and gathering. The outline leaves later additions and individual reserves unresolved.',
+    source.reoccupation,
+    [[2868,2915],[3023,2912],[3044,2966],[3034,3015],[2959,3030],[2872,3010]]);
+  add(bay,'1670-04-24',null,'Westfield • surveyed Woronoco township','english',
+    'The Springfield committee’s return of April 14 Old Style lays out a five-mile northern line between East and West mountains, a nine-mile south-southwest course and a four-mile southern line. The outline estimates the ridge and the lost tree monuments using the Woronoco valley as the anchor. Alquat’s 1669 conveyance and the subsequent reserved-meadow agreement cover particular land and rights within this jurisdiction.',
+    'https://upload.wikimedia.org/wikipedia/commons/6/60/Books_from_the_Library_of_Congress_%28IA_westfieldjubilee00westm%29.pdf',
+    [[2494,3749],[2674,3749],[2550,4048],[2406,4048],[2447,3886]]);
   window.authorityRecords.push(...records);
 }
 
