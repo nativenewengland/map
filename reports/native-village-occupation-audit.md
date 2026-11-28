@@ -2,7 +2,7 @@
 
 The inventory covers all **552** main-map marker records with settlement, wigwam, capital or fort symbols. These are candidate sites and include repeated labels, outlying homes, forts and generic points. The coordinates are in the map artwork’s coordinate system. A cutoff applies to a site, with separate evidence needed for the community’s continued history.
 
-**342** rows need site identification. **189** additional rows lack a checked end date in this pass. **21** rows link by name to the evidence notes below. A name match alone does not confirm location.
+**342** rows need site identification. **188** additional rows lack a checked end date in this pass. **22** rows link by name to the evidence notes below. A name match alone does not confirm location.
 
 ## Evidence by site
 
@@ -11,6 +11,7 @@ The inventory covers all **552** main-map marker records with settlement, wigwam
 | Fort Mystic | Destroyed | 1637-06-05 | Fortified Pequot village burned. Existing fade. [Source](https://pequotwar.org/wp-content/uploads/2011/05/MPMRC_-NPS_ABPP_PublicReportMistickFort.pdf) |
 | Montaup | Wartime withdrawal | By 1675-07-10 | Metacom and his followers had withdrawn to Pocasset by June 30 Old Style. The marker fades on the Gregorian equivalent. Metacom died near Mount Hope in August 1676. [Colonial Society of Massachusetts](https://www.colonialsociety.org/node/1864) |
 | Wampanucket | Village attested, end unresolved | Reported before 1675 | Also Wapanucket or Wampanacket. The regional survey places it by Assawompset Pond. The tribal map identifies a prewar village. The sources leave the end of occupation unresolved. [Wampanoag map and key](https://americanindian.si.edu/nk360/Thanksgiving/assets/Original%20Wampanoag%20Territory%20Map%20and%20Key_JLDB_2012-2.pdf) · [Massachusetts regional survey](https://www.sec.state.ma.us/divisions/mhc/preservation/survey/regional-reports/archives/SoutheasternMA.pdf) |
+| Meeshawn | Congregation attested, end unresolved | 1674 | Bourne reports Meeshawn near the head of Cape Cod and counts it jointly with Punonakanit. The 1654 land transaction predates that account. No site-specific abandonment date is established. [Massachusetts Historical Commission](https://www.sec.state.ma.us/divisions/mhc/preservation/survey/regional-reports/archives/capeandislands.pdf) · [National Park Service exhibit](https://paperzz.com/doc/8499570/nps-ug-we-grid-36x24---friends-of-the-cape-cod-national-s...) |
 | Patuxet | Depopulation | 1616–1619 | Epidemic. The existing fade uses January 1620 as a display date. [Source](https://plimoth.org/yath/unit-1/arrival-of-samoset-excerpt-from-mourts-relation) |
 | Pocumtuck | Fort destroyed, later planting | Early 1665; 1676 | The existing capital marker covers a broader community. The 1676 planting documents renewed activity near Deerfield. [Source](https://www.historic-deerfield.org/wp-content/uploads/2025/03/HD-Magazine-350-issue.pdf) |
 | Natick | Forced removal and return | 1675–1676 | Fade from November 9, 1675 Gregorian, the date of embarkation. Release from Deer Island in May 1676 marks the start of the return period. [Source](https://www.nps.gov/places/deer-island.htm) |
@@ -20,7 +21,7 @@ The inventory covers all **552** main-map marker records with settlement, wigwam
 | Nashoba Fort | Related site, end unresolved | 1675–1676 context | Nashobah’s forced removal does not date the end of occupation of the specific fort marker. [Source](https://www.colonialsociety.org/node/1028) |
 | Wamesit | Wartime flight, documented return | 1675–1676; back by 1684 | The marker fades from February 20, 1676 as an estimate for flight shortly after the February 15 Gregorian petition and returns in 1684. A later conveyance in 1686 supplies a land transaction. Pennacook presence persisted along the Merrimack. [Source](https://www.colonialsociety.org/node/1028) |
 | Noank | Relocation | 1666 | Cassacinamon’s community moved from Morgan’s Point to Mashantucket. Only the marker nearest the registered Pequot locality at Noank fades in 1666. The other Noank points have unresolved end dates. [Source](https://www.mptn-nsn.gov/history/) |
-| Namasachet | Relocation within locality and wartime destruction | Mid-1600s; 1675–1676 | Tispaquin’s followers moved from Muttock to Betty’s Neck. The war destroyed many Native dwellings. The broader Nemasket marker needs a site match before any fade. [Source](https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/mid.pdf) |
+| Namasachet | Relocation within locality and wartime destruction | Mid-1600s; 1675–1676 | The marker is identified only as Nemasket. Tispaquin and his followers left the original Muttock settlement by the mid-seventeenth century. Many local Native dwellings were destroyed in the war. A 1689 account records 20 Native houses across Assawompsett and Quittab, which the survey tentatively identifies as Nemasket. The exact Muttock departure date and its match to this marker remain unresolved. [Source](https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/mid.pdf) |
 | Fort Corchaug | Site attested, end unresolved | 17th century | The site nomination documents a fortified settlement. The listed significant year 1661 does not establish the last occupation. [Source](https://npgallery.nps.gov/AssetDetail/NRIS/74001308) |
 | Fort Shamtok | Continuing tribal use | No cutoff established | Fort Shantok is the Mohegan fortified village associated with Uncas. Tribal history documents continued connections to the site. [Source](https://www.mohegan.nsn.us/about/our-tribal-history/historical-sites/fort-shantok) |
 | Mashpee | Continuity through timeline | 1665 deed and later confirmation | The communal deed records persistent Indigenous landholding. It cannot supply an end date for individual houses. [Source](https://mashpeewampanoagtribe-nsn.gov/timeline) |
@@ -259,7 +260,7 @@ Row numbers count the CSV header as row 1. Repeated names are listed individuall
 | 559 | Mattapusit | settlement | -33.7404408514939, 55.65639136357758 | End date unverified |  |
 | 574 | Mattatuck | settlement | -45.3830193, -83.9575195 | End date unverified |  |
 | 606 | Mayawaug | settlement | -5.8346162, -48.6694336 | End date unverified |  |
-| 4 | Meeshawn | settlement | -0.48337991318247436, 135.2636894644682 | End date unverified |  |
+| 4 | Meeshawn | settlement | -0.48337991318247436, 135.2636894644682 | Congregation attested, end unresolved | 1674 |
 | 154 | Menameset | settlement | 27.352252938063845, -14.611816406250002 | End date unverified |  |
 | 217 | Menunketuck | settlement | -62.92495331310624, -54.512344055454875 | End date unverified |  |
 | 125 | Meshapock | settlement | -48.19538740833338, -91.23046875 | End date unverified |  |
