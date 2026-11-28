@@ -12,6 +12,29 @@ async function main() {
     assert.equal(await page.locator('.authority-panel, .authority-shape').count(), 0);
     assert.equal(await page.locator('.leaflet-control-layers').getByText('Political authority at selected date').count(), 0);
 
+    const periods = [
+      ['1664-09-07', 'New Amsterdam • walled town', '#c15c0a'],
+      ['1664-09-08', 'New York • lower town', '#b32932'],
+      ['1665-03-09', 'New York • lower town', '#b32932'],
+      ['1673-08-09', 'New Orange • lower town', '#c15c0a'],
+      ['1674-11-10', 'City of New York • English administration restored', '#b32932'],
+      ['1664-09-07', 'New Amsterdam • walled town', '#c15c0a'],
+    ];
+    for (const [day, name, color] of periods) {
+      await page.locator('#map-date').fill(day);
+      const result = await page.evaluate(name => {
+        const layers = territoryMarkersLayer.getLayers();
+        const colony = layers.find(layer => layer._data?.name === name);
+        const homeland = layers.find(layer => layer instanceof L.Polygon && !layer._data.dated);
+        return {
+          color: colony?.options.fillColor,
+          sharedRenderer: !!colony && colony.options.renderer === homeland?.options.renderer,
+          visible: !!colony && map.hasLayer(colony),
+        };
+      }, name);
+      assert.deepEqual(result, {color, sharedRenderer: true, visible: true}, day);
+    }
+
     for (const [day, visible] of [['1621-01-03', false], ['1621-01-04', true], ['1621-01-03', false]]) {
       await page.locator('#map-date').fill(day);
       const plymouth = await page.evaluate(() => {

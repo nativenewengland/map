@@ -1188,7 +1188,7 @@ var overlays = {
   Battles: battles,
   'Settlement sites (mixed dates)': Settlements,
   'Historical labels and sites (mixed dates)': referencePlaces,
-  'Historical homeland sketches (mixed dates)': territoryMarkersLayer,
+  'Territories': territoryMarkersLayer,
   'Glastonbury (1600)': glastonburyOverlay,
 };
 
@@ -1831,7 +1831,7 @@ function setPolygonPopup(poly) {
     '<b>' +
     (data.name || '') +
     '</b>' +
-    (data.overlay === 'Territories' ? '<br><em>Historical reference sketch (independent of the selected date).</em>' : '') +
+    (data.overlay === 'Territories' && !data.dated ? '<br><em>Historical reference sketch (independent of the selected date).</em>' : '') +
     (data.description ? '<br>' + data.description : '');
   if (isCustom) {
     html += '<br><a href="#" class="polygon-edit-link">Edit</a>';
@@ -1912,7 +1912,8 @@ function addPolygonToMap(data) {
     data.style || {}
   );
   var layer = getOverlayLayer(data.overlay) || territoriesLayer;
-  var poly = L.polygon(data.coords, Object.assign(opts, { renderer: territoryRenderer, bubblingMouseEvents:false })).addTo(layer);
+  var poly = L.polygon(data.coords, Object.assign(opts, { renderer: territoryRenderer, bubblingMouseEvents:false }));
+  if (!data.dated) poly.addTo(layer);
   if (data.overlay === 'Planting Grounds') {
     var icon = document.createElement('img');
     icon.src = AgricultureIcon.options.iconUrl;
@@ -1926,6 +1927,7 @@ function addPolygonToMap(data) {
   }
   poly._data = data;
   setPolygonPopup(poly);
+  if (data.dated) return poly;
   poly.on('contextmenu', function () {
     layer.removeLayer(poly);
     customPolygons = customPolygons.filter(function (p) {
