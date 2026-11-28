@@ -35,13 +35,14 @@
   function dutch(id, page, from, grantee, tract, place, extent, boundary, kind = 'patent', authority = (from >= '1647-05-11' ? 'Petrus Stuyvesant and the New Netherland council' : 'Willem Kieft and the New Netherland council'), until = null) {
     const [region, location, point] = places[place];
     const citation = 'NYSA A1880, ' + id + '. C. T. Gehring, Land Papers, p. ' + page + '.';
+    const ring = place === 'pagganck' ? pagganckShore : id === 'GG 6' ? statenIslandGrantRing : null;
     const detail = authority + ' • ' + kind + ' to ' + grantee + '. ' + boundary +
       (extent ? ' Recorded extent: ' + extent + '.' : '') +
-      (place === 'pagganck' ? '' : point ? ' The point marks ' + location + ' at locality scale. Parcel corners are unresolved.' : ' The record does not securely place the tract on this sheet.') + ' ' + citation;
+      (ring ? '' : point ? ' The point marks ' + location + ' at locality scale. Parcel corners are unresolved.' : ' The record does not securely place the tract on this sheet.') + ' ' + citation;
     const record = {region, from, until, name:tract + ' • ' + grantee, status:'claim',
       detail, url:landPapers + '#page=' + (page + 12), authority, grantee, tract,
       location, acreage:extent, boundary, instrument:kind, citation};
-    if (place === 'pagganck') record.ring = pagganckShore;
+    if (ring) record.ring = ring;
     else if (point) record.point = point;
     window.authorityRecords.push(record);
   }

@@ -427,8 +427,8 @@
     'Tribal leaders reserved about 25 square miles by deed. Mashpee maintained its own government within a praying town. The acreage and place are documented, but the deed lines are not registered on this artwork.',mashpee);
   add(ply,'1685',null,'indigenous','Mashpee lands confirmed by Plymouth court',[6667,5043],
     'Plymouth confirmed the earlier deed in 1685. The land remained in Wampanoag hands under local governance.',mashpee);
-  add(ply,'1652','1664-06-18','claim','Dartmouth proprietors’ purchase',null,
-    'Wampanoag leaders conveyed land at Buzzards Bay to Plymouth purchasers. The 1652 deed preceded the establishment of town government.',dartmouth);
+  add(ply,'1652','1664-06-18','claim','Dartmouth proprietors’ purchase',dartmouthBounds,
+    'Wampanoag leaders conveyed land at Buzzards Bay to Plymouth purchasers in 1652. The polygon approximates the purchase district around Acushnet, Sconticut, Ponagansett and Coaksett using the later town footprint. The inland deed lines were clarified in 1664 and are schematic here.',dartmouth);
   add(ply,'1664-06-18','1675-07','english','Old Dartmouth under Plymouth Colony',dartmouthBounds,
     'The Plymouth court recognized Dartmouth as a town on June 8 Old Style. The envelope covers the named Acushnet, Sconticut, Ponagansett and Coaksett areas. Its inland lines are schematic. Wampanoag people continued to live here.',dartmouth);
   add(ply,'1675-07','1678-06-30','contested','Dartmouth during war and rebuilding',dartmouthBounds,

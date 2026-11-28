@@ -11,7 +11,7 @@
   const bayRecords = 'https://hamptonnh.gov/Archive/ViewFile/Item/702';
   function add(region, from, name, point, detail, url, until = null) {
     const record = { region, from, until, name, status: 'claim', detail, url };
-    if (point) record.point = point;
+    if (point) record[Array.isArray(point[0]) ? 'ring' : 'point'] = point;
     window.authorityRecords.push(record);
   }
 
@@ -327,8 +327,9 @@
   const westDeed = 'https://www.gutenberg.org/files/70447/70447-h/70447-h.htm';
   add(ply,'1659-06-30','Nickanoose and Nanahuma’s West End plains deed',westEnd,
     'Nickanoose and Nanahuma conveyed an interest in Nantucket’s western plain to Thomas Mayhew, June 20 Old Style. Their drawing shows Long Pond, fields and an inlet subsequently altered by erosion. Identifications differ over how much land west of Hummock Pond the deed covered. The point marks Acamy. Nantucket County Deeds 4:93 and 6:6.',westDeed);
-  add(ply,'1659-07-12','Mayhew’s Nantucket patent rights to nine purchasers',[7310,5867],
-    'Thomas Mayhew transferred his English patent interest to Tristram Coffin and eight co-purchasers on July 2 Old Style. He retained a twentieth share and a choice of Masquetuck or Nashayte neck. Their agreements with Wampanoag landholders followed separately. The point marks the early proprietors’ settlement. Nantucket deed to the Nine Purchasers, transcribed in Douglas-Lithgow, Nantucket, pp. 70–72.',islandHistory);
+  const nantucketPatentRing = [[7100,5887],[7140,5830],[7400,5590],[7450,5600],[7500,5600],[7630,5810],[7650,6010],[7200,6020],[7090,5920]];
+  add(ply,'1659-07-12','Mayhew’s Nantucket patent rights to nine purchasers',nantucketPatentRing,
+    'Thomas Mayhew transferred his English patent interest to Tristram Coffin and eight co-purchasers on July 2 Old Style. The polygon shows the geographic scope of the English island patent interest. Mayhew retained a twentieth share and a choice of Masquetuck or Nashayte neck. The purchasers made separate agreements with Wampanoag landholders. Nantucket deed to the Nine Purchasers, transcribed in Douglas-Lithgow, Nantucket, pp. 70–72.',islandHistory,'1687-07-07');
   window.authorityRecords.push({region:ply,from:'1659-10-20',until:null,status:'claim',
     name:'Tuckernuck patent interest (Tuckannuckett)',
     ring:[[6942,5800],[6970,5800],[7005,5826],[7046,5817],[7103,5823],[7110,5857],[7094,5887],[7076,5887],[7042,5868],[6980,5843],[6940,5812]],
@@ -405,7 +406,7 @@
     'Governor Thomas Dongan confirmed previous purchases to John Gardner and James Coffin for the other freeholders on June 5 Old Style. The point locates Sherburne. The patent incorporated prior purchases without surveying each parcel. Nantucket committee report, p. 4.',madaket,'1687-07-07');
   window.authorityRecords.push({region:ply,from:'1687-07-07',until:null,status:'claim',
     name:'Dongan patent to the trustees of Sherburne (Nantucket)',
-    ring:[[7100,5887],[7140,5830],[7400,5590],[7450,5600],[7500,5600],[7630,5810],[7650,6010],[7200,6020],[7090,5920]],
+    ring:nantucketPatentRing,
     detail:'Governor Thomas Dongan granted the trustees John Gardner, James Coffin, William Geyer, Nathaniel Barnard, Stephen Hussey and John Macy corporate rights on June 27 Old Style. Silver and gold mines were excepted. The outline follows the island covered by the English claim. On land still held by Indigenous proprietors, the trustees held an exclusive right to purchase. Nantucket committee report, pp. 4–5, quoting the parchment.',url:madaket});
   add(ply,'1679','East Polpis deeds to Edward Cartwright',polpis,
     'Watt, Wawinet and Sesapana Will conveyed land near Watt’s Run to Edward Cartwright in instruments dated between 1676 and 1679. The entry appears at the end of the documented interval. The point locates the Polpis vicinity. The individual dates and lot lines need the register images. Nantucket County Deeds 2:29–30.',nantucketDeeds);

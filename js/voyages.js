@@ -698,6 +698,49 @@ leg('Unnamed Dutch ship — Virginia corn delivery', [
 const rebeckaTrack = [[23,95],[8,147],[-26,164],[-48,161],[-67,151],[-68,100],[-64,60],[-58,44]];
 const littleJamesTradeTrack = [...plymouthHarborExit,
   [8,147],[-26,164],[-48,161],[-50.5,160],[-67,151],[-68,100],[-64,60],[-58,44]];
+const winslowVoyageAccount = 'https://www.gutenberg.org/ebooks/66332';
+const wessagussetApproach = [[-9,112],[18,114],arrivalPorts.Nantasket];
+const wessagussetOffshore = [24,77];
+const mattachiestApproach = [[-9,112],[-19,140]];
+const mattachiestOffshore = [-31,130];
+
+leg('Charity - 1622 departure for Virginia', [
+  ['1622-07-16', patuxet, 'Winslow records that the Charity left Weston’s settlers at Plymouth and continued with passengers bound for Virginia. Departure day estimated.'],
+  ['1622-07-22', [-86,95], 'Illustrative southbound passage to the map edge. The voyage continued to Virginia.',
+    [...littleJamesTradeTrack.slice(0,9)]],
+], winslowVoyageAccount, 'Edward Winslow, Good Newes from New England', false, false);
+
+leg('Myles Standish - Mattachiest corn voyage', [
+  ['1623-02-22', patuxet, 'Estimated winter departure in a shallop to obtain corn.'],
+  ['1623-02-24', mattachiestOffshore, 'Winslow says the vessel froze in at Mattachiest on its first night. The marker places the stop off the Barnstable–Yarmouth shore; the exact anchorage and day are uncertain.', mattachiestApproach],
+  ['1623-02-25', mattachiestOffshore, 'Illustrative harbor stay during the cold weather.'],
+  ['1623-02-27', patuxet, 'Estimated return to Plymouth.', [...mattachiestApproach].reverse()],
+], winslowVoyageAccount, 'Edward Winslow, Good Newes from New England', false, false);
+
+leg('Myles Standish - 1623 voyage to Wessagusset', [
+  ['1623-04-04', patuxet, 'Standish took eight men by boat to Wessagusset. March 25 Old Style is April 4 on this timeline.'],
+  ['1623-04-06', wessagussetOffshore, 'Estimated arrival off Wessagusset. The expedition led to the killing of several Indigenous men, including Wituwamat and Pecksuot.', wessagussetApproach],
+  ['1623-04-11', patuxet, 'Estimated return to Plymouth.', [...wessagussetApproach].reverse()],
+], winslowVoyageAccount, 'Edward Winslow, Good Newes from New England', false, false);
+
+leg('Robert Gorges - 1623 storm diversion to Plymouth', [
+  ['1623-10-03', wessagussetOffshore, 'Estimated departure from the Wessagusset vicinity on an eastward voyage.'],
+  ['1623-10-05', [18,114], 'Illustrative offshore position. Bradford records that a storm forced the ship to seek shelter. The date and turning point are unknown.', [arrivalPorts.Nantasket]],
+  ['1623-10-07', patuxet, 'The ship took refuge in Plymouth Harbor. Arrival day estimated.', [[-9,112]]],
+], 'https://www.colonialsociety.org/node/3726', 'William Bradford, Of Plymouth Plantation', false, false);
+
+const kennebecTrade = 'Edward Winslow - 1625 Kennebec corn trade';
+const kennebecTradeSource = 'https://www.pilgrimhall.org/wp-content/uploads/2025/04/Some_Seventeent_Century_Vessels_Sparrow-Hawk.pdf';
+const kennebecTradeCredit = 'Pilgrim Hall Museum, Some Seventeenth-Century Vessels';
+leg(kennebecTrade, [
+  ['1625-10-18', patuxet, 'Estimated departure after the harvest. Winslow and other Plymouth colonists carried corn north in a shallop.'],
+  ['1625-10-22', maineEdge, 'The voyage continued up the Kennebec, beyond the illustrated map, where the crew exchanged corn for beaver pelts.', plymouthMainePassage],
+], kennebecTradeSource, kennebecTradeCredit, false, false);
+leg(kennebecTrade, [
+  ['1625-10-27', maineEdge, 'Illustrative reentry on the return from the Kennebec.'],
+  ['1625-10-31', patuxet, 'The shallop returned to Plymouth. The sailing and return days are estimated.', [...plymouthMainePassage].reverse()],
+], kennebecTradeSource, kennebecTradeCredit, false, false);
+
 leg('Little James - 1623 Narragansett trading voyage', [
   ['1623-09-18', patuxet, 'Estimated departure for the pinnace’s first trading voyage to Narragansett country.'],
   ['1623-09-23', [-52.1,44.6], 'The trading venture was unsuccessful. This anchorage illustrates the destination region, and the sailing days are estimates.', littleJamesTradeTrack],

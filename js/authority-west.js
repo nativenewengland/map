@@ -1,4 +1,10 @@
 // Geometry is in zoom-5 artwork pixels. See reports/authority-west.md for registration.
+// The visible Staten Island landmass, clipped to the illustrated sheet.
+// The northwestern edge follows the Kill van Kull and the Arthur Kill.
+const statenIslandGrantRing = [[65,7380],[91,7353],[128,7335],[171,7343],
+  [204,7341],[246,7328],[283,7324],[323,7326],[337,7363],
+  [348,7405],[351,7444],[326,7492],[303,7545],[254,7561],
+  [226,7595],[151,7632],[65,7636]];
 {
   const hudson = 'Hudson Valley and Manhattan';
   const island = 'Long Island';
@@ -72,7 +78,7 @@
   h('1630','1661','Staten Island • patroon grants and failed settlements','claim','The West India Company granted land to Pauw. Several subsequent attempts at settlement were destroyed amid conflict with local communities. No continuous administration across the island follows from the grant.',staten);
   h('1661','1664-09-08','Oude Dorp on Staten Island','dutch','Stuyvesant authorized a fortified village near the northern part of South Beach. Twelve to fourteen families lived there by 1664. The point locates the eastern shore vicinity.',staten,[294,7445]);
   h('1664-09-08','1670','Oude Dorp under English government','english','The existing fortified village passed to English provincial government. An island-wide deed followed in 1670. The blockhouse location is approximate.',staten,[294,7445]);
-  h('1670',null,'Staten Island conveyance by several sachems','claim','Thirteen sachems and representatives from several Lenape communities took part in the island conveyance. The number of signers records a collective transaction. Its effects on continuing settlement and use require separate evidence.','https://www.nps.gov/pagr/learn/historyculture/upload/Paterson-Great-Falls-Historic-Resource-Study-2020-Final508-2.pdf');
+  h('1670',null,'Staten Island conveyance by several sachems','claim','Thirteen sachems and representatives from several Lenape communities took part in the island conveyance. The polygon shows the portion of the island visible on this sheet. Its effects on continuing settlement and use require separate evidence.','https://www.nps.gov/pagr/learn/historyculture/upload/Paterson-Great-Falls-Historic-Resource-Study-2020-Final508-2.pdf',statenIslandGrantRing);
   h('1683-11-11',null,'Richmond County • Staten Island','english','The act made Staten Island and nearby islands in the bay a county. The southwest edge of the artwork truncates this jurisdiction. The point locates the visible island.',countyAct,[294,7445]);
   h('1600',null,'Hackensack and Tappan communities','indigenous','The Hackensack and lower Passaic valleys, and the corridor between Hackensack and Hudson, appear in seventeenth-century records. Leaders from several communities later joined in the Staten Island conveyance. Their separate territorial limits remain unresolved.','https://www.nps.gov/pagr/learn/historyculture/upload/Paterson-Great-Falls-Historic-Resource-Study-2020-Final508-2.pdf');
   h('1643','1646','Lenape communities and New Netherland during Kieft’s War','contested','Massacres at Pavonia and Corlear’s Hook and attacks on outlying farms disrupted colonial settlement throughout the lower estuary. The 1645 peace did not establish a single new boundary.','https://www.nps.gov/sapa/planyourvisit/new-netherland-the-dutch-commercial-colony.htm');
