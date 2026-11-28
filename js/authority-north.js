@@ -189,6 +189,24 @@
   add(bay,'1639','1650','Squaw Sachem’s reserved lands at the Mystic Lakes','indigenous','In their Charlestown deed, Squaw Sachem and Webcowit reserved ground on the west side of the Mystic Lakes during her lifetime. The surviving terms distinguish the reserved land and uses from the grant. The western perimeter is unresolved.', 'https://sandbox.arlingtonhistorical.org/wp-content/uploads/2021/05/truemeaningofmenotomy.pdf');
   add(bay,'1684','1687','Wenepoykin’s heirs on the Essex coast','indigenous','The Essex registry identifies the family of Wenepoykin as parties to the Marblehead and Salem deeds. The 1686 Salem deed and witness depositions concern Naumkeag. This is evidence for specific retained rights recognized in transactions.', 'https://salemdeeds.com/NAD/indiandeedsummary_9-20-06.pdf',salem);
   add(bay,'1676',null,'Nonotuck, Pocumtuck and Woronoco after dispersal','indigenous','After the invitation to Schaghticoke in 1676, families continued moving between the Connecticut and Hoosic valleys and communities farther north. Individual tenures after the war cannot be enclosed from these records.', 'https://historicnorthampton.org/topic/native-histories/nonotuck-to-northampton-recovering-indigenous-stories/');
+  // Approximate historic town footprints in zoom-5 artwork coordinates.
+  // The town lots and jurisdictional bounds describe different extents.
+  add(bay,'1635',null,'Newtowne (Cambridge) • occupied village','english',
+    'The Cambridge Historical Commission reconstructs the 1635 street grid and palisaded village between Harvard Square and the Charles. This outline represents the occupied core at artwork scale.',
+    'https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/slideshows/ss_harvardsquare.pdf',
+    [[5430,3397],[5444,3396],[5451,3404],[5446,3417],[5434,3415],[5428,3408]]);
+  add(bay,'1635-09-12',null,'Concord • original Musketaquid township','english',
+    'The September 2 Old Style court order authorized six miles square. The approximately 36-pixel-per-mile reconstruction uses the historic settlement as an anchor and follows the diagonal orientation described by Walcott, drawing on Danforth’s seventeenth-century plans and surviving corner evidence. The original core remains shown after later additions. The separate Indigenous agreement and customary land uses are part of the same landscape.',
+    'https://upload.wikimedia.org/wikipedia/commons/5/5d/Concord_in_the_colonial_period_-_being_a_history_of_the_town_of_Concord%2C_Massachusetts%2C_from_the_earliest_settlement_to_the_overthrow_of_the_Andros_government%2C_1635-1689_%28IA_concordincolonia00wal%29.pdf',
+    [[4911,3185],[5049,3020],[5214,3159],[5076,3324]]);
+  add(bay,'1636-03-13',null,'Watertown • Charles River settlement and town lands','english',
+    'The court order of March 3, 1635/36 Old Style extended town jurisdiction inland from the meetinghouse. The period boundary descriptions locate the settlement between the Charles, the Fresh Pond line and the river weir. The red area represents the eastern town lands in the vicinity of those anchors. The western survey limits and later changes are unresolved on the artwork.',
+    'https://tile.loc.gov/storage-services/public/gdcmassbookdig/historicalsketch00whitn/historicalsketch00whitn.pdf',
+    [[5295,3360],[5363,3340],[5394,3349],[5416,3390],[5388,3413],[5357,3411],[5327,3401],[5300,3386]]);
+  add(bay,'1637',null,'Dedham • Charles River village and home lots','english',
+    'The original village lots followed High and East streets, Wigwam Brook and the Charles River loop. This outline approximates the occupied core as shown by the lot reconstruction and the state survey. The large Dedham grant included lands much farther south and west, with settlements that developed at different times.',
+    'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/ded.pdf',
+    [[5318,3563],[5342,3557],[5362,3565],[5373,3578],[5364,3597],[5342,3601],[5322,3591]]);
   window.authorityRecords.push(...records);
 }
 

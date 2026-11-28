@@ -13,6 +13,10 @@ async function main() {
     assert.equal(await page.locator('.leaflet-control-layers').getByText('Political authority at selected date').count(), 0);
 
     const periods = [
+      ['1635-09-12', 'Concord • original Musketaquid township', '#b32932'],
+      ['1636-03-13', 'Watertown • Charles River settlement and town lands', '#b32932'],
+      ['1665-03-09', 'Dedham • Charles River village and home lots', '#b32932'],
+      ['1665-03-09', 'Newtowne (Cambridge) • occupied village', '#b32932'],
       ['1664-09-07', 'New Amsterdam • walled town', '#c15c0a'],
       ['1664-09-08', 'New York • lower town', '#b32932'],
       ['1665-03-09', 'New York • lower town', '#b32932'],
