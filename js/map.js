@@ -1158,18 +1158,16 @@ var allTextLabels = [];
 var selectedMarker = null;
 var markerClipboardData = null;
 var markerClipboardType = null;
-var territoriesLayer = L.featureGroup();
+var territoriesLayer = L.featureGroup().addTo(map);
 var territoryMarkersLayer = L.layerGroup().addTo(map);
 var battles = L.layerGroup().addTo(map);
 var Settlements = L.layerGroup().addTo(map);
-var territoriesOverlay = L.layerGroup([territoriesLayer]);
 // Text labels use a bold sans-serif stack; mirror it when measuring glyph widths.
 var TEXT_LABEL_FONT_FAMILY = "Roboto, 'Open Sans', 'Helvetica Neue', Arial, sans-serif";
 var textMeasurementContext = null;
 var textMeasurementSpan = null;
 
 var referencePlaces = L.layerGroup().addTo(map);
-territoriesOverlay.addTo(map);
 
 var overlayTargetGroups = {
   Settlements: Settlements,
@@ -1190,7 +1188,6 @@ var overlays = {
   Battles: battles,
   'Settlement sites (mixed dates)': Settlements,
   'Historical labels and sites (mixed dates)': referencePlaces,
-  'Political authority at selected date': territoriesOverlay,
   'Historical homeland sketches (mixed dates)': territoryMarkersLayer,
   'Glastonbury (1600)': glastonburyOverlay,
 };
@@ -1877,28 +1874,6 @@ function createLandRenderer(options, maskId) {
   renderer.on('add', function () {
     var root = renderer._container;
     var ns = root.namespaceURI;
-    if (options.pane === 'politicalAreas') {
-      var defs = document.createElementNS(ns, 'defs');
-      for (const [name, ink] of [['contested','#713d88'], ['claim','#885a23'], ['indigenous','#176346']]) {
-        var pattern = document.createElementNS(ns, 'pattern');
-        pattern.id = 'political-' + name;
-        pattern.setAttribute('width', 8);
-        pattern.setAttribute('height', 8);
-        pattern.setAttribute('patternUnits', 'userSpaceOnUse');
-        var tint = document.createElementNS(ns, 'rect');
-        tint.setAttribute('width', 8);
-        tint.setAttribute('height', 8);
-        tint.setAttribute('fill', ink);
-        tint.setAttribute('fill-opacity', '.3');
-        var stripe = document.createElementNS(ns, 'path');
-        stripe.setAttribute('d', name === 'claim' ? 'M0 4H8' : 'M-2 2L2 -2 M0 8L8 0 M6 10L10 6');
-        stripe.setAttribute('stroke', ink);
-        stripe.setAttribute('stroke-width', name === 'indigenous' ? 1 : 2);
-        pattern.append(tint, stripe);
-        defs.append(pattern);
-      }
-      root.prepend(defs);
-    }
     var mask = document.createElementNS(ns, 'mask');
     mask.id = maskId;
     mask.setAttribute('maskUnits', 'userSpaceOnUse');
@@ -1925,10 +1900,6 @@ function createLandRenderer(options, maskId) {
   return renderer;
 }
 var territoryRenderer = createLandRenderer({}, 'main-territory-land');
-map.createPane('politicalAreas').style.zIndex = 610;
-map.createPane('politicalSites').style.zIndex = 615;
-var politicalAreaRenderer = createLandRenderer({pane:'politicalAreas'}, 'main-political-land');
-var politicalSiteRenderer = L.svg({pane:'politicalSites'});
 
 function addPolygonToMap(data) {
   var opts = Object.assign(
@@ -3175,8 +3146,7 @@ for (const [town, state, year, point, event, source = state, country = 'english'
 
 for (const site of colonialSites) {
   registerTimelineNews(site.from, site.name + ' — ' + site.detail, site.source);
-  // These symbols identify settlement chronology, independently of later government.
-  const icon = iconMap['settlement'];
+  const icon = iconMap['settlement-' + site.country] || iconMap.settlement;
   const marker = L.marker(site.point, { icon, title: site.name, alt: site.name })
     .bindPopup('<strong>' + site.name + '</strong><br>' + site.detail + ' <a href="' + site.source + '">Source</a>');
   marker._baseIconOptions = icon.options;
