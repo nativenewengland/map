@@ -1,18 +1,23 @@
 // Dated colonial areas share the Native territory layer, renderer, and popup.
 {
-  const colors = {english: '#b32932', dutch: '#c15c0a', 'deed-extent': '#885a23'};
+  const styles = {
+    english: {color:'#b32932', weight:1, fillOpacity:0.28},
+    dutch: {color:'#c15c0a', weight:1, fillOpacity:0.28},
+    'deed-extent': {color:'#885a23', weight:2, fillOpacity:0.16, dashArray:'5 4'},
+    'territorial-claim': {color:'#60447f', weight:2, fillOpacity:0.045, dashArray:'11 7'},
+    'royal-district': {color:'#495765', weight:2, fillOpacity:0.045, dashArray:'11 3 2 3'},
+  };
   const polygons = window.authorityRecords
-    .filter(record => record.ring && colors[record.status])
+    .filter(record => record.ring && styles[record.status])
     .map(record => {
-      const color = colors[record.status];
+      const style = styles[record.status];
       const polygon = addPolygonToMap({
         name: record.name,
         overlay: 'Territories',
         dated: true,
+        outlineClick: record.status === 'territorial-claim' || record.status === 'royal-district',
         coords: record.ring.map(point => map.unproject(point, 5)),
-        style: record.status === 'deed-extent'
-          ? {color, fillColor: color, weight: 2, fillOpacity: 0.16, dashArray: '5 4'}
-          : {color, fillColor: color, weight: 1, fillOpacity: 0.28},
+        style: {...style, fillColor: style.color},
         description: record.detail + '<br><a href="' + record.url + '">Historical source</a>',
       });
       return {record, polygon};

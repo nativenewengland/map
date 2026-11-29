@@ -190,8 +190,28 @@
     'Connecticut’s 1662 charter used Narragansett River. Rhode Island’s 1663 charter used the Pawcatuck as its western limit. Narragansett sachems, settlers and purchase companies exercised differing rights within the disputed country.',riSurvey);
   add(ri,'1665-03-30',null,'contested','King’s Province in Narragansett Country',null,
     'The royal commissioners authorized Rhode Island magistrates on March 20, 1664/5 Old Style. Their instructions assigned judicial power while rival claims continued. Neither a single surveyed line accepted by all parties nor uniform settler occupation follows.', 'https://upload.wikimedia.org/wikipedia/commons/1/16/Collections_of_the_Massachusetts_Historical_Society_%28IA_collectionsofmas00mass_8%29.pdf');
-  add(ri,'1669',null,'english','Westerly in the disputed Narragansett Country',[4269,5843],
-    'A private purchase at Misquamicut preceded Rhode Island’s incorporation of Westerly. The settlement held about thirty families. The extent of authority beyond the settled sites remained disputed.', 'https://preservation.ri.gov/sites/g/files/xkgbur406/files/pdfs_zips_downloads/survey_pdfs/charlestown.pdf');
+  const westerlySurvey = 'https://preservation.ri.gov/sites/g/files/xkgbur406/files/pdfs_zips_downloads/survey_pdfs/westerly.pdf';
+  // Follow the lower Pawcatuck and approximate the diagonal to Weekapaug.
+  const misquamicutPurchase = [[4241,5834],[4282,5816],[4300,5791],[4290,5762],
+    [4292,5736],[4297,5712],[4280,5650],[4298,5627],[4331,5609],[4360,5615],
+    [4426,5831],[4331,5864],[4241,5882]];
+  add(ri,'1660-07-09',null,'deed-extent','Sosoa • Misquamicut deed',misquamicutPurchase,
+    'Sosoa’s June 29 Old Style deed describes the sea, Pawcatuck River, Quequatuck and Weekapaug beside Niantic land. The river and shore anchor the sketch. The upstream turn and diagonal east boundary are approximate. A later historical account dates the deed differently, and Ninigret disputed title. Rhode Island’s subsequent township covered a different area.',
+    'https://ldsgenealogy.com/RI/books/Westerly-Rhode-Island-and-its-witnesses-for-two-hundred-and-fifty-years-1626-1876-including-Charlestown-Hopkinton-and-Richmond-until-their-separate-organization-with-the-principal-points-part-5.htm');
+  const pawcatuckLots = [[4292,5737],[4305,5736],[4316,5752],[4321,5771],
+    [4316,5788],[4300,5794],[4300,5784],[4292,5763]];
+  add(ri,'1661','1669-05-24','english','Misquamicut • Pawcatuck house-lot district',pawcatuckLots,
+    'The 1661 layout placed English house lots along the east side of the Pawcatuck. The outline generalizes the local settled corridor and leaves individual lot lines and colonial jurisdiction over the wider disputed country open.',westerlySurvey);
+  add(ri,'1669-05-24',null,'english','Westerly • Pawcatuck town core',pawcatuckLots,
+    'The Rhode Island Assembly incorporated Westerly on May 14 Old Style. The outline retains the documented east-bank village core. The town’s claimed jurisdiction also included country later divided into Charlestown, Richmond and Hopkinton. Its larger seventeenth-century limits and the competing Connecticut claim remain distinct.',
+    'https://preservation.ri.gov/sites/g/files/xkgbur406/files/pdfs_zips_downloads/survey_pdfs/westerly.pdf');
+  const greenwichSurvey = 'https://preservation.ri.gov/sites/g/files/xkgbur406/files/pdfs_zips_downloads/survey_pdfs/east_greenwich.pdf';
+  add(ri,'1677-11-10',null,'claim','East Greenwich • 5,000-acre township grant',[4934,5031],
+    'The October 31 Old Style charter allotted 500 acres near the sea for house lots and 4,500 acres for farms. The earliest plat is missing and the later 1716 survey incorporates boundary changes. The point identifies the Greenwich Cove locality.',greenwichSurvey);
+  add(ri,'1678',null,'english','East Greenwich • Greenwich Cove house-lot district',
+    [[4901,5006],[4939,5001],[4957,5012],[4951,5039],[4934,5057],[4904,5048]],
+    'The town was divided in 1678. Its charter reserved 500 acres by Greenwich Cove for the town lots. The outline approximates that coastal civic district between the cove and inland ridge. Connecticut’s wider jurisdictional claim and the exact edges of the farm divisions remained separate.',
+    'https://eghps.org/cpage.php?pt=8');
   add(ri,'1675','1675-12-29','contested','Narragansett refuge and neutrality negotiations',null,
     'Narragansett people sheltered Wampanoag refugees. The Nation describes an alliance. The National Park Service records an October neutrality agreement followed by a demand to surrender refugees. The distinction matters for interpreting control before the attack.',kingPhilip);
   add(ri,'1675-12-29',null,'indigenous','Narragansett and Niantic communities after Great Swamp',null,
@@ -334,10 +354,14 @@
   const plymouthTownDates = 'https://www.sec.state.ma.us/divisions/cis/historical/incorporation-settlement.htm';
   const capeSettlement = 'https://stellwagen.noaa.gov/library/pdfs/sbnms_mhe_report.pdf';
   // Master-artwork points use the existing town layer's registered localities.
-  add(ply,'1637','1639','english','Sandwich plantation',[6781,4823],
-    'English settlement began at the upper end of Cape Cod in 1637. This entry locates the settlement in the years before the town was established.',capeSettlement);
-  add(ply,'1639',null,'english','Sandwich township',[6781,4823],
-    'The site became a Plymouth Colony town. A town house was being built by 1639. The point identifies the town center.',plymouthTownDates);
+  const shawmeCore = [[6775,4833],[6785,4831],[6797,4840],[6798,4854],
+    [6786,4857],[6775,4848]];
+  const sandwichHistory = 'https://sandwichhistory.org/about-history/history/';
+  add(ply,'1637','1639-06-14','english','Sandwich plantation • Shawme settlement core',shawmeCore,
+    'Plymouth authorized settlement in April 1637. The early village formed near the Shawme mill stream and the later town-house site. The outline fits the approximate village core inland of the bay throughout the plantation phase. It leaves the outlying farms and the larger conditional grant unresolved.',sandwichHistory);
+  add(ply,'1639-06-14',null,'english','Sandwich township • Shawme civic core',shawmeCore,
+    'Sandwich sent deputies to the Plymouth General Court session of June 4 Old Style. The town house and grist mill anchored the early civic and agricultural center. The polygon retains the local core at Shawme without assigning the limits of the wider township.',
+    'https://archive.org/details/recordsofcolonyo0102newp/page/126/mode/2up');
   add(ply,'1639',null,'english','Barnstable township',[7061,5032],
     'Plymouth Colony established Barnstable as the English settlement expanded east toward Barnstable Harbor. This entry marks the town locality.',capeSettlement);
   add(ply,'1639',null,'english','Yarmouth township',[7317,5001],
@@ -466,13 +490,23 @@
     'Mourt’s Relation describes Plymouth’s delegation to Aspinet to recover John Billington. The episode documents Nauset’s own political authority near present Eastham. The record dates this encounter more closely than Aspinet’s tenure.', 'https://plimoth.org/yath/unit-2/excerpt-from-a-voyage-made-by-ten-of-our-men-to-the-kingdom-of-nauset');
   add(ply,'1605','1644-04','indigenous','Lower Cape villages and sachemships',null,
     'Champlain visited Nauset Harbor in 1605 and Stage Harbor in 1606. The early sources distinguish Nauset and Monomoy communities. Pamet, Meeshawn, Punonakanit and Potanumaquut were other village localities. The villages’ affiliations varied along the Cape.',lowerCape);
-  add(ply,'1644-04','1646','english','Plymouth settlers at Nauset',[7555,4561],
-    'Plymouth families began settlement at Nauset in April 1644 and cultivated separate house and field lots. Fort Hill was an early center. Nauset communities continued in the area.',lowerCape);
-  add(ply,'1646','1651','english','Town of Nauset',[7555,4561],
-    'The town heritage inventory dates incorporation as Nauset to 1646 and the name change to 1651.',
-    'https://www.eastham-ma.gov/DocumentCenter/View/1055/Eastham-Heritage-Landscape-Inventory-Report-2010-PDF');
-  add(ply,'1651',null,'english','Eastham town at Nauset',[7555,4561],
-    'The existing town of Nauset took the name Eastham in 1651. The point marks the early agricultural town in the vicinity of Fort Hill. Its house lots, fields and commons occupied different parcels.',lowerCape);
+  // The north and south cross-Cape lines approximate the Herring Brook
+  // meadows and the Namskaket–Pleasant Bay reach. The mask clips the coasts.
+  const nausetTown = [[7340,4380],[7364,4358],[7410,4331],[7475,4326],
+    [7642,4325],[7668,4692],[7608,4730],[7564,4725],[7460,4717],[7428,4724]];
+  const townCoveCore = [[7534,4594],[7559,4585],[7586,4597],[7597,4614],
+    [7584,4629],[7559,4635],[7539,4623]];
+  const nausetRecords = 'https://www.sturgislibrary.org/deeds/ssdeeds-3-1-1644/';
+  add(ply,'1644','1646-06-12','deed-extent','Plymouth grant at Nauset',nausetTown,
+    'The 1644 Plymouth grant describes land from the Purchasers’ bounds at Namskaket to Herring Brook at Billingsgate, including its meadows. The outline approximates the cross-Cape extent based on those calls and the historic Pleasant Bay reach. The northern meadow edges, individual parcels and shifting historic shoreline are unresolved.',nausetRecords);
+  add(ply,'1644-04','1646-06-12','english','Plymouth settlers at Nauset • Town Cove core',townCoveCore,
+    'Seven Plymouth families began settlement in April 1644. The inventory places six of the early holdings near Town Cove, with an early meetinghouse near the later burial ground. The outline approximates the nucleus north and west of the cove. Nauset communities continued nearby.',
+    'https://www.capecodcommission.org/resource-library/file?url=%2Fdept%2Fcommission%2Fteam%2FWebsite_Resources%2Fhistoricpreservation%2FEastham_2010HeritageLandscapeInventory.pdf');
+  add(ply,'1646-06-12','1651-06-17','english','Town of Nauset • Plymouth township',nausetTown,
+    'The June 2 Old Style order gave Nauset the privileges of a Plymouth township. The outline depicts English municipal jurisdiction over the reconstructed grant, with settlement centered near Town Cove and Indigenous communities and landholding continuing separately.',nausetRecords);
+  add(ply,'1651-06-17',null,'english','Eastham • former township of Nauset',nausetTown,
+    'The June 7 Old Style Plymouth order renamed Nauset as Eastham. The outline retains the earlier extent, including country later separated as Wellfleet and Orleans. The boundary is generalized and leaves separate Indigenous holdings and town lots unresolved.',
+    'https://www.lacolony.org/The_ancient_Nawsett.pdf');
   add(ply,'1644-04',null,'unresolved','Lower Cape sachemships and expanding English settlements',null,
     'English settlements spread among the Nauset, Pamet, Monomoy and other communities. Archaeological occupation and colonial place-names document coexistence. This inventory lacks a continuous series of dated village, mission and town bounds across the outer Cape.',lowerCape);
   add(ply,'1620','1665','indigenous','Wampanoag sachems on Nantucket Sound',[6667,5043],
