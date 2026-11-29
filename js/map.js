@@ -1829,7 +1829,7 @@ function setPolygonPopup(poly) {
   var isCustom = customPolygons.includes(data);
   var html =
     '<b>' +
-    (data.name || '') +
+    (data.popupTitle || data.name || '') +
     '</b>' +
     (data.overlay === 'Territories' && !data.dated ? '<br><em>Historical reference sketch (independent of the selected date).</em>' : '') +
     (data.description ? '<br>' + data.description : '');
@@ -1913,10 +1913,6 @@ function addPolygonToMap(data) {
   );
   var layer = getOverlayLayer(data.overlay) || territoriesLayer;
   var poly = L.polygon(data.coords, Object.assign(opts, { renderer: territoryRenderer, bubblingMouseEvents:false }));
-  if (data.outlineClick) {
-    // Leave overlapping town and homeland popups accessible inside broad claims.
-    poly._containsPoint = point => L.Polyline.prototype._containsPoint.call(poly, point, true);
-  }
   if (!data.dated) poly.addTo(layer);
   if (data.overlay === 'Planting Grounds') {
     var icon = document.createElement('img');

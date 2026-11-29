@@ -90,6 +90,13 @@ async function main() {
       ['1664-09-07', 'New Amsterdam • walled town', '#c15c0a'],
     ];
     for (const [day, name, color] of periods) {
+      if (color === '#885a23') {
+        assert.equal(await page.evaluate(name => {
+          const record = window.authorityRecords.find(item => item.name === name);
+          return !!record && timelineNews.get(record.from)?.get(record.name + ' — ' + record.detail) === record.url;
+        }, name), true, name);
+        continue;
+      }
       await page.locator('#map-date').fill(day);
       const result = await page.evaluate(name => {
         const layers = territoryMarkersLayer.getLayers();
@@ -99,9 +106,11 @@ async function main() {
           color: colony?.options.fillColor,
           sharedRenderer: !!colony && colony.options.renderer === homeland?.options.renderer,
           visible: !!colony && map.hasLayer(colony),
+          popup: colony?.getPopup().getContent(),
         };
       }, name);
-      assert.deepEqual(result, {color, sharedRenderer: true, visible: true}, day);
+      const label = color === '#b32932' ? 'English control' : 'Dutch control';
+      assert.deepEqual(result, {color, sharedRenderer: true, visible: true, popup: '<b>' + label + '</b>'}, day);
     }
 
     const territorialChanges = [
@@ -152,6 +161,17 @@ async function main() {
       ['1682-07-17', 'Taunton • Assonet Neck annexation', '#b32932'],
     ];
     for (const [day, name, color] of territorialChanges) {
+      if (color !== '#b32932') {
+        await page.locator('#map-date').fill(day);
+        assert.deepEqual(await page.evaluate(name => {
+          const record = window.authorityRecords.find(item => item.name === name);
+          return {
+            event: timelineNews.get(record.from)?.get(record.name + ' — ' + record.detail) === record.url,
+            polygon: territoryMarkersLayer.getLayers().some(layer => layer._data?.name === name),
+          };
+        }, name), {event: true, polygon: false}, name);
+        continue;
+      }
       const previousDay = new Date(Date.parse(day) - 86400000).toISOString().slice(0, 10);
       for (const [selectedDay, expected] of [[previousDay, null], [day, color], [previousDay, null]]) {
         await page.locator('#map-date').fill(selectedDay);
@@ -160,6 +180,16 @@ async function main() {
         assert.equal(actual, expected, name + ' on ' + selectedDay);
       }
     }
+
+    await page.locator('#map-date').fill('1663-07-18');
+    const charterNews = page.locator('#news-headline a');
+    const count = await page.evaluate(() => timelineNews.get(newsDate).size);
+    for (let index = 0; index < count - 1; index++) {
+      if ((await charterNews.textContent()).includes('Royal Charter claim around Narragansett Bay')) break;
+      await page.locator('#news-next').click();
+    }
+    assert.match(await charterNews.textContent(), /Royal Charter claim around Narragansett Bay.*Pawcatuck/);
+    assert.equal(await charterNews.getAttribute('href'), 'https://avalon.law.yale.edu/17th_century/ri04.asp');
 
     for (const [day, visible] of [['1621-01-03', false], ['1621-01-04', true], ['1621-01-03', false]]) {
       await page.locator('#map-date').fill(day);

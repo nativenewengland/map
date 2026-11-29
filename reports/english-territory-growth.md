@@ -123,7 +123,7 @@ The table includes every date when a solid-red polygon enters or leaves, includi
 
 ## Land described by deeds, grants and patents
 
-This separate ledger has **45 dates adding dashed mapped land**. It includes disputed and undivided interests such as Tuckernuck. The geographic scope drawn for such an instrument can exceed its share in title. Some records describe purchases with retained Indigenous rights. The two groups overlap, so their totals cannot be added. A dashed outline can stop when the map starts showing the tract under a red town government, with no corresponding loss of property.
+This separate ledger has **45 dates adding land to the recorded deed geometries**. These geometries are retained for analysis. On the map, their descriptions and sources appear in the timeline events. It includes disputed and undivided interests such as Tuckernuck. The geographic scope drawn for such an instrument can exceed its share in title. Some records describe purchases with retained Indigenous rights. The two groups overlap, so their totals cannot be added. A deed phase can end when the map starts showing the tract under a red town government, with no corresponding loss of property.
 
 | Slider date | Added | First shown | Removed | Net | Total | Record changes and sources |
 |---|---:|---:|---:|---:|---:|---|

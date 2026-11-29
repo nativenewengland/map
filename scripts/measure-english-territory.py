@@ -204,11 +204,12 @@ def report(records, land):
         "already covered by another English polygon.", "",
         *table(english),
         "", "## Land described by deeds, grants and patents", "",
-        f"This separate ledger has **{claim_growth_dates} dates adding dashed mapped land**. "
+        f"This separate ledger has **{claim_growth_dates} dates adding land to the recorded deed geometries**. "
+        "These geometries are retained for analysis. On the map, their descriptions and sources appear in the timeline events. "
         "It includes disputed and undivided "
         "interests such as Tuckernuck. The geographic scope drawn for such an instrument can exceed its share in "
         "title. Some records describe purchases with retained Indigenous rights. The two groups overlap, so their "
-        "totals cannot be added. A dashed outline can stop when the map starts showing the tract under a red town "
+        "totals cannot be added. A deed phase can end when the map starts showing the tract under a red town "
         "government, with no corresponding loss of property.", "",
         *table(deeds),
         "", "## Coverage and method", "",

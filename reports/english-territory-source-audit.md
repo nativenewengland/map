@@ -2,6 +2,8 @@
 
 The [dated growth ledger](english-territory-growth.md) gives the area change on every effective date of the main map’s English polygons. Three different quantities appear in the sources: land described by an instrument, land under a town or court’s jurisdiction, and land actually occupied. Only the first is routinely given in acres or miles. Even a surviving deed with an area can overlap an earlier deed, reserve Indigenous use, or encompass land that English settlers did not yet occupy.
 
+The current map shows grants, deeds, broad territorial claims and their source links in the timeline events. References below to dashed outlines describe the earlier presentation and the deed geometries retained in the repository.
+
 ## Historical sizes documented in the sources
 
 | Date or period | Place and event | Historical size and what it describes |
@@ -88,7 +90,7 @@ For civil dates in English records before 1700, the ledger follows the map’s G
 ## Rhode Island colony-wide claims
 
 - The Royal Charter outline shows Rhode Island’s 1663 claimed extent around Narragansett Bay and a separate outline for Block Island. The 1644 predecessor patent remains a regional record. Its western reach and the earlier adjacent patent lines do not close a reliable perimeter. The 1663 reconstruction uses the Pawcatuck, Pawtucket Falls, Seekonk and the east-of-bay reach. The disputed river head, northern line and exact eastern offsets remain approximate. [Parliamentary patent](https://docs.sos.ri.gov/documents/civicsandeducation/teacherresources/Parliamentary-Patent.pdf) · [1663 charter](https://avalon.law.yale.edu/17th_century/ri04.asp) · [Newberry boundary chronology](https://publications.newberry.org/ahcb/documents/RI_Consolidated_Chronology.htm)
-- Connecticut’s competing western-bay claim gives way on the map to the King’s Province district on March 30, 1665. Later phases show Dominion administration and Rhode Island’s restored government in 1689. Connecticut continued to challenge the line. The wider claim and district outlines are excluded from the red land-growth totals. Click their dashed edges for the sources. [Connecticut charter](https://avalon.law.yale.edu/17th_century/ct03.asp) · [Newberry boundary chronology](https://publications.newberry.org/ahcb/documents/RI_Consolidated_Chronology.htm)
+- The timeline records Connecticut’s competing western-bay claim, the King’s Province decision on March 30, 1665, Dominion administration, and Rhode Island’s restored government in 1689. Connecticut continued to challenge the line. These broader geographic records are excluded from the red land-growth totals. [Connecticut charter](https://avalon.law.yale.edu/17th_century/ct03.asp) · [Newberry boundary chronology](https://publications.newberry.org/ahcb/documents/RI_Consolidated_Chronology.htm)
 - The two 1659 Atherton purchase outlines cover coastal portions of Quidnessett and Boston Neck. Both end with the royal commissioners’ challenge in 1665. Later attempts to uphold the claims did not settle the earlier Smith and Holden exceptions or reconstruct the mortgage’s full perimeter. [Deed summaries and royal order](https://tile.loc.gov/storage-services/public/gdcmassbookdig/earlyhistoryofna00pott/earlyhistoryofna00pott_bw.pdf)
 
 ## Verification

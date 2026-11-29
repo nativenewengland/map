@@ -1,24 +1,26 @@
 // Dated colonial areas share the Native territory layer, renderer, and popup.
 {
-  const styles = {
-    english: {color:'#b32932', weight:1, fillOpacity:0.28},
-    dutch: {color:'#c15c0a', weight:1, fillOpacity:0.28},
-    'deed-extent': {color:'#885a23', weight:2, fillOpacity:0.16, dashArray:'5 4'},
-    'territorial-claim': {color:'#60447f', weight:2, fillOpacity:0.045, dashArray:'11 7'},
-    'royal-district': {color:'#495765', weight:2, fillOpacity:0.045, dashArray:'11 3 2 3'},
+  const controls = {
+    english: {color: '#b32932', label: 'English control'},
+    dutch: {color: '#c15c0a', label: 'Dutch control'},
   };
+  const eventStatuses = new Set(['claim', 'deed-extent', 'territorial-claim', 'royal-district']);
+  for (const record of window.authorityRecords) {
+    if (eventStatuses.has(record.status) || (record.ring && controls[record.status])) {
+      registerTimelineNews(record.from, record.name + ' — ' + record.detail, record.url);
+    }
+  }
   const polygons = window.authorityRecords
-    .filter(record => record.ring && styles[record.status])
+    .filter(record => record.ring && controls[record.status])
     .map(record => {
-      const style = styles[record.status];
+      const {color, label} = controls[record.status];
       const polygon = addPolygonToMap({
         name: record.name,
         overlay: 'Territories',
         dated: true,
-        outlineClick: record.status === 'territorial-claim' || record.status === 'royal-district',
+        popupTitle: label,
         coords: record.ring.map(point => map.unproject(point, 5)),
-        style: {...style, fillColor: style.color},
-        description: record.detail + '<br><a href="' + record.url + '">Historical source</a>',
+        style: {color, fillColor: color, weight: 1, fillOpacity: 0.28},
       });
       return {record, polygon};
     });
