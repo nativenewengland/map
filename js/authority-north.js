@@ -261,6 +261,42 @@
     'The Springfield committee’s return of April 14 Old Style lays out a five-mile northern line between East and West mountains, a nine-mile south-southwest course and a four-mile southern line. The outline estimates the ridge and the lost tree monuments using the Woronoco valley as the anchor. Alquat’s 1669 conveyance and the subsequent reserved-meadow agreement cover particular land and rights within this jurisdiction.',
     'https://upload.wikimedia.org/wikipedia/commons/6/60/Books_from_the_Library_of_Congress_%28IA_westfieldjubilee00westm%29.pdf',
     [[2494,3749],[2674,3749],[2550,4048],[2406,4048],[2447,3886]]);
+  const sudburyHistory = 'https://www.jch.com/sudbury/HudsonSudbury1889.html';
+  // Fit the historical grant diagram to the Sudbury River corridor, the
+  // Assabet valley, and the old road below Wayland. Corners are approximate.
+  const sudburyOriginal = [[4975,3180],[5146,3237],[5160,3421],
+    [5099,3417],[4975,3440]];
+  const sudburySouth = [[4975,3440],[5099,3417],[5160,3421],
+    [5170,3460],[5033,3471],[4975,3470]];
+  const sudburyWest = [[4908,3157],[4975,3180],[4975,3470],[4908,3470]];
+  add(bay,'1638-09-16','1639-09-14','Sudbury • first plantation bounds','english',
+    'The September 6 Old Style court session authorized the plantation and appointed men to set out its bounds. The outline reconstructs the first grant between Concord, Watertown’s western country and the ridge near Nobscot. The occupied early house lots clustered east of the Sudbury River.',
+    sudburyHistory,sudburyOriginal);
+  add(bay,'1639-09-14',null,'Sudbury • original township','english',
+    'The September 4 Old Style court session named Sudbury and authorized division of land. The outline approximates the original grant in the historical reconstruction. Later additions to the south and west have separate records.',
+    sudburyHistory,sudburyOriginal);
+  add(bay,'1640',null,'Sudbury • southern enlargement','deed-extent',
+    'The General Court allowed an additional southerly mile after a survey found a deficiency, subject to earlier grants and room for another plantation. The outline follows the Sudbury Historical Society’s grant diagram approximately. Separately granted parcels remain unresolved.',
+    'https://jch.com/sudbury/Grants.html',sudburySouth);
+  add(bay,'1649','1651-12-07','Sudbury • two-mile western grant','deed-extent',
+    'The General Court granted two miles west of Sudbury, subject to William Browne’s prior farm. This is the claimed extension shown in the historical grant diagram. The location of the prior farm’s precise corners is unresolved.',
+    sudburyHistory,sudburyWest);
+  add(bay,'1651-12-07',null,'Sudbury • western tract under town administration','english',
+    'The November 27 Old Style town meeting levied a rate to pay for laying out the two-mile western grant and agreed to an allocation rule. The outline represents the district where the town acted. The lot division and occupation developed over time, and Indigenous proprietors signed a separate instrument in 1684.',
+    sudburyHistory,sudburyWest);
+  add(bay,'1684-10-25',null,'Sudbury • Indigenous deed for the western tract','deed-extent',
+    'An instrument dated July 11 Old Style was acknowledged on October 15, with some other signatures and acknowledgments recorded separately. Named Indigenous proprietors included Jehojakim, John Magnus, Mary Nepamun, Dorothy Wexneto and members of the Speen family. The deed confirms title claimed by the English occupants and applies to the same approximate two-mile district.',
+    sudburyHistory,sudburyWest);
+  const readingCore = [[5598,3068],[5607,3061],[5615,3065],
+    [5623,3076],[5611,3083],[5599,3077]];
+  const readingHistory = 'https://wakefieldhistory.org/2016/12/13/history-of-wakefields-old-burying-ground/';
+  add(bay,'1639','1644-06-20','Lynn Village • Lake Quannapowitt settlement','english',
+    'The first English homes of Lynn Village clustered on the south shore of the Great Pond, present Lake Quannapowitt. The polygon approximates the village near the later meetinghouse and burial ground. The broader plantation and Indigenous use of the area had distinct extents.',
+    readingHistory,readingCore);
+  add(bay,'1644-06-20',null,'Reading • first town center at Lake Quannapowitt','english',
+    'The June 10 Old Style town establishment renamed Lynn Village Reading. The outline retains the documented south-shore core in present Wakefield. It does not represent the larger original town, which also included later Reading and North Reading.',
+    'https://www.readingma.gov/DocumentCenter/View/19106/Reading-Arts-and-Culture-Action-Plan-2025-PDF',readingCore);
+
   window.authorityRecords.push(...records);
 }
 

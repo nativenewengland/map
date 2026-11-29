@@ -215,7 +215,7 @@ const additionalTowns = [
   ["Milford","CT",1639,[-62.37,-89.033],"settled"],
   ["Guilford","CT",1639,[-62.6741,-54.4922],"settled"],
   ["Stratford","CT",1639,[-62.875,-94.614],"settled"],
-  ["Fairfield","CT",1639,[-63.431,-106.479],"settled"],
+  ["Fairfield","CT",1639,[-67.356785,-99.360352],"settled"],
   ["Greenwich","CT",1640,[-71.5388,-127.7051],"settled"],
   ["Stamford","CT",1641,[-70.8735,-122.7832],"settled"],
   ["Farmington","CT",1640,[-26.863,-61.523],"settled"],

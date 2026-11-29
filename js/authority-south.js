@@ -122,10 +122,19 @@
     'The New Haven committee submitted on January 5 Old Style (January 15 Gregorian). The union proceeded to a joint General Court in May. The nine-square core persisted under the new government. Quinnipiac reserved land and use rights had separate terms.', 'https://archontology.org/nations/us/new_haven/01_polity.php');
   add(ct,'1638-12-04',null,'indigenous','Quinnipiac retained land and use rights',[2437,5890],
     'Momauguin and his council negotiated with Eaton and Davenport on November 24 Old Style. They retained a planting place and conditional hunting and fishing rights. The point marks the east side of the harbor. The historical shoreline and reserved parcel are incompletely registered.',quinnipiac);
-  for (const [name,from,point] of [['Milford at Wepawaug','1639',[2070,5925]],['Stratford at Cupheag','1639',[1943,5950]],['Fairfield near Unquowa','1639',[1673,5978]],['Branford at Totoket','1644',[2572,5876]],['Norwich in Mohegan country','1659',[3800,5283]]]) {
+  for (const [name,from,point] of [['Milford at Wepawaug','1639',[2070,5925]],['Stratford at Cupheag','1639',[1943,5950]],['Branford at Totoket','1644',[2572,5876]]]) {
     add(ct,from,null,'english',name + ' town settlement',point,
       'The Connecticut town register records this English settlement. The map marks its locality. Town boundaries and Indigenous reserved land changed through separate local grants and agreements.',towns);
   }
+  // Retain the beach-road alignment and locate the core west of Ash Creek.
+  // The artwork omits the five original streets, so the corners are approximate.
+  add(ct,'1639',null,'english','Fairfield • four-square town core',
+    [[1827,6190],[1837,6185],[1843,6196],[1833,6202]],
+    'The 1639 English settlement at Unquowa laid out four connected blocks of approximately 25 to 30 acres each around the old Meeting House Green and what became Old Post and Beach roads. The geometry approximates this documented core west of Ash Creek. The larger Paugussett purchases and later town patent covered a different area.',
+    'https://ldsgenealogy.com/CT/books/Fairfield-Connecticut-tercentenary-1639-1939-part-5.htm');
+  add(ct,'1685-06-05',null,'claim','Fairfield town confirmation patent',[1835,6193],
+    'The May 26 Old Style patent confirmed Fairfield proprietors within a tract about five miles wide and twelve miles inland, with a qualified strip by the Saugatuck. An earlier town deed used a different width for the prior coastal purchases. The point locates the town center. A registered perimeter for the patent is unresolved.',
+    'https://upload.wikimedia.org/wikipedia/commons/c/cd/A_general_history_of_the_Burr_family_%28IA_generalhistoryof00todd%29.pdf');
   add(ct,'1646','1647','english','Massachusetts-backed settlement at Nameaug',[3829,5813],
     'John Winthrop Jr. founded the settlement on the west side of the Pequot (Thames) River under Massachusetts auspices. Connecticut obtained jurisdiction in 1647.', 'https://www.cga.ct.gov/hco/books/History_of_Middlesex_County.pdf');
   add(ct,'1647',null,'english','Nameaug / New London under Connecticut',[3829,5813],
@@ -243,7 +252,8 @@
   add(ply,'1671','1692-05-26','english','Mayhew government on Martha’s Vineyard under New York',[6614,5648],
     'The New York appointment conferred new government powers. Thomas Mayhew asserted these powers to the sachems in 1671. The island’s Indigenous communities persisted.',islandCourt);
   add(ply,'1602-06-04','1602-06-28','english','Gosnold expedition at Cuttyhunk',[5851,5608],
-    'Temporary fortified post in the vicinity of Westend Pond on Cuttyhunk. The artwork omits the tiny islet. The point marks the adjacent shore. Expedition member John Brereton dates departure to June 18 Old Style.', 'https://www.ancientlights.org/gosnold.html');
+    'Temporary fortified post in the vicinity of Westend Pond on Cuttyhunk. A later site description estimated the islet at half an acre. The artwork omits the islet. The point marks the adjacent shore. Expedition member John Brereton dates departure to June 18 Old Style.',
+    'https://upload.wikimedia.org/wikipedia/commons/6/69/A_briefe_and_true_relation_of_the_discouerie_of_the_north_part_of_Virginia-_being_a_most_pleasant%2C_fruitfull_and_commodious_soile-_-_made_this_present_yeere_1602_%28IA_briefetruerelati00brer%29.pdf');
   add(ply,'1600','1616','indigenous','Patuxet community at Town Brook',[6331,4352],
     'Early accounts and archaeology place a Native village at the harbor and planting grounds inland. The bounds of its sachemship have not been surveyed.', 'https://npgallery.nps.gov/GetAsset/25464586-79c7-423d-8048-307ee7d26223/');
   add(ply,'1616','1621-01-04','unresolved','Patuxet during and after the epidemic',[6331,4352],
@@ -298,15 +308,19 @@
     'The General Court authorized Duxbury inhabitants to purchase land from Indigenous owners. The marker identifies the area of the later Satucket purchase. The authorization preceded a negotiated deed.',satucketDeed);
   add(ply,'1649','1656','claim','Bridgewater purchase from Ousamequin',satucket,
     'Ousamequin conveyed the Satucket tract to Myles Standish, Samuel Nash and Constant Southworth for Duxbury. The surviving deed gives seven-mile calls north, west and south from the Satucket weir. Damage to the deed interrupts the remaining boundary description. The marker locates the East Bridgewater vicinity.',satucketDeed);
-  add(ply,'1640-11-12',null,'english','Plymouth township bounds set by the court',[6326,4352],
-    'The court set the township bounds on November 2 Old Style. The order names the Sandwich line in the south and a brook entering Blackwater near the Duxbury commons in the north. It calls for eight miles inland from the coast and extends far enough to include South Meadows toward Agawam. The point locates the town. The historical brook and meadow limits require registration before the township can be traced.',
+  add(ply,'1640-11-12',null,'english','Plymouth township bounds set by the court',
+    [[6060,4230],[6292,4196],[6450,4196],[6585,4447],[6675,4673],[6555,4702],[6340,4654],[6200,4535],[6080,4395]],
+    'The court set town jurisdiction on November 2 Old Style. Its order set an approximate eight-mile inland reach from the coast, with the Sandwich line in the south and a brook near the Duxbury commons in the north. The footprint generalizes those lines and omits the uncertain extension for South Meadows toward Agawam. The separate occupied village core shows settlement at a smaller scale.',
     'https://upload.wikimedia.org/wikipedia/commons/f/f9/Annual_report_of_the_Town_of_Plymouth%2C_MA_%28IA_annualreportofto1636unse%29.pdf');
   add(ply,'1656','1662','english','Bridgewater township',[5766,4307],
     'Plymouth established a separate township from part of Duxbury. The point marks its vicinity.',bridgewaterRecords);
-  add(ply,'1662',null,'english','Bridgewater township after additional grant',[5766,4307],
+  add(ply,'1662','1686-03-12','english','Bridgewater township after additional grant',[5766,4307],
     'The colony granted additional lands to Bridgewater. The point identifies the township. The added tract boundaries are unresolved here.',bridgewaterRecords);
+  add(ply,'1686-03-12',null,'english','Bridgewater • township bounds agreed with neighbors',
+    [[5585,4022],[5768,4030],[5945,4093],[5982,4234],[5953,4400],[5832,4471],[5728,4438],[5627,4276]],
+    'On March 2, 1685/86 Old Style the Plymouth court acknowledged the bounds settled with adjoining towns. The sketch uses the surveyed Taunton line on the west and the distance calls from the town center. The pond and river crossings on the south and the adjoining town lines on the east remain approximate. The earlier Satucket deed and the later agreement establish different extents.',
+    'https://ldsgenealogy.com/MA/books/History-of-Bridgewater-Massachusetts-part-2.htm');
   const bristolDeed = 'https://storage.googleapis.com/stateless-navigator-rihs-org/3550/13/35_Rebel-Treatment-of-the-Tories-During-the-Revolution.pdf';
-  const bristolWaterfront = 'https://preservation.ri.gov/sites/g/files/xkgbur406/files/pdfs_zips_downloads/national_pdfs/bristol/bris_bristol-waterfront-hd.pdf';
   // The deed covers the two named necks south of Sowams. The land mask clips
   // the marine sides of this envelope. The cross-neck line is approximate.
   const mountHopeNecks = [[5206,4915],[5230,4894],[5300,4894],[5350,4915],
@@ -314,7 +328,8 @@
   add(ply,'1680-09-24','1681-09-11','deed-extent','Mount Hope and Poppasquash Grand Deed',mountHopeNecks,
     'Plymouth conveyed the two necks to John Walley, Nathaniel Oliver, Nathaniel Byfield and Stephen Burton on September 14 Old Style. The land lay south of Sowams between Narragansett and Mount Hope bays. The northern line is approximate. Rhode Island continued to claim the area.',bristolDeed);
   add(ply,'1681-09-11',null,'english','Bristol township on the Mount Hope lands',mountHopeNecks,
-    'The proprietors and inhabitants chose the name Bristol on September 1 Old Style. The polygon shows the approximate extent of the earlier conveyance. The original town plan covered a smaller waterfront area. The competing Rhode Island claim persisted.',bristolWaterfront);
+    'The proprietors and inhabitants organized locally and chose the name Bristol on September 1 Old Style. Plymouth incorporation was a separate event. The polygon shows the earlier conveyance around the smaller waterfront plan. The cadastral reconstruction shows subsequent allotments through the 1690s. The competing Rhode Island claim persisted.',
+    'https://www.bristolri.gov/DocumentCenter/View/573/Settlement-and-Early-History-of-Bristol-PDF');
 
   const plymouthTownDates = 'https://www.sec.state.ma.us/divisions/cis/historical/incorporation-settlement.htm';
   const capeSettlement = 'https://stellwagen.noaa.gov/library/pdfs/sbnms_mhe_report.pdf';
@@ -332,14 +347,18 @@
     'https://ldsgenealogy.com/MA/books/Our-country-and-its-people-a-descriptive-and-biographical-record-of-Bristol-County-Massachusetts-part-23.htm');
   add(ply,'1645',null,'english','Rehoboth township at Seekonk',[5070,4740],
     'Plymouth Colony incorporated Rehoboth in 1645. Its settlement at Seekonk preceded the 1667 division that created Swansea to the south.',plymouthTownDates);
-  add(ply,'1659-04-12','1683-07','claim','Freemen’s Purchase on the Taunton River',[5691,4755],
-    'A group of 26 Plymouth Colony purchasers acquired land from Wamsutta and Tattapanum. The tract included parts of later Freetown and Fall River. The point marks the existing Freetown locality. The deed corners remain unregistered.',
+  const freetownBounds = [[5528,4630],[5669,4607],[5736,4778],[5702,4900],[5570,4900],
+    [5530,4935],[5500,4900],[5520,4800],[5546,4734]];
+  add(ply,'1659-04-12','1683-07','deed-extent','Freemen’s Purchase on the Taunton River',freetownBounds,
+    'A group of 26 Plymouth Colony purchasers acquired land from Wamsutta and Tattapanum. The approximate footprint follows the east side of the Taunton River from the northern brook vicinity toward the Quequechan in what became Fall River. The published descriptions put the inland reach at about four miles. Several individual corners remain unregistered.',
     'https://www.mass.gov/doc/freetown/download');
-  add(ply,'1683-07',null,'english','Freetown township',[5691,4755],
-    'Freetown was established as a town out of the earlier Freemen’s Purchase. The point locates the town. Fall River was separated in a later period.',
+  add(ply,'1683-07',null,'english','Freetown township',freetownBounds,
+    'Freetown was established as a town out of the earlier Freemen’s Purchase. The approximate historic footprint includes the north part of later Fall River. The town date describes jurisdiction and leaves the extent of individual farm occupation open.',
     'https://www.freetownma.gov/DocumentCenter/View/3509/Fiscal-Year-2023-PDF');
-  add(ply,'1667-11-09',null,'english','New Swansea township grant',[5322,4797],
-    'Plymouth created New Swansea between the salt water and Taunton River against the bounds of Taunton and Rehoboth. The grant protected earlier individual interests and noted overlapping Rehoboth and Wannamoisett meadows. The point marks the town. October 30 Old Style is November 9 Gregorian.',
+  add(ply,'1667-11-09',null,'english','New Swansea township grant',
+    [[5090,4761],[5258,4658],[5396,4647],[5528,4630],[5546,4734],[5520,4800],[5500,4890],
+      [5399,4911],[5350,4887],[5300,4884],[5230,4884],[5206,4899],[5127,4893],[5077,4833]],
+    'Plymouth created New Swansea between the bay, Taunton River, and the lands of Taunton and Rehoboth. The approximate outline uses the river and bay frontage and includes land later divided into Warren, Barrington and Somerset. The inland boundaries and the shared Wannamoisett meadows are generalized. October 30 Old Style is November 9 Gregorian.',
     'https://ldsgenealogy.com/MA/books/Our-country-and-its-people-a-descriptive-and-biographical-record-of-Bristol-County-Massachusetts-part-3.htm');
   // Anawan Historical Society's North Purchase outline, with the Blackstone
   // traced from the present Cumberland boundary and tied to the same
@@ -378,12 +397,34 @@
     nemasketTown);
   add(ply,'1677-07-07',null,'english','Middleborough vote to rebuild',[5968,4531],
     'The inhabitants and proprietors voted to reoccupy their holdings and rebuild after wartime destruction. The meeting took place in Plymouth on June 27 Old Style. The marker locates Middleborough, the town to be rebuilt.',nemasketTown);
-  add(ply,'1672-10-08',null,'claim','Taunton South Purchase',[5443,4632],
-    'Metacom conveyed the first section to a committee of Taunton associates. It ran three miles along the Taunton River and four miles inland. September 28 Old Style is October 8 Gregorian. The point locates the later Dighton district. The description leaves the starting riverbank corner uncertain.',
-    'https://ldsgenealogy.com/MA/books/Our-country-and-its-people-a-descriptive-and-biographical-record-of-Bristol-County-Massachusetts-part-2.htm');
-  add(ply,'1672-10-11',null,'claim','Taunton South Purchase, second deed',null,
-    'The October 1 Old Style deed conveyed a second tract, one mile wide on the Taunton River and four miles inland, to Plymouth treasurer Constant Southworth, who transferred it to the proprietors’ committee. The bounds require the original deed or a survey identifying the one-mile reach.',
-    'https://ldsgenealogy.com/MA/books/Our-country-and-its-people-a-descriptive-and-biographical-record-of-Bristol-County-Massachusetts-part-2.htm');
+  const tauntonRecords = 'https://highlanderjuan.com/wp-content/uploads/2019/02/Samuel-H-Emery-History-of-Taunton-Massachusetts.pdf';
+  // Three Mile River and the Great River anchor the deeds. The inland
+  // corners follow the bearing and distance calls at local artwork scale.
+  const southPurchase = [[5558,4589],[5550,4612],[5560,4637],[5541,4666],
+    [5535,4690],[5395,4665],[5418,4565]];
+  const southStrip = [[5535,4690],[5528,4714],[5522,4728],[5382,4703],[5395,4665]];
+  add(ply,'1672-10-11','1672-11-05','deed-extent','Metacom • Taunton South Purchase first deed',southPurchase,
+    'Metacom’s deed is dated September 28 Old Style and was acknowledged and delivered October 1. It begins at Nonestecomeck (Three Mile River), runs three miles south by west and four miles inland, and meets the older Taunton bounds. The inland corners are approximate. The deed concerns title and does not establish the date of farm occupation.',
+    tauntonRecords);
+  add(ply,'1672-10-11',null,'deed-extent','Metacom • Taunton South Purchase second deed',southStrip,
+    'The October 1 Old Style instrument conveyed an adjoining mile of river frontage, extending four miles west, to Constant Southworth. He assigned the interest to Taunton’s committee. The approximate strip also fell within the dispute with Swansea. The later agreement distinguished river frontage from inland property and left meadow rights in both towns.',
+    tauntonRecords);
+  add(ply,'1672-11-05',null,'english','Taunton • South Purchase jurisdiction',southPurchase,
+    'The Plymouth court assigned the first three-mile tract to Taunton township on October 26 Old Style, subject to conditions involving payment and access to meadows at Swansea. The red outline shows the approximate area of the court’s township award. Swansea’s prior grant and later proprietary agreement complicate the precise southwest boundary.',
+    tauntonRecords);
+
+  // Follow the peninsula between the Taunton and Assonet channels.
+  // The northern closure approximates the inland cross-neck boundary.
+  const assonetNeck = [[5549,4684],[5576,4685],[5583,4704],[5579,4715],
+    [5570,4727],[5564,4737],[5551,4755],[5542,4756],[5538,4737],[5534,4722],[5537,4704]];
+  const assonetRecords = 'https://www.colonialsociety.org/node/398';
+  add(ply,'1673','1676','indigenous','Piowant • Assonet Neck',assonetNeck,
+    'A 1673 record identifies Piowant’s land bounded in part by the Taunton and Assonet rivers. The rivers locate the peninsula and the inland line is approximate. Plymouth later took the neck as conquered land.',assonetRecords);
+  add(ply,'1677-11-22','1682-07-17','deed-extent','Plymouth sale of Assonet Neck',assonetNeck,
+    'Plymouth seized the neck in the war and sold it to six men of Taunton on November 12 Old Style to meet war debts. This deed follows a documented Indigenous holding and records a colonial sale. The township annexation followed in 1682.',assonetRecords);
+  add(ply,'1682-07-17',null,'english','Taunton • Assonet Neck annexation',assonetNeck,
+    'The Plymouth General Court’s July 7 Old Style session ordered Assonet Neck into Taunton township. The two waterways define the peninsula; the inland cut is approximate. The municipal decision followed the colonial seizure, sale and division.',
+    'https://upload.wikimedia.org/wikipedia/commons/c/c7/Records_of_the_colony_of_New_Plymouth%2C_in_New_England_-_printed_by_order_of_the_legislature_of_the_Commonwealth_of_Massachusetts_%28IA_cu31924070695105%29.pdf#page=110');
   const sakonnetSurvey = 'https://preservation.ri.gov/sites/g/files/xkgbur406/files/pdfs_zips_downloads/survey_pdfs/little_compton.pdf';
   const sakonnetAllotments = 'https://tile.loc.gov/storage-services/public/gdcmassbookdig/twohundredthanni00unit/twohundredthanni00unit.pdf';
   // The first surveyed block runs from the river to the line of the Common,
@@ -398,8 +439,8 @@
   add(ply,'1675-03-11','1682','english','Plymouth’s Sakonnet township',sakonnetFirst,
     'The March 1, 1674/75 Old Style court grant authorized the proprietors to govern as a township. The polygon shows the first allotment block, drawn in 1674. Sakonnet people continued to live in the area. Court records, volume 5, page 162.',
     'https://upload.wikimedia.org/wikipedia/commons/0/0b/Records_of_the_colony_of_New_Plymouth%2C_in_New_England_-_printed_by_order_of_the_legislature_of_the_Commonwealth_of_Massachusetts_%28IA_cu31924070695113%29.pdf');
-  add(ply,'1682',null,'english','Little Compton township',[5395,5406],
-    'The town was incorporated under Plymouth Colony. The early grant and later municipal limits developed through separate changes in landholding and jurisdiction.',sakonnetSurvey);
+  add(ply,'1682',null,'english','Little Compton township • first allotment district',sakonnetFirst,
+    'The town was incorporated under Plymouth Colony. The outline retains the first surveyed allotment district as a documented part of the township. It omits later allotments with unresolved perimeters. Sakonnet landholding continued nearby.',sakonnetSurvey);
   add(ply,'1661','1673-08-10','claim','Plymouth authorization to buy Sakonnet lands',[5395,5406],
     'The Plymouth court let freemen and former servants with land due to them organize a purchase on the Sakonnet River. The authorization preceded the deed and its surveyed allotments.',sakonnetSurvey);
   add(ply,'1673',null,'claim','Second Sakonnet proprietors’ purchase',[5395,5406],
@@ -443,7 +484,8 @@
   add(ply,'1652-12-09','1664-06-18','deed-extent','Dartmouth proprietors’ purchase',dartmouthBounds,
     'Ousamequin and Wamsutta conveyed land at Buzzards Bay to Plymouth purchasers on November 29, 1652 Old Style. The polygon approximates the purchase district around Acushnet, Sconticut, Ponagansett and Coaksett using the later town footprint. The inland deed lines were clarified in 1664 and are schematic here.',dartmouth);
   add(ply,'1664-06-18','1675-07','english','Old Dartmouth under Plymouth Colony',dartmouthBounds,
-    'The Plymouth court recognized Dartmouth as a town on June 8 Old Style. The envelope covers the named Acushnet, Sconticut, Ponagansett and Coaksett areas. Its inland lines are schematic. Wampanoag people continued to live here.',dartmouth);
+    'The Plymouth court recognized Dartmouth as a town on June 8 Old Style. The envelope covers Acushnet, Sconticut, Ponagansett and Coaksett using the later survey as a guide. Philip’s agent John Sassamon set out boundary courses beginning November 19 Old Style. The return gives three- and eight-mile calls at Acushnet and a six-and-a-half-mile call at Acoaxet. The inland corners remain schematic. Wampanoag people continued to live here.',
+    'https://cms2.revize.com/revize/westportma/Documents/Departments/Planning/GIS%20And%20Maps/lib.2008.049.pdf?t=202508080914350');
   add(ply,'1675-07','1678-06-30','contested','Dartmouth during war and rebuilding',dartmouthBounds,
     'Most houses were destroyed in 1675. Plymouth ordered residents to rebuild in compact villages that October. The old municipal outline shows where claims continued while occupation and defense contracted. The next surviving town meeting record is from June 1678.', 'https://firearmslaw.duke.edu/assets/1856%2C-ma%2C-records-of-the-colony-of-new-plymouth-in-new-england%2C-vol.-5-%281668-1678%29%2C-act-of-oct.-4%2C-1675%2C-mass.-gen.-laws.pdf');
   add(ply,'1678-06-30',null,'english','Old Dartmouth after wartime destruction',dartmouthBounds,

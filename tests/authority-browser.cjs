@@ -13,6 +13,18 @@ async function main() {
     assert.equal(await page.locator('.leaflet-control-layers').getByText('Political authority at selected date').count(), 0);
 
     const periods = [
+      ['1666-12-10', 'Huntington • settled northern lands under Nicolls', '#b32932'],
+      ['1674-11-10', 'Huntington • northern town lands under restored English rule', '#b32932'],
+      ['1677-04-04', 'Smithtown • Andros confirmation', '#b32932'],
+      ['1694-10-15', 'Huntington • Fletcher township confirmation', '#b32932'],
+      ['1667-03-17', 'Brookhaven • Nicolls township bounds', '#b32932'],
+      ['1674-11-10', 'Brookhaven • English town administration restored', '#b32932'],
+      ['1686-03-12', 'Bridgewater • township bounds agreed with neighbors', '#b32932'],
+      ['1687-01-06', 'Brookhaven • Dongan trustees', '#b32932'],
+      ['1640-11-12', 'Plymouth township bounds set by the court', '#b32932'],
+      ['1659-04-12', 'Freemen’s Purchase on the Taunton River', '#885a23'],
+      ['1667-11-09', 'New Swansea township grant', '#b32932'],
+      ['1683-07-01', 'Freetown township', '#b32932'],
       ['1637-06-16', 'Cacapeteyno and Pewihas • Pagganck conveyance', '#885a23'],
       ['1640-10-17', 'Fishers Island • Massachusetts conditional grant', '#885a23'],
       ['1641-04-19', 'Fishers Island • Connecticut confirmation', '#885a23'],
@@ -90,6 +102,45 @@ async function main() {
         };
       }, name);
       assert.deepEqual(result, {color, sharedRenderer: true, visible: true}, day);
+    }
+
+    const territorialChanges = [
+      ['1638-09-16', 'Sudbury • first plantation bounds', '#b32932'],
+      ['1639-09-14', 'Sudbury • original township', '#b32932'],
+      ['1640-01-01', 'Sudbury • southern enlargement', '#885a23'],
+      ['1644-06-20', 'Reading • first town center at Lake Quannapowitt', '#b32932'],
+      ['1649-01-01', 'Sudbury • two-mile western grant', '#885a23'],
+      ['1651-12-07', 'Sudbury • western tract under town administration', '#b32932'],
+      ['1684-10-25', 'Sudbury • Indigenous deed for the western tract', '#885a23'],
+      ['1639-01-01', 'Fairfield • four-square town core', '#b32932'],
+      ['1643-01-22', 'Miantonomi • Shawomet deed', '#885a23'],
+      ['1647-01-01', 'Warwick • town lots at the head of Warwick Cove', '#b32932'],
+      ['1648-05-09', 'East Hampton deed • retained Indigenous use', '#885a23'],
+      ['1653-04-12', 'Huntington • Raseokan’s first purchase', '#885a23'],
+      ['1657-01-01', 'Huntington • locally governed settlement core', '#b32932'],
+      ['1658-01-30', 'Narragansett sachems • Pettaquamscutt Hill purchase', '#885a23'],
+      ['1659-06-08', 'Cawjaniquante • Providence twenty-mile deed', '#885a23'],
+      ['1659-06-16', 'Uncas, Owaneco and Attawanhood • Norwich purchase', '#885a23'],
+      ['1660-01-01', 'Norwich • first home lots along the Yantic', '#b32932'],
+      ['1660-05-24', 'Providence • seven-mile first division of proprietary land', '#885a23'],
+      ['1662-04-20', 'Topping and Ogden • overlapping grants west of Canoe Place', '#885a23'],
+      ['1667-03-23', 'East Hampton • Nicolls patent', '#b32932'],
+      ['1667-05-25', 'Quaboag plantation • committee-administered Town Plot', '#b32932'],
+      ['1672-10-11', 'Metacom • Taunton South Purchase first deed', '#885a23'],
+      ['1672-10-11', 'Metacom • Taunton South Purchase second deed', '#885a23'],
+      ['1672-11-05', 'Taunton • South Purchase jurisdiction', '#b32932'],
+      ['1677-11-22', 'Plymouth sale of Assonet Neck', '#885a23'],
+      ['1682-01-01', 'Little Compton township • first allotment district', '#b32932'],
+      ['1682-07-17', 'Taunton • Assonet Neck annexation', '#b32932'],
+    ];
+    for (const [day, name, color] of territorialChanges) {
+      const previousDay = new Date(Date.parse(day) - 86400000).toISOString().slice(0, 10);
+      for (const [selectedDay, expected] of [[previousDay, null], [day, color], [previousDay, null]]) {
+        await page.locator('#map-date').fill(selectedDay);
+        const actual = await page.evaluate(name => territoryMarkersLayer.getLayers()
+          .find(layer => layer._data?.name === name)?.options.fillColor ?? null, name);
+        assert.equal(actual, expected, name + ' on ' + selectedDay);
+      }
     }
 
     for (const [day, visible] of [['1621-01-03', false], ['1621-01-04', true], ['1621-01-03', false]]) {
