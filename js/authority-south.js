@@ -207,20 +207,33 @@
     'A twelve-member jury called by Mittark, his council and people at Gay Head heard testimony and upheld Ompohhannut’s right to a quarter share. The decision was deposited in the Dukes County deed records. The undivided share has no registered parcel boundary. Gay Head petition historical report, p. 16.',gayHead);
   add(ply,'1684-10-30',null,'claim','Nashowaquidsae • Joseph Mittark deed',aquinnah,
     'Joseph Mittark conveyed the neck east of Gay Head to John Mayhew. The point marks nearby Aquinnah. The older settlement name and the deed locate the vicinity, but the neck boundary remains unresolved. Gay Head petition historical report, pp. 16–17, citing Massachusetts House report of 1856, pp. 6–7. Deed dated 20 October 1684 Old Style.',gayHead);
-  add(ply,'1685-05-05','1685-05-22','claim','Manor of Martin’s Vineyard • Dongan patent',noepe,
+  add(ply,'1685-05-05','1685-05-22','deed-extent','Manor of Martin’s Vineyard • Dongan patent',noepe,
     'New York governor Thomas Dongan patented Martha’s Vineyard, the Elizabeth Islands and Noman’s Land as a manor to Matthew Mayhew. The polygon represents the Vineyard component on the existing shore mask. This instrument overlapped earlier titles. New York Land Patents V, pp. 56–60 (English Manuscripts XXXII:60), 25 April 1685 Old Style.', 'https://www.newyorkfamilyhistory.org/knowledgebase/manors-new-york-part-one');
   add(ply,'1685-05-22',null,'claim','Vineyard manor reconveyance • retained holdings',aquinnah,
     'Matthew Mayhew conveyed the manor to Governor Dongan with exceptions for lands previously conveyed and interests retained by Mayhew. The point marks Gay Head, where Dongan asserted a proprietary interest. A full island polygon would include the excepted holdings. Banks, History of Martha’s Vineyard I, pp. 175–177, deed of 12 May 1685 Old Style.', 'https://www.newyorkfamilyhistory.org/knowledgebase/manors-new-york-part-one');
   add(ply,'1687-05-16',null,'contested','Aquinnah • contested Mittark–Mayhew conveyance',aquinnah,
     'Joseph Mittark conveyed an interest at Gay Head to Matthew Mayhew, Dongan’s agent, for £30. Residents protested that the transfer violated a 1681 covenant against alienation. A later inquiry disputed the covenant’s authenticity, and residents continued contesting the decision. The point locates Aquinnah. Gay Head petition historical report, p. 17, deed of 6 May 1687 Old Style.',gayHead);
-  add(ply,'1641-10-23','1659','claim','Mayhew’s proprietary claim to Nantucket',nantucketIsland,
+  add(ply,'1641-10-23','1659-07-12','deed-extent','Mayhew’s proprietary claim to Nantucket',nantucketIsland,
     'James Forrett, agent for the Earl of Stirling, granted Thomas Mayhew, his son Thomas and their associates settlement rights on Nantucket and two adjacent small islands. Annual acknowledgment was due to Stirling. The polygon uses the existing Nantucket shore envelope for the named island. The two small islands are unnamed in the text. Wampanoag sachems continued to negotiate individual land transactions. Indenture of 13 October 1641 Old Style, Wightman, The Mayhew Manor, pp. 7–8.',forrett);
-  add(ply,'1641-11-02',null,'claim','Forrett enlargement • Martin’s Vineyard and Elizabeth Islands',noepe,
+  add(ply,'1641-11-02','1641-11-04','deed-extent','Forrett enlargement • Martin’s Vineyard and Elizabeth Islands',noepe,
     'Forrett extended the Nantucket terms to Thomas Mayhew, his son and associates for planting on Martha’s Vineyard and the Elizabeth Islands. He recited that Nantucket had yet to be wholly surrendered. The polygon marks the Vineyard component only. Wampanoag communities continued on the islands. Edgartown Records I, p. 11, 23 October 1641 Old Style. Wightman, pp. 8–9.',forrett);
-  add(ply,'1641-11-04',null,'claim','Capawok • competing Gorges grant of Martha’s Vineyard',noepe,
-    'Richard Vines, acting for Ferdinando Gorges, granted Thomas Mayhew and associates rights to settle Capawok (Martha’s Vineyard, Noepe), subject to an annual acknowledgment. This claim overlapped the Stirling grant issued by Forrett. The polygon uses the existing shore envelope. The grant supplies no internal boundaries or acreage. Edgartown Records I, p. 9, 25 October 1641 Old Style. Wightman, pp. 9–10.',forrett);
+  add(ply,'1641-11-04','1685-05-05','deed-extent','Capawok • competing Gorges grant of Martha’s Vineyard',noepe,
+    'Richard Vines, acting for Ferdinando Gorges, granted Thomas Mayhew and associates rights to settle Capawok (Martha’s Vineyard, Noepe), subject to an annual acknowledgment. The same island was already named in the Stirling grant issued by Forrett on November 2 Gregorian. This outline carries both overlapping English proprietary claims until the Dongan patent. The polygon uses the existing shore envelope. The grant supplies no internal boundaries or acreage. Edgartown Records I, p. 9, 25 October 1641 Old Style. Wightman, pp. 9–10.',forrett);
   add(ply,'1659',null,'indigenous','Nantucket Wampanoag sachems and retained lands',null,
     'Sachems Wanackmamack and Nickanoose negotiated with the proprietors. Wampanoag-written legal instruments also document the authority of Askammapoo and her delegation to Daniel Spotso. Purchases accumulated in parcels and left Indigenous land elsewhere on the island.',nantucket);
+  const tuckernuckIsland = [[6942,5800],[6970,5800],[7005,5826],[7046,5817],
+    [7103,5823],[7110,5857],[7094,5887],[7076,5887],[7042,5868],[6980,5843],[6940,5812]];
+  const nantucketDeeds = 'https://www.gutenberg.org/files/70447/70447-h/70447-h.htm';
+  add(ply,'1659-07-12','1687-07-07','deed-extent','Mayhew’s Nantucket patent rights to nine purchasers',nantucketIsland,
+    'Mayhew conveyed his English patent interest on July 2 Old Style. The outline shows Nantucket as named in the instrument. He retained a twentieth share and a choice of neck. The purchasers negotiated separate deeds with Wampanoag landholders, whose houses, planting and land rights continued.',nantucketDeeds);
+  add(ply,'1687-07-07',null,'deed-extent','Dongan patent to the trustees of Sherburne',nantucketIsland,
+    'On June 27 Old Style Dongan granted corporate rights to the Sherburne trustees. On land that Wampanoag proprietors still held, the trustees received an exclusive right to purchase. This outline depicts the patent scope with its existing Indigenous land interests.',
+    'https://www.gutenberg.org/files/70447/70447-h/70447-h.htm');
+  add(ply,'1659-10-20','1662-03-02','deed-extent','Mayhew’s Tuckernuck patent conveyance',tuckernuckIsland,
+    'On October 10 Old Style Thomas Mayhew conveyed his patent interest on Tuckernuck to four members of the Coffin family. The island establishes the asserted geographic scope. Wampanoag title was the subject of a later, separate deed.',
+    'https://upload.wikimedia.org/wikipedia/commons/4/4d/The_life_of_Admiral_Sir_Isaac_Coffin%2C_baronet%2C_his_English_and_American_ancestors%3B_%28IA_lifeadmiralsiris00amor%29.pdf');
+  add(ply,'1662-03-02',null,'deed-extent','Wanackmamack’s undivided Tuckernuck interest',tuckernuckIsland,
+    'Wanackmamack conveyed a half interest to the Coffins on February 20, 1661/62 Old Style. The outline locates the entire island because the deed gives no line dividing the half interest. A second payment depended on determining the sachem’s ownership, and Ahkeiman later asserted a competing claim.',nantucketDeeds);
   add(ply,'1659','1673','english','English proprietors at Capaum, Nantucket',[7310,5867],
     'The colonists acquired rights from Mayhew and negotiated separately with island sachems. The early settlement stood near Capaum. Its footprint and the succession of deed parcels are unresolved.',nantucket);
   add(ply,'1673','1692-05-26','english','Sherburne, Nantucket, under New York',[7395,5883],
@@ -298,7 +311,7 @@
   // the marine sides of this envelope. The cross-neck line is approximate.
   const mountHopeNecks = [[5206,4915],[5230,4894],[5300,4894],[5350,4915],
     [5351,5050],[5320,5085],[5200,5085],[5190,4970]];
-  add(ply,'1680-09-24','1681-09-11','claim','Mount Hope and Poppasquash Grand Deed',mountHopeNecks,
+  add(ply,'1680-09-24','1681-09-11','deed-extent','Mount Hope and Poppasquash Grand Deed',mountHopeNecks,
     'Plymouth conveyed the two necks to John Walley, Nathaniel Oliver, Nathaniel Byfield and Stephen Burton on September 14 Old Style. The land lay south of Sowams between Narragansett and Mount Hope bays. The northern line is approximate. Rhode Island continued to claim the area.',bristolDeed);
   add(ply,'1681-09-11',null,'english','Bristol township on the Mount Hope lands',mountHopeNecks,
     'The proprietors and inhabitants chose the name Bristol on September 1 Old Style. The polygon shows the approximate extent of the earlier conveyance. The original town plan covered a smaller waterfront area. The competing Rhode Island claim persisted.',bristolWaterfront);
@@ -337,10 +350,10 @@
     [4949,4404],[4936,4398],[4933,4383],[4920,4357],[4897,4340],
     [4877,4322],[4869,4294],[4846,4276],[4831,4272],[4857,4242],
     [4884,4208]];
-  add(ply,'1661-04-18','1666-04-20','claim','Rehoboth North Purchase from Wamsutta',northPurchase,
+  add(ply,'1661-04-18','1666-04-20','deed-extent','Rehoboth North Purchase from Wamsutta',northPurchase,
     'Thomas Willett negotiated the purchase from Wamsutta, recorded April 8 Old Style. The approximate outline includes the Attleborough Gore, later Cumberland. It follows the Blackstone, the reconstructed Massachusetts Bay line, Taunton North Purchase and the northern edge of original Rehoboth.',
     'https://www.town.rehoboth.ma.us/sites/g/files/vyhlif4911/f/uploads/rehoboth_historic_sites_booklet.pdf#page=3');
-  add(ply,'1666-04-20','1694-10-29','claim','Plymouth confirmation of the Rehoboth North Purchase',northPurchase,
+  add(ply,'1666-04-20','1694-10-29','deed-extent','Plymouth confirmation of the Rehoboth North Purchase',northPurchase,
     'Plymouth confirmed the purchase to the inhabitants of Rehoboth on April 10 Old Style. This outline includes the Gore west of the modern state border. The confirmation did not establish occupancy across the tract.',
     'https://ldsgenealogy.com/MA/books/The-History-of-Rehoboth-Bristol-County-Massachusetts-1836-part-5.htm');
   add(ply,'1694-10-29',null,'english','Attleborough township in the Province of Massachusetts Bay',northPurchase,
@@ -350,7 +363,7 @@
   // registered to the artwork using local Census town anchors.
   const tauntonNorth = [[5585,4022],[5627,4276],[5326,4206],
     [5368,4440],[5342,4443],[5199,4199]];
-  add(ply,'1668-06-11',null,'claim','Taunton North Purchase',tauntonNorth,
+  add(ply,'1668-06-11',null,'deed-extent','Taunton North Purchase',tauntonNorth,
     'Plymouth Colony agents conveyed this tract on June 1 Old Style, as dated in Chaffin’s deed transcription. Clark’s 1859 reconstruction follows Bridgewater’s western bound, turns at Cobbler’s Corner around the older Taunton tract, and meets the Rehoboth and Attleborough lines. The northern edge follows Clark’s later reconstruction of the Massachusetts line, disputed into the eighteenth century. The separately excepted Bundy and Briggs grants are unlocated within this outline. Punkapoag people also asserted a claim to part of the tract.',
     'https://upload.wikimedia.org/wikipedia/commons/f/f8/A_history_of_the_town_of_Norton%2C_Bristol_County%2C_Massachusetts%2C_from_1669-1859%3B_%28IA_historyoftownofn00clar_0%29.pdf#page=38');
   add(ply,'1694',null,'english','Tiverton township in the Province of Massachusetts Bay',[5383,5159],
@@ -379,7 +392,7 @@
   add(ply,'1673-08-10','1673-11-11','claim','Awashonks’s initial Sakonnet deed',[5420,5374],
     'Awashonks conveyed land on July 31 Old Style. The deed ran from the Sakonnet River to the head of Packet Brook and referenced a marked oak in Tempe Swamp. Weetamoo and Mammanuah subsequently asserted rights. The oak and the eastern survey line remain unlocated.',
     'https://sailsinc.org/durfee/phillipsfascicle1.pdf#page=140');
-  add(ply,'1673-11-11','1675-03-11','claim','First Sakonnet proprietors’ purchase',sakonnetFirst,
+  add(ply,'1673-11-11','1675-03-11','deed-extent','First Sakonnet proprietors’ purchase',sakonnetFirst,
     'An enlarged conveyance on November 1 Old Style followed Awashonks’s July deed and competing claims. This approximate outline covers the first surveyed block along the Sakonnet River, from the Tiverton line near Packet Brook south to Taylor’s Lane and inland to the line of the Common. The Rhode Island survey estimates about four and a half square miles.',
     sakonnetAllotments);
   add(ply,'1675-03-11','1682','english','Plymouth’s Sakonnet township',sakonnetFirst,
@@ -427,8 +440,8 @@
     'Tribal leaders reserved about 25 square miles by deed. Mashpee maintained its own government within a praying town. The acreage and place are documented, but the deed lines are not registered on this artwork.',mashpee);
   add(ply,'1685',null,'indigenous','Mashpee lands confirmed by Plymouth court',[6667,5043],
     'Plymouth confirmed the earlier deed in 1685. The land remained in Wampanoag hands under local governance.',mashpee);
-  add(ply,'1652','1664-06-18','claim','Dartmouth proprietors’ purchase',dartmouthBounds,
-    'Wampanoag leaders conveyed land at Buzzards Bay to Plymouth purchasers in 1652. The polygon approximates the purchase district around Acushnet, Sconticut, Ponagansett and Coaksett using the later town footprint. The inland deed lines were clarified in 1664 and are schematic here.',dartmouth);
+  add(ply,'1652-12-09','1664-06-18','deed-extent','Dartmouth proprietors’ purchase',dartmouthBounds,
+    'Ousamequin and Wamsutta conveyed land at Buzzards Bay to Plymouth purchasers on November 29, 1652 Old Style. The polygon approximates the purchase district around Acushnet, Sconticut, Ponagansett and Coaksett using the later town footprint. The inland deed lines were clarified in 1664 and are schematic here.',dartmouth);
   add(ply,'1664-06-18','1675-07','english','Old Dartmouth under Plymouth Colony',dartmouthBounds,
     'The Plymouth court recognized Dartmouth as a town on June 8 Old Style. The envelope covers the named Acushnet, Sconticut, Ponagansett and Coaksett areas. Its inland lines are schematic. Wampanoag people continued to live here.',dartmouth);
   add(ply,'1675-07','1678-06-30','contested','Dartmouth during war and rebuilding',dartmouthBounds,

@@ -3,8 +3,26 @@
   const valley = 'Massachusetts Bay and interior';
   const sound = 'Connecticut and the Sound';
   const bay = 'Rhode Island and Narragansett Bay';
+  const pagganckShore = [[421,7229], [428,7225], [432,7226], [435,7229], [435,7234], [432,7238], [426,7239], [424,7237], [425,7231], [422,7233]];
+  const fishersShore = [[3930,6001], [3934,5995], [3938,5994], [3938,5992], [3944,5988], [3944,5984], [3950,5975], [3952,5984], [3955,5984], [3960,5979], [3961,5961], [3955,5957], [3955,5953], [3959,5947], [3962,5947], [3971,5953], [3984,5955], [3985,5960], [3978,5971], [3978,5975], [3981,5976], [3985,5985], [3992,5985], [3990,5979], [3993,5976], [3993,5971], [4004,5965], [4010,5953], [4011,5940], [4015,5936], [4028,5936], [4032,5939], [4037,5939], [4041,5937], [4049,5937], [4054,5931], [4071,5932], [4075,5927], [4080,5928], [4085,5932], [4088,5932], [4089,5930], [4101,5931], [4102,5925], [4097,5920], [4101,5910], [4106,5910], [4112,5915], [4123,5915], [4124,5913], [4129,5913], [4125,5919], [4124,5925], [4118,5929], [4114,5936], [4106,5938], [4096,5936], [4093,5941], [4085,5938], [4085,5940], [4079,5945], [4079,5950], [4077,5951], [4060,5946], [4051,5954], [4047,5961], [4028,5965], [4018,5978], [4010,5984], [4005,5993], [3998,5998], [3988,5998], [3983,6000], [3974,5993], [3965,5992], [3955,6002], [3946,6006], [3931,6008]];
   const springfieldDeed = 'https://www.massmoments.org/teacher-resources/grades-5-8/e-ms-unit-1-two-cultures-collide/lesson-a/activity-3.html';
   const deeds = [
+    [sound, '1640-10-17', 'Fishers Island • Massachusetts conditional grant', fishersShore,
+      'The Massachusetts General Court granted Fishers Island to John Winthrop Jr. on October 7 Old Style, subject to rights asserted by Connecticut and Saybrook. The outline follows the island shore.',
+      'https://www.seekingmyroots.com/members/files/H000565.pdf', '1641-04-19'],
+    [sound, '1641-04-19', 'Fishers Island • Connecticut confirmation', fishersShore,
+      'Connecticut allowed Winthrop’s grant on April 9 Old Style, reserving its jurisdiction. Massachusetts had made a conditional grant the year before. The later Pequot conveyance was a separate transaction.',
+      'https://blockbefore.com/ct/history-new-london-county-1906-001-text-new-london-ct.html', '1644'],
+    [sound, '1644', 'Munnatawket • reported Pequot conveyance', fishersShore,
+      'A later patent recites a purchase of Fishers Island from Pequot landholders. The original deed is missing and its terms and individual signatories remain unresolved. The shoreline locates the island described in the later record.',
+      'https://fergusonmuseum.org/wp-content/uploads/2013/02/archeological-exp00ferg.pdf', '1668-04-07'],
+    [sound, '1668-04-07', 'Fishers Island • Winthrop manor patent', fishersShore,
+      'Governor Richard Nicolls issued the April 7 Gregorian patent constituting the island as a township and manor. It followed the earlier grants and reported Pequot conveyance. The outline shows the extent asserted by the patent.',
+      'https://www.newyorkfamilyhistory.org/knowledgebase/manors-new-york-part-one'],
+    ['Hudson Valley and Manhattan', '1637-06-16', 'Cacapeteyno and Pewihas • Pagganck conveyance',
+      pagganckShore,
+      'The Dutch land papers name Cacapeteyno and Pewihas and record consent of the Keshaechquereren community for the conveyance to Wouter van Twiller. The shoreline bounds this property transaction. The deed has a different date and purpose from the 1624 company settlement.',
+      'https://nc-chap.org/resources/CTGehring_Land_Papers.pdf'],
     [valley, '1636-07-25', 'Commucke and Matanchan • Agawam west-bank deed',
       [[2735,3910],[2927,3942],[2920,4008],[2907,4050],[2883,4092],[2746,4085],[2708,3983]],
       'Commucke and Matanchan acted for Agawam rights holders including Cuttonis, Kewanusk and Niarum. The deed names meadows around Agawam and Quana. This sketch shows their vicinity west of the Connecticut. The deed excepts already planted ground and preserves fishing, hunting and gathering, with payment for crops damaged by English cattle.',
@@ -42,7 +60,7 @@
       'Wyandanch, his wife and their son described a tract between Huntington and Setauket, from Cow Harbor toward Arhata-a-munt and south to a great hollow. The schematic outline uses the north-shore corridor and the deed’s stated inland reach. The eastern landmark and hollow remain uncertain. Nissequogue and Huntington claims were disputed, and later Smithtown jurisdiction was a separate development.',
       'https://lihj.cc.stonybrook.edu/2022/articles/wyandanch-and-the-dispossession-of-indian-land-on-long-island-new-yorkgrand-sachem-puppet-or-culture-broker/'],
   ];
-  for (const [region, from, name, ring, detail, url] of deeds) {
-    window.authorityRecords.push({region, from, name, ring, detail, url, status: 'deed-extent'});
+  for (const [region, from, name, ring, detail, url, until] of deeds) {
+    window.authorityRecords.push({region, from, until, name, ring, detail, url, status: 'deed-extent'});
   }
 }
