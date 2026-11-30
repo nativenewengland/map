@@ -73,7 +73,8 @@ async function main() {
       ['1635-09-28', 'Hingham • Town Street and Broad Cove lots', '#b32932'],
       ['1665-03-09', 'Dorchester • Allen’s Plain and Savin Hill', '#b32932'],
       ['1665-03-09', 'Roxbury • meetinghouse village and Fort Hill', '#b32932'],
-      ['1665-03-09', 'Scituate • palisaded Kent Street settlement', '#b32932'],
+      ['1643-03-16', 'Scituate • palisaded Kent Street settlement', '#b32932'],
+      ['1665-03-09', 'Scituate • North River and Indian Head Pond township', '#b32932'],
       ['1665-03-09', 'Weymouth • North Weymouth settlement', '#b32932'],
       ['1665-03-09', 'Nonotuck west-bank deed • Northampton', '#885a23'],
       ['1665-03-09', 'Nolwotogg east-bank deed • Hadley', '#885a23'],
@@ -124,7 +125,7 @@ async function main() {
       ['1654-01-01', 'Great Harbor • west-shore home lots', '#b32932'],
       ['1660-01-01', 'Suckanesset • Salt Pond and Fresh Pond settlement', '#b32932'],
       ['1661-01-01', 'Nantucket home lots • western arm of Hummock Pond', '#b32932'],
-      ['1671-07-18', 'Edgartown • chartered town at Great Harbor', '#b32932'],
+      ['1671-07-18', 'Edgartown • mainland municipal district', '#b32932'],
       ['1677-08-02', 'Woods Hole • Little Harbor allotments', '#b32932'],
       ['1678-01-01', 'Sherburne • Wescoe Acre Lots', '#b32932'],
       ['1686-06-14', 'Falmouth • township succeeds Suckanesset village district', '#b32932'],
@@ -292,6 +293,8 @@ async function main() {
     assert.equal(await page.evaluate(() => allMarkers.filter(marker =>
       marker._data?.name === 'Noank' && marker.updateDestructionFade).length), 1);
     for (const [name, day, opacity] of [
+      ['Hastings (Manursing Island), NY', '1665-05-21', 1], ['Hastings (Manursing Island), NY', '1665-06-06', 0.5],
+      ['Hastings (Manursing Island), NY', '1665-06-22', null], ['Rye (mainland), NY', '1665-06-22', 1],
       ['Providence', '1676-04-24', 0.5], ['Providence', '1676-05-10', null], ['Providence', '1676-08-24', 1],
       ['Brookfield, MA', '1675-10-01', null], ['Brookfield, MA', '1686-01-01', 1],
       ['Groton, MA', '1676-04-02', null], ['Groton, MA', '1678-01-01', 1],

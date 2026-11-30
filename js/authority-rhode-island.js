@@ -135,4 +135,39 @@
   add('1678',null,'english','Kings Towne • rebuilt Cocumscussoc settlement',millCove,
     'The rebuilt Smith house faced Mill Cove on the site of the former trading and military station. The surviving structure and documentary evidence anchor renewed settlement in 1678. This footprint covers its immediate farm setting. The much larger Updike plantation acreage belongs to a later period.',
     kingstownSurvey);
+
+  // First inland range reconstructed from the land-evidence books and the
+  // 1716 Hall plat. The existing cove district supplies the separate house lots.
+  const hall = 'https://ldsgenealogy.com/RI/Notes-and-queries-concerning-the-early-bounds-and-divisions-of-the-township-of-East-Greenwich-as-set-forth-in-William-Halls-plat-1716.htm';
+  add('1678-04',null,'english','East Greenwich • first inland farm division',
+    [[4706,5011],[4901,5006],[4904,5048],[4708,5059]],
+    'In April 1678 the Assembly settled priority between East Greenwich and the Fones purchasers in favor of laying out the town first. Farm and house lots were subsequently allotted. Of the original 5,000 acres, 4,500 were intended for farms. The first inland division ran west from the shore district along the Warwick boundary. Deeds checked against William Hall’s later plat place its southern edge roughly half a mile north of Frenchtown Road. The lost original survey leaves the corners approximate.',hall);
+  add('1686-10-22','1700-02-24','claim','Frenchtown • agreement with the Huguenot refugee families',null,
+    'On October 12 Old Style the Narragansett proprietors agreed on land for the French Protestant settlement. Families built houses and a church on land also claimed by East Greenwich. The French language of the congregation did not place it under the French Crown. Some individual farm titles overlapped, and the dates of particular evictions differ.',
+    'https://upload.wikimedia.org/wikipedia/commons/1/1f/Memoir_concerning_the_French_settlements_and_French_settlers_in_the_colony_of_Rhode_Island_%28IA_cu31924008082335%29.pdf');
+  add('1700-02-24',null,'english','East Greenwich • southern farm district and Frenchtown',
+    [[4708,5059],[4904,5048],[4913,5055],[4909,5082],[4912,5100],
+     [4889,5104],[4866,5120],[4831,5124],[4798,5126],[4712,5133]],
+    'On February 14, 1699/1700 Old Style, according to Pierre Ayrault’s protest, the Assembly accepted a replacement for the missing East Greenwich plat. Private farm layouts farther south appear by 1682, followed by competing Huguenot settlement in 1686. By 1700 the town exercised jurisdiction south through Frenchtown toward the Ten Rod Road. The inner and outer limits are generalized from land evidence and Hall’s later survey. The confirmation did not resolve every farm title.',hall);
+
+  add('1657-04-07',null,'deed-extent','Koshtosh • Aquopimokuk (Gould Island) to Thomas Gould',
+    [[5145,5318],[5155,5318],[5158,5344],[5145,5346]],
+    'The March 28 Old Style conveyance to Thomas Gould concerns the small island east of Conanicut. Its identifiable shore supports an island extent. Later shares passed by private transfer. The separate Jamestown incorporation describes Conanicut itself.',
+    'https://ldsgenealogy.com/RI/books/History-of-Newport-County-Rhode-Island-From-the-year-1638-to-the-year-1887-including-the-settlement-of-its-towns-and-their-subsequent-progress-part-68.htm');
+  add('1658-06-01',null,'deed-extent','Cachanaquoant • Acquedneessuck (Dutch Island) conveyance',
+    [[5038,5394],[5064,5394],[5063,5418],[5036,5423]],
+    'The separate May 22 Old Style instrument identifies Acquedneessuck west of Conanicut and payment to Cachanaquoant. English proprietors transferred fractional shares that July. This record supplies an island-specific date even though later summaries group the transaction with the 1657 purchase of Conanicut. The bounds are those of the island.',
+    'https://ldsgenealogy.com/RI/books/Rhode-Island-land-evidences-vol-I-1648-1696-abstracts-part-5.htm');
+
+  const newportLandEvidence = 'https://upload.wikimedia.org/wikipedia/commons/6/64/Rhode_Island_land_evidences%2C_vol._I%2C_1648-1696%2C_abstracts_%28IA_rhodeislandlande00wort%29.pdf';
+  const newportIslets = [
+    ['Nomtussmuck (Goat Island)',[[5177,5431],[5183,5432],[5189,5440],
+      [5189,5454],[5180,5455],[5177,5445]]],
+    ['Weenachassett (Coasters Harbor Island)',[[5173,5380],[5180,5379],
+      [5188,5382],[5186,5392],[5183,5398],[5185,5406],[5177,5406],[5173,5396]]]
+  ];
+  for (const [islet, ring] of newportIslets) {
+    add('1673-05-11',null,'english','Newport • town common on ' + islet,ring,
+      'On May 1 Old Style Newport acquired the islands off its harbor from Benedict Arnold after appointing a committee to negotiate. The conveyance expressly preserved use by the town’s freemen. Arnold traced his private interest to Cachanaquant. Municipal management of the commons is documented here. Each outline follows its own offshore island, and the later forts and hospital are outside this period.',newportLandEvidence);
+  }
 }

@@ -281,14 +281,14 @@
   // Separate outlines for the detached groups hatched in figure 11. Register the
   // plan locally to Capaum, Hummock Pond and the two harbors on the artwork.
   const nantucketLots = [
-    ['western arm of Hummock Pond', [[7238,5928],[7246,5903],[7273,5877],[7281,5875],[7286,5879],[7282,5885],[7278,5884],[7256,5904],[7250,5927]]],
-    ['west of Capaum', [[7268,5866],[7285,5865],[7286,5873],[7267,5873]]],
+    ['western arm of Hummock Pond', [[7238,5928],[7246,5903],[7273,5877],[7281,5875],[7286,5879],[7282,5885],[7278,5884],[7256,5904],[7250,5927]],'1678'],
+    ['west of Capaum', [[7268,5866],[7285,5865],[7286,5873],[7267,5873]],'1678'],
     ['east of Capaum', [[7297,5855],[7314,5855],[7313,5864],[7296,5864]]],
     ['eastern inland lots', [[7318,5875],[7335,5873],[7333,5887],[7316,5887]]],
     ['head of Hummock Pond', [[7287,5882],[7304,5882],[7308,5894],[7293,5896]]],
   ];
-  for (const [locality, ring] of nantucketLots) {
-    add(ply,'1661',null,'english','Nantucket home lots • ' + locality,ring,
+  for (const [locality, ring, until = null] of nantucketLots) {
+    add(ply,'1661',until,'english','Nantucket home lots • ' + locality,ring,
       'The proprietors selected home lots in 1661. Figure 11 of the town’s architectural history locates this group (' + locality + ') within the dispersed settlement. The edges approximate the hatched group on the plan. Wampanoag communities and landholdings continued elsewhere on the island.',sherburnePlan);
   }
   add(ply,'1673','1692-05-26','english','Sherburne, Nantucket, under New York',[7280,5878],
@@ -300,8 +300,6 @@
     'The Mayhews established their settlement near the harbor opposite Chappaquiddick. The grant authorized settlement and purchases. The sachems retained substantial local powers.',islandCourt);
   add(ply,'1654','1671-07-18','english','Great Harbor • west-shore home lots',greatHarborLots,
     'By 1654 the settlers had apportioned the west harbor frontage among twenty-five landowners. The outline follows the inhabited waterfront toward Katama, opposite Chappaquiddick. Lot depths varied. Planting fields and woodlots farther inland are outside this approximation.', 'https://www.edgartown-ma.us/home/showpublisheddocument/12094/637404240458100000');
-  add(ply,'1671-07-18','1692-05-26','english','Edgartown • chartered town at Great Harbor',greatHarborLots,
-    'Francis Lovelace chartered Edgartown on July 8 Old Style. The west-shore settlement continued under New York. The charter also named places where Wampanoag people lived. Only the existing English waterfront district is drawn.', 'https://mvmuseum.org/wp-content/uploads/2022/05/MVMQ-August-2021.pdf#page=44');
   add(ply,'1602-06-04','1602-06-28','english','Gosnold expedition at Cuttyhunk',[5851,5608],
     'Temporary fortified post in the vicinity of Westend Pond on Cuttyhunk. A later site description estimated the islet at half an acre. The artwork omits the islet. The point marks the adjacent shore. Expedition member John Brereton dates departure to June 18 Old Style.',
     'https://upload.wikimedia.org/wikipedia/commons/6/69/A_briefe_and_true_relation_of_the_discouerie_of_the_north_part_of_Virginia-_being_a_most_pleasant%2C_fruitfull_and_commodious_soile-_-_made_this_present_yeere_1602_%28IA_briefetruerelati00brer%29.pdf');
@@ -346,11 +344,11 @@
   add(ply,'1630-01-23','1691-10-17','claim','Plymouth Colony land and trading patent',null,
     'The Council for New England granted land and trading rights east of Narragansett Bay and south of a line from the Pawtucket River to the mouth of the Cohasset River. The patent records an English claim. Town governments and continuing Indigenous authority have their own records. January 13, 1629/30 Old Style corresponds to January 23, 1630 Gregorian.',
     'https://publications.newberry.org/ahcb/documents/RI_Consolidated_Chronology.htm');
-  add(ply,'1636',null,'english','Scituate town on the North River',[6167,3821],
+  add(ply,'1636','1643-03-17','english','Scituate town on the North River',[6222,3801],
     'Settlement spread north from Plymouth Bay. The historical survey dates Scituate as a town to 1636. The point marks the town vicinity.',southeastSurvey);
-  add(ply,'1637',null,'english','Duxbury town on Plymouth Bay',[6381,4219],
+  add(ply,'1637','1641-03-11','english','Duxbury town on Plymouth Bay',[6297,4183],
     'Plymouth families established farms around Duxbury Bay before Duxbury became a town in 1637.',southeastSurvey);
-  add(ply,'1640',null,'english','Marshfield town at Green Harbor',[6258,4028],
+  add(ply,'1640','1643-03-17','english','Marshfield town at Green Harbor',[6321,4074],
     'Farms around Green Harbor formed part of the northern expansion from Plymouth. The regional survey dates the founding of Marshfield to 1640.',southeastSurvey);
   const satucketDeed = 'https://www.pilgrimhall.org/in-their-own-right/';
   // Use the registered East Bridgewater locality for the Satucket transaction.
@@ -359,8 +357,64 @@
     'The General Court authorized Duxbury inhabitants to purchase land from Indigenous owners. The marker identifies the area of the later Satucket purchase. The authorization preceded a negotiated deed.',satucketDeed);
   add(ply,'1649','1656','claim','Bridgewater purchase from Ousamequin',satucket,
     'Ousamequin conveyed the Satucket tract to Myles Standish, Samuel Nash and Constant Southworth for Duxbury. The surviving deed gives seven-mile calls north, west and south from the Satucket weir. Damage to the deed interrupts the remaining boundary description. The marker locates the East Bridgewater vicinity.',satucketDeed);
+  // The Blackwater boundary reaches the western shore of Duxbury Bay.
+  // Plymouth's separately reserved island and outer headlands lie across the bay.
+  const blackwaterLine = [[6209,4230],[6225,4221],[6254,4216],[6273,4218]];
+  const plyCourtOrders = 'https://archive.org/details/recordsofcolonyo0102newp';
+  const duxburyHistory = 'https://tile.loc.gov/storage-services/public/gdcmassbookdig/historyoftownofd02wins/historyoftownofd02wins.pdf';
+  add(ply,'1632','1641-03-11','english','Duxbury • meetinghouse and the Nook',
+    [[6292,4178],[6304,4178],[6311,4187],[6315,4199],[6324,4206],[6321,4218],
+      [6297,4217],[6289,4210],[6302,4203],[6304,4194],[6297,4189]],
+    'Families had used farms on this shore seasonally. A resident church took shape in 1632. The first meetinghouse and burying ground on the way to Captain’s Nook, and the farms on the Nook itself, locate this settlement. The outline is approximate and excludes the wider commons and inland farms.', 'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/dux.pdf');
+  add(ply,'1636','1643-03-17','english','Green Harbor • resident Winslow household at Careswell',[6321,4074],
+    'Winslow received land in 1632 and moved his family permanently to Careswell in 1636. The estate history places the earliest dwelling near the later family house. The estate perimeter and the boundaries of neighboring farms are unresolved.', 'https://www.winslowhouse.org/generations-of-history');
+  const clarksIsland = [[6371,4209],[6385,4206],[6394,4216],[6390,4230],[6377,4237],[6371,4228]];
+  const saquishGurnet = [[6375,4241],[6393,4234],[6404,4221],[6426,4211],[6428,4203],
+    [6436,4203],[6458,4221],[6460,4238],[6443,4245],[6422,4239],[6393,4258],[6375,4257]];
+  const harborCommons = 'https://upload.wikimedia.org/wikipedia/commons/5/56/Collections_%28IA_collectionss2v3mass%29.pdf';
+  add(ply,'1639-01-17',null,'english','Plymouth • Clark’s Island',clarksIsland,
+    'The January 7, 1638/39 Old Style court order reserved the island and its woods to Plymouth. The June 1678 description of Duxbury expressly excluded this island from that town’s jurisdiction. The artwork supplies the island shore. Its exact shape changed over time.',harborCommons);
+  add(ply,'1639-01-17',null,'english','Plymouth • Saquish and Gurnet’s Nose',saquishGurnet,
+    'The court assigned these two harbor headlands and their woods to Plymouth. In 1678 it expressly excepted both from Duxbury’s beach jurisdiction. The dry-land mask follows the illustrated spits; the exact seventeenth-century beach junction is uncertain.',harborCommons);
+  add(ply,'1639-01-17','1640-11-12','english','Plymouth • Eel River Beach',
+    [[6350,4287],[6364,4287],[6387,4332],[6414,4361],[6404,4370],[6371,4337],[6351,4305]],
+    'The court assigned Eel River Beach, now Plymouth Beach, to the town in the same order as the outer harbor headlands. Its narrow spit protects the main settlement. The mainland township footprint includes the beach from November 1640.',harborCommons);
+  // Follow the North and Indian Head drainage from the historical outlet
+  // at Rexhame to Indian Head Pond, including Indian Head Brook upstream.
+  const northRiver = [[6311,3953],[6298,3943],[6280,3920],[6270,3912],[6260,3888],
+    [6254,3874],[6246,3856],[6234,3850],[6220,3850],[6213,3857],[6209,3867],
+    [6201,3864],[6193,3870],[6184,3864],[6178,3865],[6173,3874],[6166,3877],
+    [6155,3874],[6150,3884],[6134,3881],[6126,3880],[6122,3896],[6119,3904],
+    [6126,3914],[6133,3932],[6130,3944],[6137,3956],[6139,3975],
+    [6133,3973],[6126,3981],[6121,3979],[6113,3987],[6108,3984],[6098,3997],
+    [6086,3987],[6077,3985],[6075,4001],[6060,4014]];
+  const headwaters = [[6049,4011],[6033,4014],[6013,4025],[6002,4033],[6008,4041],
+    [6014,4050],[6010,4066],[6007,4085],[6011,4106],[6012,4134]];
+  add(ply,'1643-03-17',null,'english','Scituate • North River and Indian Head Pond township',
+    [[5940,3850],[6118,3702],[6116,3684],[6131,3650],[6156,3645],[6170,3646],
+      [6326,3900],[6323,3952],...northRiver,...headwaters],
+    'Plymouth’s March 7, 1642/43 Old Style court order follows the river to Indian Head Pond, then Accord Pond and the intercolonial line to the sea. Bound Brook and Cohasset Harbor anchor the northern end. At Humarock the North River formerly flowed south to Rexhame. The 1898 inlet is younger than the survey. This footprint covers the principal township. Scituate’s additional Two Mile tract on the other bank depended on earlier allotments whose ends are uncertain. Indigenous rights inside the court district are not delineated by this order.',plyCourtOrders);
+  add(ply,'1640-12-10',null,'claim','Scituate • conditional Two Mile tract on the North River',[6130,3925],
+    'The November 30 Old Style order allowed two miles upstream and up to one mile inland after existing allotments exceeding 500 acres were measured. The historic Two Mile district lay on the Marshfield side. The order alone cannot establish the position of its first stake or its full width.', 'https://www.woodworth-ancestors.com/resources/earlyplantersofscituate-hpratt.pdf');
+  const marshfieldDivision = [[6138,3961],[6198,4020],[6238,4059],[6264,4072],
+    [6283,4088],[6301,4108],[6333,4095],[6360,4083]];
+  const duxburyCoast = [[6355,4108],[6353,4126],[6371,4154],[6366,4211],[6345,4240]];
+  const plymouthPath = [[6164,4176],[6123,4129],[6084,4080],[6074,4050],[6060,4014]];
+  add(ply,'1641-03-11',null,'english','Duxbury • township from Blackwater to the Massachusetts Path',
+    [...blackwaterLine,...duxburyCoast.slice().reverse(),...marshfieldDivision.slice().reverse(),
+      ...northRiver.slice(northRiver.findIndex(p => p[0] === 6139)),...plymouthPath.slice(0,-1).reverse()],
+    'The court session of March 1, 1640/41 Old Style used the Massachusetts Path from Blackwater to the North River. The early ford was at the Indian Head River, before the 1656 bridge. The agreement of December 1640 locates the Green Harbor division, refined in 1643. The path and inland corners are generalized. Neighboring inhabitants retained particular grants and common grazing rights. The independent Bridgewater purchase and the eastern beach are outside this footprint.',duxburyHistory);
+  add(ply,'1643-03-17',null,'english','Marshfield • Green Harbor and South River district',
+    [...marshfieldDivision,[6388,4076],[6385,4041],[6330,3944],...northRiver.slice(0,11),
+      [6204,3882],[6192,3899],[6183,3924],[6177,3946],[6155,3961]],
+    'The March 7 Old Style order extended the Parting Rock line northwest to the North River and included Edward Bumpas’s land by Green Harbor. The earlier agreement names South River and the bridge over Green Harbor Fresh. The eastern marsh was divided separately in 1674. The map follows the coastal settlements and leaves room on the east bank of the North River for Scituate’s Two Mile allotments. Individual holdings, the Pooles tree and the inland edge of those allotments cannot be located securely.',plyCourtOrders);
+  add(ply,'1678-06',null,'english','Duxbury • outer beach jurisdiction',
+    [[6355,4108],[6355,4086],[6363,4076],[6370,4081],[6371,4107],[6407,4160],
+      [6436,4203],[6428,4203],[6407,4188],[6378,4148],[6363,4128]],
+    'The June court extended Duxbury jurisdiction down the beach from the Marshfield line. It explicitly excepted Gurnet, Saquish and Clark’s Island and preserved private land and meadow rights. The sand barrier has moved. The drawing follows the artwork’s shore and stops where the reserved headlands begin.',duxburyHistory);
   add(ply,'1640-11-12',null,'english','Plymouth township bounds set by the court',
-    [[6060,4230],[6292,4196],[6450,4196],[6585,4447],[6675,4673],[6555,4702],[6340,4654],[6200,4535],[6080,4395]],
+    [[6060,4230],...blackwaterLine,[6305,4260],[6349,4272],[6450,4265],
+      [6585,4447],[6675,4673],[6555,4702],[6340,4654],[6200,4535],[6080,4395]],
     'The court set town jurisdiction on November 2 Old Style. Its order set an approximate eight-mile inland reach from the coast, with the Sandwich line in the south and a brook near the Duxbury commons in the north. The footprint generalizes those lines and omits the uncertain extension for South Meadows toward Agawam. The separate occupied village core shows settlement at a smaller scale.',
     'https://upload.wikimedia.org/wikipedia/commons/f/f9/Annual_report_of_the_Town_of_Plymouth%2C_MA_%28IA_annualreportofto1636unse%29.pdf');
   add(ply,'1656','1662','english','Bridgewater township',[5766,4307],
@@ -548,8 +602,27 @@
     add(ply,'1685-06-12','1692-05-26','english',county + ' County established under Plymouth Colony',point,
       'The colony established three counties on June 2 Old Style. The marker identifies this county’s namesake town. The county continued when the Province of Massachusetts Bay took over in 1692.',countyDates);
   }
-  add(ply,'1686',null,'english','Rochester township at Sippican',[6035,4804],
-    'The General Court established a town at Sippican in 1686. Its later divisions include the creation of parts of Wareham. The point marks the Rochester locality.',plymouthTownDates);
+  const rochesterHistory = 'https://buzzardsbay.org/download/mattapoisett_and_old_rochester_mass.pdf';
+  const sepecanStudy = 'https://plymoutharch.com/wp-content/uploads/2014/11/70367470-Analysis-of-the-Native-American-Artifacts-in-the-Collections-of-the-Mattapoisett-Historical-Society.pdf';
+  add(ply,'1651',null,'claim','Sepecan • conditional coastal pasturage grant',[6194,4862],
+    'Plymouth’s grant described eight miles of coast and four miles inland, conditional on purchase from the Native owners. Herding, leases and the school revenues that followed applied to particular lands. The order supplies no single date of municipal control across that rectangle.',rochesterHistory);
+  add(ply,'1668',null,'historical-map','Sepecan • Metacom’s map and continuing residence',[6194,4862],
+    'The clerk’s copy of Metacom’s map and declaration identifies Watashpoo and other local rights holders, lands available for sale, and continued residence by the people on them. Versions differ and several place-names remain unidentified. The river and paths establish relative positions. The drawing cannot define an exclusive English perimeter. Related statements of authority are dated 1666.', 'https://newworld.leventhalmap.org/wp-content/uploads/2016/11/Day5_Pearce_Margaret_Native-Mapping.pdf');
+  add(ply,'1673-10-13',null,'historical-map','Mattapoisett • owners record land for their children',[6057,5072],
+    'Papamo, Machacam and Achawanamett recorded the boundaries of their tract on October 3 Old Style. Dartmouth, the water’s edge, the Sandwich path and an inland pond are named. The marked spruce, swamp and two rocks have not been identified securely. They later acknowledged Tuspaquin’s sale of part of this land. No transaction here covers the whole tract.',rochesterHistory);
+  add(ply,'1676',null,'historical-map','Sepecan • wartime refuge west of the river',[6194,4862],
+    'Plymouth directed Native people seeking protection to reside between Sepecan River and Dartmouth. Numpus, Isacke and Ben Petananuett had charge of those who came, under colonial supervision. The record concerns a wartime refuge and does not establish later title or the outer extent of a permanent town.',sepecanStudy);
+  const oldRochester = [[5940,4810],[5935,4762],[5962,4756],[5992,4773],
+    [6042,4728],[6131,4692],[6214,4686],[6240,4708],[6250,4731],[6247,4761],
+    [6257,4815],[6270,4835],[6265,4871],[6287,4947],[6255,5009],
+    [6155,5091],[6044,5115],[6010,4860]];
+  add(ply,'1679-08-01','1686-06-14','deed-extent','Rochester proprietors • Sippican and Mattapoisett grant',oldRochester,
+    'The July 22 Old Style instrument describes the tract on Buzzards Bay between Dartmouth, Middleborough and Agawam. The history reports more than seventy square miles, with the Wankinco and Westerly Jumping Brook at the east. Plymouth town disputed earlier interests. Interior boundaries toward Snipatuit and the brook are generalized. The colony’s proprietary grant preceded town government.',rochesterHistory);
+  add(ply,'1680-04-25','1686-06-14','english','Sippican • first home lots at Little Neck',
+    [[6168,4897],[6177,4899],[6183,4906],[6181,4911],[6176,4914],[6170,4909]],
+    'On April 15 Old Style the proprietors divided twenty-acre home lots and forty-acre woodlots. Sixteen home lots were assigned at Sippican and sixteen at Mattapoisett. Little Neck is documented as an early residential site. This small outline locates it at the head of Sippican Harbor. The separate woodland lots and individual frontage lines remain uncertain.',rochesterHistory);
+  add(ply,'1686-06-14',null,'english','Rochester • township from Mattapoisett to the Wankinco',oldRochester,
+    'The June 4 Old Style court established Rochester from Sippican. Its shore included Mattapoisett and the harbor now at Marion, and it extended inland toward the Rochester ponds. The map follows the proprietary district, stopping on the Wankinco side of Agawam. The Jumping Brook corner, northwestern line and later holdings east of the Wankinco remain uncertain. Connett held a separate proprietary share from 1683. Incorporation supplies a municipal boundary, not a record of purchase from every Native owner.',rochesterHistory);
   const falmouthNeck = [[6409,5283],[6414,5279],[6419,5281],[6417,5286],[6411,5293],[6408,5295],[6405,5294]];
   add(ply,'1660','1681-07-23','english','Suckanesset • Salt Pond and Fresh Pond settlement',falmouthNeck,
     'The heritage landscape inventory locates the first permanent English settlement on the neck between Salt Pond and Fresh Pond (Siders Pond), along the later Mill Road. The water bodies constrain this outline. Outlying Wampanoag lands and later English divisions are outside it.', 'https://www.mass.gov/doc/falmouth/download');
@@ -631,10 +704,8 @@
     'The July 6 Old Style drawing included land previously given to Awashonks and land at Sakonnet Point. A further division occurred in 1694. These recorded property allocations do not establish when residents left each tract.',sakonnet);
   add(ply,'1692-05-26',null,'english','Plymouth town in the Province of Massachusetts Bay',plymouthCore,
     'The provincial government took effect in Boston in May 1692 under the 1691 charter. Plymouth’s municipal core remained occupied under the new government.',province);
-  for (const [name,geometry] of [['Sherburne on Nantucket',[7280,5878]],['Edgartown on Noepe',greatHarborLots]]) {
-    add(ply,'1692-05-26',null,'english',name + ' under Massachusetts Bay',geometry,
-      'The new province incorporated the islands. This change of colonial administration concerned the local English town government. Wampanoag communities continued alongside it.', 'https://avalon.law.yale.edu/17th_century/mass07.asp');
-  }
+  add(ply,'1692-05-26',null,'english','Sherburne on Nantucket under Massachusetts Bay',[7280,5878],
+    'The new province incorporated the islands. This change of colonial administration concerned the local English town government. Wampanoag communities continued alongside it.', 'https://avalon.law.yale.edu/17th_century/mass07.asp');
 }
 
 {
@@ -648,7 +719,7 @@
   village('1634','1635','Wethersfield • first Broad Street homesteads',
     [[2841,4842],[2847,4841],[2849,4850],[2843,4851]],
     'At Pyquag the first English households built mainly along the east side of Broad Street beside the meadow. The small outline locates those homesteads on the west-bank terrace. Individual lot lines are unresolved. Wangunk people taught the settlers to cultivate crops here.',wethersfield);
-  village('1635',null,'Wethersfield • Broad Street and Main Street settlement',
+  village('1635','1637-03-03','Wethersfield • Broad Street and Main Street settlement',
     [[2836,4822],[2842,4820],[2846,4832],[2847,4841],[2849,4850],
       [2843,4851],[2838,4841],[2837,4830]],
     'A second group arrived in 1635. House sites extended north from Broad Street along the route later called Main Street toward the cove. The drawing follows that west-bank village corridor. Neither the limits of the Wangunk homeland nor the much larger tract claimed by the settlers can be derived from these house sites.',wethersfield);
@@ -769,4 +840,94 @@
   district('1666-05-20',null,'Stonington • ten-mile Mystic–Pawcatuck district',tenMileStonington,
     'The May 10 Old Style General Court named Stonington and extended its jurisdiction ten miles inland, east to the Pawcatuck. The extra two-mile depth is approximate. Higher portions of the east boundary and disputed claims east of the lower river are omitted. Pequot authority at Lantern Hill continued; the Eastern Pequot land instrument of 1683 concerned a separate locality. Town meetings and officers operated through King Philip’s War.',
     stonington);
+}
+
+// Upper Connecticut Valley. Follow the drawn Connecticut River where it
+// divides jurisdictions. Inland survey distances have approximate endpoints.
+{
+  const region = 'Connecticut and the Sound';
+  const court = 'https://www.cga.ct.gov/hco/books/The_Public_Records_of_the_Colony_of_Connecticut_1665.pdf';
+  const eastBankRecords = 'https://upload.wikimedia.org/wikipedia/commons/1/16/Glastenbury_for_two_hundred_years-_a_centennial_discourse%2C_May_18th%2C_A._D._1853_%28IA_cu31924028842354%29.pdf';
+  const eastHartfordRecords = 'https://upload.wikimedia.org/wikipedia/commons/1/1c/East_Hartford-_%28IA_easthartford00good%29.pdf';
+  function district(from, until, status, name, ring, detail, url) {
+    window.authorityRecords.push({region, from, until, status, name, ring, detail, url});
+  }
+
+  const wethersfieldRiver = [[2872,4767],[2863,4770],[2845,4788],[2843,4801],
+    [2852,4818],[2869,4836],[2878,4854],[2874,4872],[2864,4887],[2868,4900],
+    [2881,4913],[2900,4911],[2920,4923],[2915,4934],[2897,4943],[2891,4951],
+    [2896,4962],[2925,4975],[2936,4991]];
+  const originalEastBank = [...wethersfieldRiver,[2991,4991],[2980,4767]];
+  const hartfordFieldPlan = 'https://ldsgenealogy.com/books2/historicalnotice01port.pdf';
+  district('1640',null,'english','Hartford • northern meadow and Neck allotments',
+    [[2901,4530],[2927,4530],[2929,4560],[2923,4584],[2920,4595],
+     [2907,4612],[2894,4631],[2888,4639],[2876,4632],[2882,4611],[2894,4582]],
+    'Porter’s reconstruction from Hartford’s early land books places the North Meadow between the Connecticut and the meadow creek up to Windsor. Proprietors held recorded upper and lower lots there and in the adjoining Neck. The river fixes the eastern edge. The upland margin and the missing creek are approximate. The southern edge stops north of the Little Meadow settlement and the separate Dutch land.',hartfordFieldPlan);
+  district('1640',null,'english','Hartford • West Field and northern common pasture',
+    [[2814,4606],[2847,4599],[2869,4608],[2876,4632],[2865,4636],
+     [2859,4652],[2858,4662],[2846,4659],[2849,4636],[2815,4633]],
+    'The recorded upland divisions put the West Field immediately behind the west-bank house lots. Across the highway to the commons lay the Cow Pasture, west of the road toward Windsor and east of the Little Ox Pasture. Porter and Love give different acreage estimates for the grazing area. This drawing follows the part nearest the West Field and leaves the western fringe open.',hartfordFieldPlan);
+  district('1670-07-15',null,'deed-extent','Hartford • Massecup and fellow signatories confirm Sequassen’s grant',null,
+    'On July 5 Old Style Massecup, Seacutt, Keepequam and other successors to Sequassen confirmed an earlier conveyance to Hartford’s proprietors after the original writing went missing. They described a six-mile westward reach between Windsor and Wethersfield. This is evidence for the claimed tract. The dates of town farms, commons and meadow allotments come from their own records.',
+    'https://ldsgenealogy.com/CT/Historical-notices-of-Connecticut-1842.htm');
+  district('1637-03-03',null,'english','Wethersfield • west-bank town district',
+    [[2688,4767],...wethersfieldRiver,[2699,4991]],
+    'On February 21, 1636/7 Old Style the General Court fixed the division with Hartford at the river and the six-mile reach downstream. The western edge is approximate. The 1645 Farmington order placed the river towns’ western bounds five miles from the river; George Hubbard recalled six miles west in 1665. This outline uses the lesser distance. The institution was a town government within Pyquag country. It did not farm every enclosed acre.',court);
+  district('1637-03-03','1692-06','english','Wethersfield • east-bank Naubuc district',originalEastBank,
+    'The same court order set Wethersfield’s east boundary three miles inland and six miles downriver. Wethersfield divided Naubuc land among its inhabitants in 1639. The early lot plan follows the river, with outlying land held in common. This outline follows the town jurisdiction across the valley. The bounds’ endpoints on the artwork are approximate.',eastBankRecords);
+  const eastbury = [[2980,4767],[2991,4991],[3171,4991],[3160,4767]];
+  district('1672','1673-10-20','territorial-claim','Wethersfield • leave to acquire the eastern five miles',eastbury,
+    'In 1672 the General Court authorized Wethersfield to acquire a band five miles beyond the original three-mile eastern limit. The eventual deed describes the six-mile frontage. The permission preceded both conveyance and a separate town government.',eastBankRecords);
+  district('1673-10-20','1693-05','deed-extent','Eastbury • Tarramuggus and fellow signatories’ deed',eastbury,
+    'On October 10 Old Style Tarramuggus, Massecuppe, Wesumpshye, One Peny, Nesaheeg, Seockett and Pewampskin conveyed the five-by-six-mile tract to the Wethersfield town committee. The deed calls it thirty square miles. The scaled outline shows this description, with approximate corners. An agreement recorded in 1666 separately described the respective rights of Mohegan and river leaders in the country east of the Connecticut.',eastBankRecords);
+  district('1673-10-20','1692-06','english','Wethersfield • eastern addition to the town bounds',eastbury,
+    'The General Court had permitted Wethersfield to extend its bounds five miles east on acquiring this land. The town’s committee completed the purchase on October 10 Old Style. Together the court order and the town acquisition support civil jurisdiction over this thirty-square-mile addition. Farming remained concentrated in the older three-mile district. Much of Eastbury was still undivided town common in 1700.',
+    'https://www.glastonburyct.gov/our-community/about-us');
+  const glastonbury = [...wethersfieldRiver,[3171,4991],[3160,4767]];
+  district('1692-06','1693-05','english','Glastonbury • east-bank district set apart from Wethersfield',glastonbury,
+    'The Connecticut register dates the setting-off of Glastonbury to June 1692. The May 1690 court order had made release from Wethersfield’s public charges conditional on securing a minister. The east-bank inhabitants organized locally and called Timothy Stevens that July. The river divided the towns. The outer eastern bounds continued from the earlier addition.',
+    'https://portal.ct.gov/SOTS/Register-Manual/Section-VII/Connecticut-Towns-in-the-Order-of-their-Establishment');
+  district('1693-05',null,'english','Glastonbury • Naubuc and eastern town lands',glastonbury,
+    'The Connecticut register dates full incorporation to May 1693. The court’s earlier conditional authorization and the setting-off in 1692 preceded this step. Naubuc’s river farms and the eastern common continued within the same bounds. Glastonbury’s own records name individual land grants beginning in 1692 and later enforcement of the common lands.',eastBankRecords);
+
+  district('1666-06-22',null,'english','Hartford • eastern three-mile land division',
+    [[2955,4530],[3064,4530],[3020,4767],[2911,4767],[2932,4710],[2944,4650]],
+    'On June 12 Old Style Hartford’s surveyors completed the three-mile upland division east of the Great River. The reach ran from the Podunk River at Windsor to Pewter Pot Brook at Wethersfield. The western edge follows the approximate terrace road. This leaves the low-lying Podunk planting and meadow lands at the river outside the outline. The earlier vote to make the survey had remained unexecuted for twenty-five years.',eastHartfordRecords);
+  district('1674-11',null,'english','Hartford • western common lands surveyed into farm lots',
+    [[2697,4530],[2753,4530],[2737,4767],[2682,4767]],
+    'In November 1674 Hartford laid out its West Division for 68 recorded proprietors, running from the Windsor line to the Wethersfield line. The lots’ mile-and-a-half east–west reach corresponds to the strip between the later Mountain Road and Quaker Lane. The outline follows that division at map scale. Individual homes and cultivated fields occupied only parts of the strip.',
+    'https://upload.wikimedia.org/wikipedia/commons/d/dd/Two_discourses_delivered_March_8th_and_15th%2C_1863_-_on_the_completion_of_a_century_and_a_half_from_the_organization_of_the_Congregational_Church_in_West_Hartford%2C_Conn._%28IA_twodiscoursesdel00morriala%29.pdf');
+
+  const fiveMiles = [[3064,4530],[3248,4530],[3204,4767],[3020,4767]];
+  district('1666-08-13',null,'claim','Uncas and the river leaders • written agreement over lands and royalties',null,
+    'The agreement recorded August 3 Old Style assigned royalties east of a line through Ashowat, Wonggunshoake and Washiack to Uncas for the Mohegan and Nehantic, and west to the river to Aramamat, Seacut and Nessaheagen for their communities. A further proviso limited Aramamat’s own claims south of the road to Mohegan. The first landmark and northern endpoint cannot be fixed well enough to draw. These rights continued to matter in later negotiations over the eastern commons.',eastBankRecords);
+  district('1672','1682-05-23','territorial-claim','Hartford • proposed acquisition from Joshua',fiveMiles,
+    'Major John Talcott bargained with Joshua, a son of Uncas, for the tract five miles beyond Hartford’s original eastern allotments. The nineteenth-century county history reports a town extension in 1672. Joshua’s estate still had to convey the land. The survey and first general division among proprietors took place in the eighteenth century.',
+    'https://cdn.manchesterhistory.org/Reprints/bookhistoryofmanchesters%26b.1924.pdf');
+  district('1682-05-23',null,'deed-extent','Hartford • Five Mile tract conveyed by Joshua’s estate',fiveMiles,
+    'On May 13 Old Style James Fitch and Thomas Buckingham, acting for Joshua’s estate, conveyed the tract to three Hartford selectmen. It lay immediately east of the three-mile upland division. Sources describe common pasture and woodland; the town’s first general allotment here dates to 1731. The deed did not establish a belt of seventeenth-century farms.',
+    'https://cdn.manchesterhistory.org/Reprints/bookhistoryofmanchesters%26b.1924.pdf');
+
+  const middleRecords = 'https://cga.ct.gov/hco/books/History_of_Middlesex_County.pdf';
+  district('1651-09-21',null,'english','Mattabesett • Lower Houses along the west-bank terrace',
+    [[2853,5221],[2869,5220],[2866,5232],[2867,5247],[2857,5251],[2848,5246]],
+    'Connecticut recognized the river plantation as a town on September 11 Old Style. The homes on the rising ground south of the Little River clustered around the later meetinghouse and burying ground. This outline approximates the lower street of house lots against the great bend of the Connecticut. The tax roll later counted both the upper and lower settlements.',
+    'https://www.middletownct.gov/DocumentCenter/View/5493/250th-Anniversary--1650-1900-Mattabeseck-Middletown-1900-PDF');
+  district('1651-09-21',null,'english','Mattabesett • Upper Houses north of the Little River',
+    [[2897,5133],[2912,5133],[2918,5146],[2910,5158],[2896,5161],[2890,5155]],
+    'The upper settlement stood about two miles upstream from the lower meetinghouse, across a marsh and the Little River. Its early dwellings and house lots followed the river terrace near the later Pleasant Street. Both settlements belonged to Mattabesett, renamed Middletown in 1653. Their mapped edges are approximate.',
+    'https://upload.wikimedia.org/wikipedia/commons/3/33/Books_from_the_Library_of_Congress_%28IA_middletownupperh00adamo%29.pdf');
+  district('1671-04-01',null,'english','Middletown • western uplands subject to town rates',
+    [[2699,4991],[2936,4991],[2927,5008],[2904,5020],[2911,5054],[2901,5086],
+     [2899,5108],[2911,5129],[2887,5131],[2880,5164],[2808,5187],[2801,5266],
+     [2843,5282],[2910,5282],[2940,5270],[3005,5283],[3033,5295],
+     [3036,5320],[3025,5357],[3034,5383],[2682,5383]],
+    'On March 22, 1670/1 Old Style the town accepted the rules for dividing its remaining land and taxing improvements. Nine square miles were to remain common. The court’s five-mile western and four-mile southern distances were reckoned from the meetinghouse. The river and Wethersfield bound the other sides. The outline leaves space near the Little River, Newfield and Indian Hill where Wangunk families retained land. That opening is wider than the known parcels because their lot corners cannot be registered on this artwork.',middleRecords);
+  district('1673-02-03',null,'deed-extent','Middletown • Sowheag’s heirs reserve land on both banks',null,
+    'A January 24, 1672/3 Old Style confirmatory instrument retained 300 acres east of the river for Sowheag’s heirs and the Mattabesett people, and a separate western parcel for Sawsean’s heirs. The recorded terms distinguish retained Wangunk land from the surrounding township. Both parcels continued past 1700.',
+    'https://ldsgenealogy.com/CT/books/Centennial-address-and-Historical-sketches-part-9.htm');
+  district('1686-03-21',null,'english','Middletown • eastern township uplands confirmed by patent',
+    [[2991,4991],[3153,4991],[3249,5383],[3034,5383],[3030,5350],[3047,5310],
+     [3021,5272],[2996,5254],[2996,5185],[2974,5147],[2936,5121],[2925,5054]],
+    'The patent of March 11, 1685/6 Old Style confirmed proprietors’ town lands on the east side between Wethersfield and Haddam, six miles at the bounds. Town divisions and farming had already begun. The line uses the patent’s end distances, leaving the interior of the great river bend open around the Wangunk meadow and upland reservations. The straight reaches approximate the limits of jurisdiction. The eastern district remained sparsely inhabited.',middleRecords);
 }

@@ -3131,7 +3131,7 @@ const earlyTowns = [
   ["Dover","1623",[77,91],"NH"],
   ["Portsmouth area (Odiorne Point)","1623",[73,106],"NH"],
   ["Hull","1624",[26.4,77.8],"MA"],
-  ["Duxbury","1624",[-5.4,100.4],"MA"],
+  ["Duxbury","1624",[-3.82041,96.72363],"MA"],
   ["New Amsterdam","1625",[-79.3920,-160.9277],"NY"],
   ["Quincy (Mount Wollaston)","1625",[19,70],"MA"],
   ["Salem","1626",[43.9928,80.9912],"MA"],
@@ -3144,10 +3144,10 @@ const earlyTowns = [
   ["Dorchester","1630",[23,65],"MA"],
   ["Medford","1630",[34,62],"MA"],
   ["Roxbury","1630",[25,63],"MA"],
-  ["Scituate","1630",[12,91],"MA"],
+  ["Scituate","1630",[12.85465,93.42773],"MA"],
   ["Watertown","1630",[30,54],"MA"],
   ["Hanson","1632",[1,83],"MA"],
-  ["Marshfield","1632",[3,95],"MA"],
+  ["Marshfield","1632",[0.96675,97.77832],"MA"],
   ["Hingham","1633",[19.6,80],"MA"],
   ["Ipswich","1633",[53.07,90.62],"MA"],
   ["Windsor","1633",[-16,-49],"CT"],
@@ -3155,7 +3155,7 @@ const earlyTowns = [
   ["Essex","1634",[51.6,95.6],"MA"],
   ["Wethersfield","1634",[-31.27855,-54.97559],"CT"],
   ["Concord","1635",[37.8,42.5],"MA"],
-  ["Dedham","1635",[22,55],"MA"],
+  ["Dedham","1635",[18.31281,59.19434],"MA"],
   ["Newbury","1635",[58.21702,83.84766],"MA"],
   ["Topsfield","1635",[50,78],"MA"],
   ["Wenham","1635",[48,83],"MA"],
@@ -3193,8 +3193,20 @@ for (const [town, state, year, point, event, source = state, country = 'english'
   });
 }
 
+// Hastings and Rye were distinct villages before Connecticut united them.
+const ryeHistory = 'https://www.ryehistory.org/brief-history';
+colonialSites.push(
+  {name:'Hastings (Manursing Island), NY', from:'1660', point:[-73.55330,-133.06641],
+    country:'english', source:ryeHistory,
+    detail:'The island village was abandoned in 1665. Its fade starts at the Connecticut court’s documented May merger. The day the last household departed is unknown.'},
+  {name:'Rye (mainland), NY', from:'1664', point:[-73.70195,-134.38477],
+    country:'english', source:ryeHistory,
+    detail:'Arriving settlers built cabins on the mainland at the shore now occupied by Rye Town Park and Playland. Connecticut united this village with Hastings in 1665.'}
+);
+
 // Gregorian dates. Month and year boundaries represent the precision of the record.
 const englishSettlementBreaks = {
+  'Hastings (Manursing Island), NY': [{fadeFrom:'1665-05-21'}],
   Providence: [{fadeFrom: '1676-04-08', returnFrom: '1676-08-24'}],
   'Brookfield, MA': [{fadeFrom: '1675-08-01', returnFrom: '1686-01-01'}],
   'Deerfield, MA': [{fadeFrom: '1675-09-01', returnFrom: '1682-01-01'}],

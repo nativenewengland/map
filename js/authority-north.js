@@ -318,10 +318,57 @@
     'The court order of March 3, 1635/36 Old Style extended town jurisdiction inland from the meetinghouse. The period boundary descriptions locate the settlement between the Charles, the Fresh Pond line and the river weir. The red area represents the eastern town lands in the vicinity of those anchors. The western survey limits and later changes are unresolved on the artwork.',
     'https://tile.loc.gov/storage-services/public/gdcmassbookdig/historicalsketch00whitn/historicalsketch00whitn.pdf',
     [[5295,3360],[5363,3340],[5394,3349],[5416,3390],[5388,3413],[5357,3411],[5327,3401],[5300,3386]]);
+  const medfieldRegister = 'https://archive.org/details/historyoftownofm00tild';
+  const medfieldLots = [[5211,3801],[5217,3799],[5220,3809],[5217,3814],[5224,3823],
+    [5218,3826],[5211,3820],[5207,3815],[5202,3816],[5199,3812],[5207,3809]];
+  const boggestowOldGrant = [[5147,3781],[5045,3792],[5054,3935],[5061,3930],
+    [5071,3928],[5075,3939],[5087,3943],[5092,3940],[5100,3944],[5115,3945],
+    [5119,3932],[5130,3929],[5134,3918],[5144,3910],[5154,3906],[5165,3893],
+    [5169,3884],[5165,3865],[5167,3855],[5176,3848],[5183,3849],[5192,3845],
+    [5193,3835],[5184,3827],[5173,3819],[5171,3812],[5163,3811],[5161,3804],
+    [5156,3806],[5157,3798],[5154,3796],[5158,3793],[5150,3788]];
+  add(bay,'1650-06-01','1652','Boggestow • surveyed west-bank Old Grant','deed-extent',
+    'On May 22 Old Style the General Court accepted Robert Keayne and Edward Jackson’s survey. From a meadow island north of Boggestow Pond the line ran about three miles west, then south to the Charles. The river closed the tract. The surveyors reported only three and a quarter miles along the west side. The river bends and approximate School Street corner register this outline. The location of the original meadow monument is uncertain.',
+    medfieldRegister+'/page/35/mode/2up',boggestowOldGrant);
+  add(bay,'1652',null,'Medfield • west-bank meadows and common land','english',
+    'Medfield divided the west-bank Broad Meadows for hay and laid a common way through the lots in 1652–53. Outlying farms were destroyed in 1676 and the stone garrison survived. The 1693 assessment lists sixteen west-bank householders. Most land between the holdings remained common or woodland. The outline follows the jurisdiction surveyed in 1650.',
+    'https://archive.org/details/historyofmedwaym01jame',boggestowOldGrant);
+  const medfieldNewGrant = [[5045,3792],[4976,3800],[4980,3932],[4990,3931],
+    [5001,3929],[5008,3931],[5019,3937],[5028,3944],[5041,3941],[5054,3935]];
+  add(bay,'1659-06-07','1660-02-16','Medfield • western New Grant','deed-extent',
+    'On May 28 Old Style the General Court authorized an addition west of the Old Grant, nominally two miles wide by four long and subject to prior grants. Winthrop Pond and the west side of the Old Grant anchor the approximate bounds. Its southern edge follows the Charles on the historical plan. The authorization preceded the town’s division of the land.',
+    medfieldRegister,medfieldNewGrant);
+  add(bay,'1660-02-16',null,'Medfield • western division and common highways','english',
+    'The February 6, 1659/60 Old Style town meeting voted to divide the New Grant among proprietors by household and estate. In April the town ordered an east–west road north of the Charles and another road through the tract. These acts document town administration of common land and individual lots. Surviving deeds describe woodland within the grant. The outline follows the original division reconstructed on the historical Medway plan.',
+    'https://storage.googleapis.com/juniper-media-library/117/2024/09/medway_book_final_04112016.pdf#page=12',medfieldNewGrant);
+  add(bay,'1650-06-29','1651-01-11','Dedham Village • Medfield house lots','english',
+    'On June 19 Old Style Dedham’s delegates divided thirteen upland house lots. Their register describes the crossroads of the Dedham–Boggestow road and the road toward Natick, the common near Meetinghouse Pond, and frontage along Vine Brook. The ring approximates this village nucleus. Some grantees built later or occupied a different lot. The west-bank grant and distant meadow rights lie outside it.',
+    medfieldRegister+'/page/43/mode/2up',medfieldLots);
+  add(bay,'1651-01-11',null,'Medfield • government of the village lots','english',
+    'On January 1, 1650/51 Old Style, Dedham transferred town government to Medfield’s inhabitants and selectmen. The General Court recognized full town powers in the following May session. The outline follows the original eastern village lots. The 1676 attack burned about half the houses, but garrisons and residents remained, and the town rebuilt.',
+    medfieldRegister+'/page/46/mode/2up',medfieldLots);
+  add(bay,'1636-08-28','1637','Contentment • seven measured home lots','english',
+    'On August 18 Old Style the proprietors confirmed seven twelve-acre home lots surveyed by Thomas Bartlet. Nicholas Phillips’s lot crossed High Street, abutting the Charles on the north and the swamp and burial place on the south. These landmarks locate the village nucleus. The divisions between the seven holdings are approximate.',
+    'https://archive.org/details/proceedingsatcel02dedh/page/156/mode/2up',
+    [[5440,3668],[5445,3667],[5451,3665],[5456,3667],[5454,3674],[5447,3677],[5440,3674]]);
   add(bay,'1637',null,'Dedham • Charles River village and home lots','english',
     'The original village lots followed High and East streets, Wigwam Brook and the Charles River loop. This outline approximates the occupied core as shown by the lot reconstruction and the state survey. The large Dedham grant included lands much farther south and west, with settlements that developed at different times.',
     'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/ded.pdf',
-    [[5318,3563],[5342,3557],[5362,3565],[5373,3578],[5364,3597],[5342,3601],[5322,3591]]);
+    [[5435,3662],[5440,3667],[5446,3667],[5452,3665],[5458,3667],[5459,3674],
+      [5467,3684],[5477,3692],[5473,3698],[5466,3691],[5455,3682],[5448,3678],[5435,3677]]);
+  const dedhamIsland = [[5415,3618],[5421,3606],[5424,3607],[5428,3610],
+    [5431,3611],[5436,3612],[5440,3616],[5442,3617],[5444,3621],[5445,3626],
+    [5447,3632],[5447,3636],[5446,3639],[5445,3642],[5445,3646],[5446,3649],
+    [5446,3653],[5445,3656],[5444,3659],[5443,3661],[5435,3661],[5433,3659],
+    [5430,3655],[5426,3653],[5423,3650],[5419,3649],[5418,3646],[5417,3643],
+    [5415,3641],[5416,3638],[5418,3637],[5417,3634],[5420,3631],[5420,3629],
+    [5418,3627],[5417,3625],[5419,3622],[5418,3620]];
+  add(bay,'1652',null,'Dedham Island • town-managed upland and meadow','english',
+    'Dedham’s proprietors already maintained fields, fences and a way through the Charles River neck in the 1640s. In 1652 the town authorized cutting Long Ditch across Broad Meadows to drain common grazing land. The ditch, completed by 1653, and the outer river loop identify the district on the town water-trail map. Indigenous landholding interests persisted alongside the town’s administration.',
+    'https://www.mass.gov/doc/section-3-cutler-park-reservation/download',dedhamIsland);
+  add(bay,'1680-04',null,'Dedham Island • Nahaton family conveyance','deed-extent',
+    'William Nahaton, his brothers Peter and Benjamin and their sisters conveyed family interests in land extending from the Great Falls of the Charles toward the Natick sawmill brook. Accounts date the transaction April 13 or 14 Old Style. Consideration included land near the falls. The river island is one identifiable part of the much larger transaction. An exact perimeter of the whole deed and its reserved land remains unresolved.',
+    'https://ldsgenealogy.com/MA/The-early-records-of-the-town-of-Dedham-Massachusetts-1659-1673-Volume-4.htm',dedhamIsland);
   add(bay,'1629',null,'Salem • North and South River town core','english',
     'The first meetinghouse dates to 1629. The original layout occupied the peninsula between the North and South rivers. This outline follows the illustrated peninsula near the meetinghouse and early house lots. Outlying farms and later towns had distinct limits.',
     'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/sal.pdf',
@@ -425,10 +472,10 @@
     'The survey locates the early meetinghouse at Eliot Square, the defensive site at Fort Hill and nearby houses above Boston Neck. The polygon represents the occupied ridge around the meetinghouse and fort. The later farms and outlying town lands extend beyond it.',
     'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/bos.pdf',
     [[5516,3495],[5531,3493],[5542,3502],[5544,3515],[5530,3526],[5515,3519]]);
-  add(bay,'1633',null,'Scituate • palisaded Kent Street settlement','english',
-    'The state survey records nine palisaded houses along Kent Street at the harbor in 1633. The outline approximates the narrow house-lot corridor near the existing Scituate locality. It covers the original village and leaves the later North River shipyards and township limits open.',
+  add(bay,'1633','1643-03-17','Scituate • palisaded Kent Street settlement','english',
+    'The state survey records nine palisaded houses along Kent Street at the harbor in 1633. The outline follows the settled road behind First Cliff, near the rise at Meeting House Lane. The March 1643 court survey supplies the larger jurisdiction.',
     'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/sci.pdf',
-    [[6157,3805],[6169,3802],[6180,3814],[6177,3830],[6168,3837],[6160,3826]]);
+    [[6219,3792],[6225,3788],[6229,3796],[6228,3806],[6223,3814],[6219,3812]]);
   add(bay,'1636',null,'Weymouth • North Weymouth settlement','english',
     'The state survey locates the early settlement around North and Sea streets at the head of the harbor between the Fore and Back rivers. The 1630s town incorporated a much larger area. This schematic polygon represents the northern settlement core.',
     'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/wey.pdf',
@@ -456,6 +503,62 @@
     'https://upload.wikimedia.org/wikipedia/commons/6/60/Books_from_the_Library_of_Congress_%28IA_westfieldjubilee00westm%29.pdf',
     [[2494,3749],[2674,3749],[2550,4048],[2406,4048],[2447,3886]]);
   const sudburyHistory = 'https://www.jch.com/sudbury/HudsonSudbury1889.html';
+  const waylandAtlas = 'https://www.wayland.ma.us/DocumentCenter/View/15205/Historic-Settlement-Atlas-Wayland-375th-Anniversary-Maps#page=4';
+  // Plate 4 shows the separate colonial grants around the Sudbury River,
+  // Heard Pond, Dudley Pond and Lake Cochituate. Its dashed town line is modern.
+  const jennisonFarm = [[5147,3480],[5160,3483],[5152,3505],[5139,3524],
+    [5124,3518],[5128,3509],[5131,3506],[5130,3501],[5137,3494],[5142,3488],[5143,3483]];
+  const dunsterFarm = [[5106,3469],[5147,3480],[5143,3483],[5142,3488],
+    [5137,3494],[5130,3501],[5131,3506],[5128,3509],[5124,3518],[5116,3517],
+    [5108,3521],[5101,3528],[5098,3534],[5093,3534],[5086,3523],[5080,3488],
+    [5086,3481],[5091,3481],[5092,3477],[5098,3477],[5101,3475],[5105,3476]];
+  const gloverFarm = [[5055,3456],[5106,3469],[5105,3476],[5101,3475],
+    [5098,3477],[5092,3477],[5091,3481],[5086,3481],[5080,3488],[5074,3495],
+    [5076,3498],[5075,3505],[5081,3510],[5081,3514],[5077,3518],[5075,3523],
+    [5071,3524],[5069,3519],[5067,3515],[5063,3519],[5060,3517],[5056,3508],
+    [5054,3499],[5056,3491],[5054,3482],[5055,3477],[5059,3473],[5064,3476],
+    [5065,3472],[5069,3468],[5067,3467],[5065,3470],[5061,3471],[5058,3467]];
+  add(bay,'1638','1657-04-18','Cochituate • Jennison grant','deed-extent',
+    'The General Court granted Captain William Jennison 200 acres for service in the Pequot War. Wayland’s settlement atlas locates the tract east of the Pond Farm, between a brook and the old Watertown side. The drawn perimeter is approximate. The grant alone gives no date for occupation.',
+    waylandAtlas,jennisonFarm);
+  add(bay,'1657-04-18',null,'Cochituate • Rice family holdings on the Jennison tract','english',
+    'Edmund Rice purchased Jennison’s tract on April 8 Old Style. The farm formed the eastern part of a group of holdings worked by Rice’s family. Cochituate out-dwellers participated in Sudbury’s town obligations before formal annexation in 1723. The map follows the historical grant outline near the Watertown side. Occupation during wartime evacuations is uncertain.',
+    sudburyHistory,jennisonFarm);
+  add(bay,'1642-09-23',null,'Cochituate • occupied Dunster Pond Farm','english',
+    'Rice’s six-year farm lease dated September 13 Old Style required an increasing annual rent in grain. A later lease and sale kept the farm under English management. The estate lay between Cochituate Pond and the Jennison tract. Sources disagree on the nominal grant acreage and the year of Rice’s subsequent purchase. The outline locates the farm using the settlement atlas. It represents management of fields and woods.',
+    'https://tile.loc.gov/storage-services/public/gdcmassbookdig/historyofframing00barry/historyofframing00barry_bw.pdf',dunsterFarm);
+  add(bay,'1640-10-17','1647-10-09','Cochituate • Glover court grant','deed-extent',
+    'On October 7 Old Style the General Court ordered a 600-acre allowance laid out outside Sudbury’s southern addition, between the town bounds and the Cochituate watercourse. The later farm survey returned a larger acreage. The atlas locates the eventual farm between the Sudbury River, brook and ponds.',
+    waylandAtlas,gloverFarm);
+  add(bay,'1647-10-09','1657-10-09','Cochituate • John Glover farm under lease','english',
+    'The surviving lease gave Edmund Rice the farm from September 29, 1647 through September 29, 1657 Old Style. It specifies the Sudbury line, Cochituate Brook, two ponds, fields, fences and the river. Rice was required to maintain fencing and build. These terms locate an operating farm and distinguish it from the earlier grant.',
+    'https://www.colonialsociety.org/node/1203',gloverFarm);
+  add(bay,'1657-10-09','1697','Cochituate • Glover and Appleton estate','english',
+    'Rice’s documented lease expired. The estate passed through John Glover and Priscilla Appleton, his sister, and was subsequently known as the Appleton Farm. Occupancy by particular tenants between the lease and the next recorded sale is uncertain.',
+    sudburyHistory,gloverFarm);
+  add(bay,'1697',null,'Cochituate • division of Appleton Farm','english',
+    'John Appleton and his wife sold the estate, estimated at 960 acres, to Thomas Brown, Thomas Drury and Caleb Johnson of Sudbury. Subsequent divisions put holdings on both sides of the later Framingham town line. The outline shows the estate acquired jointly. Its internal allotment lines remain unresolved.',
+    sudburyHistory,gloverFarm);
+  const pelhamFarm = [[5064,3414],[5070,3414],[5075,3412],[5079,3415],
+    [5085,3413],[5088,3410],[5092,3410],[5095,3407],[5098,3415],[5101,3420],
+    [5098,3428],[5100,3434],[5102,3440],[5096,3439],[5092,3444],[5088,3443],
+    [5086,3439],[5088,3436],[5083,3432],[5085,3429],[5084,3425],[5080,3420],
+    [5076,3419],[5073,3422],[5073,3428],[5066,3423]];
+  add(bay,'1639',null,'Sudbury • Pelham and Walgrave island grant','deed-extent',
+    'Herbert Pelham and William Walgrave received the farm between the Great River, the pond later called Heard Pond and the surrounding marshes. The Wayland atlas reconstructs a 400-acre grant. Pelham himself lived in Cambridge. This event records the private grant within the broader Sudbury landscape.',
+    waylandAtlas,pelhamFarm);
+  const riceEnd = [[5071,3524],[5075,3523],[5078,3519],[5081,3515],
+    [5083,3510],[5086,3522],[5093,3534],[5083,3527],[5077,3540],[5074,3541],
+    [5071,3539],[5069,3541],[5063,3543],[5061,3542],[5060,3536],[5063,3532],[5070,3528]];
+  add(bay,'1652','1662','Cochituate Brook • Rice grant','deed-extent',
+    'The General Court granted land to Edmund Rice near Cochituate Brook. Wayland’s grant atlas locates Rice’s tract south of the Glover farm at the pond and brook. Framingham histories also distinguish another grant and later property called New Trouble. The outline identifies only the district shown on the atlas.',
+    waylandAtlas,riceEnd);
+  add(bay,'1662',null,'Cochituate Brook • Rice and Bent farm district','english',
+    'Henry Rice held and settled the tract near the brook. In 1662 he sold John Bent land at the ford west of the old Connecticut Path, where Bent built his house. The two farms give evidence of settled and divided land. The exact boundary between them is unresolved. The 1670s war temporarily displaced outlying settlers. Bent subsequently acquired additional land and served in Framingham town government.',
+    'https://biographies.framinghamhistory.org/category/17century/',riceEnd);
+  add(bay,'1673-03-20',null,'Cochituate Brook • Indigenous deed to Henry Rice','deed-extent',
+    'A deed dated March 10, 1672/73 Old Style confirmed an interest in land south of Cochituate Brook to Henry Rice. The English farms predated this transaction. The identity of each grantor and the extent common to the deed and the earlier court grant require the original instrument.',
+    'https://archive.org/details/historyofframing00temp',riceEnd);
   // Fit the historical grant diagram to the Sudbury River corridor, the
   // Assabet valley, and the old road below Wayland. Corners are approximate.
   const sudburyOriginal = [[4975,3180],[5146,3237],[5160,3421],
@@ -469,7 +572,7 @@
   add(bay,'1639-09-14',null,'Sudbury • original township','english',
     'The September 4 Old Style court session named Sudbury and authorized division of land. The outline approximates the original grant in the historical reconstruction. Later additions to the south and west have separate records.',
     sudburyHistory,sudburyOriginal);
-  add(bay,'1640',null,'Sudbury • southern enlargement','deed-extent',
+  add(bay,'1640-05-23',null,'Sudbury • southern enlargement','deed-extent',
     'The General Court allowed an additional southerly mile after a survey found a deficiency, subject to earlier grants and room for another plantation. The outline follows the Sudbury Historical Society’s grant diagram approximately. Separately granted parcels remain unresolved.',
     'https://jch.com/sudbury/Grants.html',sudburySouth);
   add(bay,'1649','1651-12-07','Sudbury • two-mile western grant','deed-extent',

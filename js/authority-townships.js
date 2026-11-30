@@ -15,7 +15,7 @@
     [bay, '1630', 'Charlestown', [5575, 3353]],
     [bay, '1655', 'Chelmsford', [5138, 2799]],
     [bay, '1635', 'Concord', [5063, 3166]],
-    [bay, '1636', 'Dedham', [5348, 3583]],
+    [bay, '1636', 'Dedham', [5443, 3672]],
     [bay, '1630', 'Dorchester', [5575, 3558]],
     [bay, '1700', 'Framingham', [4961, 3517]],
     [bay, '1642', 'Gloucester', [6303, 2706]],

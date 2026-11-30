@@ -15,7 +15,7 @@
     return controls[record.status];
   }
   for (const record of window.authorityRecords) {
-    if (eventStatuses.has(record.status) || (record.ring && (mappedAuthority(record) || record.status === 'contested'))) {
+    if (record.timelineEvent || eventStatuses.has(record.status) || (record.ring && (mappedAuthority(record) || record.status === 'contested'))) {
       registerTimelineNews(record.from, record.name + ' — ' + record.detail, record.url);
     }
   }

@@ -1,3 +1,85 @@
+{
+  const region = 'Plymouth and Wampanoag country';
+  const museum = 'https://mvmuseum.org/wp-content/uploads/2022/05/MVMQ-August-2021.pdf#page=44';
+  const court = 'https://ldsgenealogy.com/MA/Records-of-the-town-of-Tisbury-Mass-beginning-June-29-1669-and-ending-May-16-1864.htm';
+  const tribalChronology = 'https://www.chappiquiddic.info/our-history';
+  const square = [[6318,5657],[6334,5653],[6338,5669],[6322,5673]];
+  // The eastern line of Tisbury is the western line of Edgartown. It goes
+  // between Watcha and Oyster ponds, past Tashmoo, then along Lagoon Pond.
+  const commonLine = [[6449,5762],[6422,5526],[6451,5570],[6474,5523],[6494,5494]];
+  const tisbury = [...commonLine,[6490,5422],[6436,5424],[6362,5475],[6220,5591],
+    [6252,5620],[6285,5655],[6299,5673],[6321,5673],[6333,5680],[6340,5695],
+    [6354,5720],[6354,5743],[6358,5765]];
+  const eastMainland = [...commonLine,[6498,5462],[6532,5455],[6570,5495],
+    [6610,5597],[6636,5612],[6635,5646],[6622,5653],[6634,5684],
+    [6641,5717],[6665,5743],[6662,5756]];
+  const chappiquiddic = [[6626,5650],[6653,5661],[6679,5622],[6684,5574],[6737,5548],
+    [6742,5757],[6669,5757],[6643,5714],[6640,5684]];
+  function area(from, until, name, status, ring, detail, url, territoryLabel) {
+    window.authorityRecords.push({region, from, until, name, status, ring, detail, url, territoryLabel});
+  }
+  const christiantown = [6326,5572];
+  const townLand = 'https://www.mvlandbank.com/properties/christiantown-woods-preserve';
+  const townTrustees = 'https://ldsgenealogy.com/books3/wampanoagindiant00trav.pdf';
+  const josiasGrant = 'https://harvardforest1.fas.harvard.edu/files/MV/8-BanksHistoryofMV-Excerpts.pdf';
+  for (const [from,until,name,detail,url] of [
+    ['1659','1690','Okokammeh • Josias’s grant to the Christian Wampanoag',
+      'Sachem Josias set aside a tract described as one mile square for the Christian Wampanoag. The Land Bank dates the original grant to 1659. The chapel and burial ground in the Indian Hill district locate this community. The precise seventeenth-century corners remain unregistered.',townLand],
+    ['1690','1696','Okokammeh • Wampanoag magistrate',
+      'A Native magistrate served this community by 1690. Its affairs continued within the broader Tisbury municipal district. The point locates the Indian Hill settlement.',townTrustees],
+    ['1696','1699','Okokammeh • Wampanoag trustees',
+      'Isaac Ompanit, Stephen Nashokow and Obadiah Paul are recorded as trustees. The households and their government continued through litigation over the grant.',townTrustees],
+    ['1699',null,'Okokammeh • Josias confirms Wampanoag community lands',
+      'Josias reconfirmed the original grant after a dispute over tribute. The 1698 count reported eighty-two Indigenous residents. The museum holds a later reconstruction annotated by Joseph Quannowill Mingo. Its original land corners remain to be located on this artwork.',josiasGrant]
+  ]) {
+    window.authorityRecords.push({region, from, until, name, status: 'indigenous',
+      point: christiantown, timelineEvent: true, detail, url});
+  }
+  area('1669','1671-07-18','Takemmy • four proprietors’ home lots','english',square,
+    'After the purchase from sachem Josias, the proprietors laid out four adjoining home lots of approximately forty acres each west of Old Mill Brook. The museum plan locates their combined half-mile square between the original roads. Its position on the river is approximate. Houses were being built in the early 1670s.',
+    'https://mvmuseum.org/wp-content/uploads/2020/04/1979-C-Aug.pdf#page=26');
+  area('1671-07-18','1692-05-26','Tisbury • chartered municipal district','english',tisbury,
+    'Lovelace chartered the freeholders’ township on July 8 Old Style. Town meetings, taxation and local officers linked New Town and Holmes Hole. The reconstructed district follows Vineyard Sound, the Tiasquam and Town Cove, the south shore and the Lagoon Pond line. Indigenous Christiantown retained its land and magistrates within the larger district. Josias and families on the south-shore necks retained and disputed rights after incorporation.',court);
+  area('1671-07-18','1692-05-26','Edgartown • mainland municipal district','english',eastMainland,
+    'Lovelace chartered Edgartown on July 8 Old Style. The old town reached from the Great Harbor home lots to the east side of Holmes Hole and Lagoon Pond. The line south to the ocean falls between Watcha and Oyster ponds. The outline shows municipal reach on the main island. Chappiquiddic Wampanoag sachems retained authority across the harbor.',museum);
+  for (const [place,ring] of [['Tisbury',tisbury],['Edgartown mainland',eastMainland]]) {
+    area('1692-05-26',null,place+' • Massachusetts provincial township','english',ring,
+      'The Massachusetts provincial government began under the new charter. The earlier township continued with the same reconstructed bounds. Its officers governed municipal matters alongside Wampanoag landholders and leaders.',museum);
+  }
+  area('1671-07-18',null,'Chappiquiddic Wampanoag • island sachemship within the Edgartown charter','indigenous',chappiquiddic,
+    'The tribal chronology records the colonial inclusion in Edgartown, a Wampanoag congregation in 1670, sixty Native families in 1674 and sachem Pahkehpunnassoo witnessing a deed in 1677. Later sachems petitioned the courts over English trespass. The shoreline identifies the island community. Dunes, marshes, and the southern inlet have shifted.',tribalChronology,'Chappiquiddic Wampanoag authority');
+
+  const chilmarkDeeds = 'https://blockbefore.com/town-chilmark-town-dukes-ma.html';
+  const quansoo = [[6297,5702],[6315,5680],[6321,5673],[6333,5680],[6340,5695],
+    [6354,5720],[6354,5743],[6358,5765],[6296,5772]];
+  area('1668-07-07','1671-07-18','Josias • Quansooway by Tisbury Great Pond','deed-extent',quansoo,
+    'Josias’s June 27 Old Style deed to Mayhew describes the sea, the freshwater pond, the Tiasquam River, its bridge and the schoolhouse path. Pamehannet and Kemesoom had conveyed neighboring land. This outline locates the tract on the western shore of the pond. The inland path and western fence line are approximate.',chilmarkDeeds);
+  area('1671-07-18','1694-09-24','Tisbury Manor • Quia-names','deed-extent',quansoo,
+    'Lovelace’s separate manor patent named the Quia-names tract between the two ponds and the Tiasquam. This outline shows the eastern, pond-side part identifiable from Josias’s earlier deed. The 1671 instrument also named distant parcels. Aquinnah and the Wampanoag lands north of the Middle Line retained separate histories.',chilmarkDeeds);
+  area('1694-09-24','1695','Chilmark • provincial tax district at Quansoo','english',quansoo,
+    'The provincial tax act named Chilmark on September 14 Old Style. This part of the earlier manor can be placed between the ponds. The tax act is sometimes described locally as incorporation. The General Court separately conferred full town powers in 1714.',
+    'https://upload.wikimedia.org/wikipedia/commons/f/f7/Historical_data_relating_to_counties%2C_cities_and_towns_in_Massachusetts_%28IA_historicaldatare00mass%29.pdf');
+  const chilmarkDistrict = [[6173,5748],[6204,5718],[6252,5659],[6299,5673],[6321,5673],
+    [6333,5680],[6340,5695],[6354,5720],[6354,5743],[6358,5765],[6218,5787],[6199,5786]];
+  area('1695',null,'Chilmark • manor tenants and provincial officers','english',chilmarkDistrict,
+    'Matthew Mayhew’s 1695 declaration named resident landholders and divided common rights into thirty shares. The eastern side adjoined Takemmy and the western call ran from Wequobscutt to Menemsha Harbor. The outline approximates the occupied southern district. The lost marked rock prevents a precise northern line. A constable and selectmen operated by 1696. Aquinnah and the northern Sound-side lands are outside this reconstruction.',chilmarkDeeds);
+
+  const pocomo = [[7469,5805],[7487,5805],[7505,5793],[7515,5816],[7509,5829],[7486,5830],[7474,5820]];
+  const westOfHummock = [[7093,5883],[7150,5865],[7224,5856],[7289,5852],[7289,5887],
+    [7294,5903],[7290,5914],[7286,5928],[7277,5940],[7256,5950],[7226,5956],[7134,5923],[7096,5901]];
+  const courtOrders = 'https://ldsgenealogy.com/MA/books/The-history-of-Nantucket-County-island-and-town-including-genealogies-of-first-settlers-part-17.htm';
+  const grass = 'https://nantucketalgonquianstudies.weebly.com/uploads/4/6/1/9/46195279/nan_port_08_grass_contest.pdf';
+  area('1662-07-02','1668-06-28','Wanackmamack • deed for Pocomo Neck','deed-extent',pocomo,
+    'On June 22 Old Style Wanackmamack conveyed Pocomo Neck to Tristram Coffin and Thomas Macy for five pounds. The land between Nantucket Harbor and Polpis Harbor identifies the neck. The cross-neck line is approximate. People continued to live there after this conveyance.',courtOrders);
+  area('1668-06-28','1678','Nantucket proprietors • enforcement at Pocomo Neck','english',pocomo,
+    'A June 18 Old Style town order imposed fines on Wampanoag residents who remained on this neck. It documents an English exercise of authority and continued Native residence. The text gives no departure dates for the residents.',courtOrders);
+  area('1678',null,'Sherburne • Pocomo Neck allotments','english',pocomo,
+    'The Starbuck papers preserve the 1678 layout of Nathaniel Starbuck’s Pocomo meadow. After the 1668 fines the proprietors were assigning land here. This is the named neck, with an approximate landward cutoff. Individual meadow corners remain unresolved.',
+    'https://records.pembrokeshire.gov.uk/CalmView/Record.aspx?id=D-BT%2F23&src=CalmView.Catalog');
+  area('1678',null,'Sherburne • western lands to Hummock Pond','english',westOfHummock,
+    'Elizabeth Little’s reconstruction dates the settlers’ control of the west end to 1678, after successive purchases and displacement. The map shows the portion west of Hummock Pond. The town had already regulated its cattle at Madaket in 1669. The 1660 deed extended farther east and protected residents pending compensation. Obadiah contested the vendors’ authority. The district omits the uncertain eastern line, Tuckernuck and the island-wide seasonal grazing rights.',grass);
+}
+
 // Manisses uses the mask-clipped envelope of all island land pixels, including the northern neck.
 {
   const manisses = [[4696,6203],[4701,6182],[4708,6158],[4759,6048],[4782,6060],[4784,6062],[4792,6075],[4793,6077],[4795,6084],[4811,6199],[4811,6201],[4810,6210],[4807,6216],[4804,6220],[4802,6221],[4776,6227],[4759,6229],[4732,6232],[4728,6232],[4716,6231],[4713,6229],[4704,6222],[4698,6216],[4697,6213],[4696,6207]];
@@ -22,9 +104,9 @@
     [block, aquidneck, '1654-09-10',null,'Portsmouth and Newport municipal jurisdictions','english','The towns reunited with the mainland government and continued under the 1663 charter. The island identifies their combined local extent. Their internal seventeenth-century boundary requires a more detailed survey.', islandCourt],
     [block, aquidneck, '1640-08-16', '1643', 'Miantonomi and the Aquidneck magistrates', 'contested', 'The court ratified rules on August 6 Old Style. Miantonomi was to attend trials involving serious charges or a sachem. The agreement records divided judicial responsibilities on the same island as the two English towns.', 'https://docs.sos.ri.gov/documents/civicsandeducation/teacherresources/CoddingtonIndians.pdf'],
     [block, conanicut, '1500', '1638-04-03', 'Narragansett communities on Conanicut', 'indigenous', 'Village archaeology and later Narragansett burials locate the island community. The island shore defines its geographic setting. The evidence leaves its internal governing districts unresolved.', jamestown],
-    [block, conanicut, '1638-04-03', '1657', 'Narragansett land and English grazing rights on Conanicut', 'contested', 'The Aquidneck deed grants use of marsh grass on Conanicut. Scuttop and Quequaquequnit later disputed the colonists’ interpretation of their rights. The shore locates the dispute; the document does not bound individual pastures.', jamestown],
-    [block, conanicut, '1657', '1678', 'Conanicut proprietors', 'deed-extent', 'Proprietors acquired interests in Conanicut in 1657. Grazing, residence and parcel allotments expanded. Earlier Narragansett challenges make the extent of exclusive occupation uncertain.', jamestown],
-    [block, conanicut, '1678', null, 'Jamestown on Conanicut', 'english', 'Incorporation in 1678 established municipal government over Conanicut. The outline follows the principal island and omits the offshore islets.', jamestown],
+    [block, conanicut, '1638-04-03', '1657-04-27', 'Narragansett land and English grazing rights on Conanicut', 'contested', 'The Aquidneck deed grants use of marsh grass on Conanicut. Scuttop and Quequaquequnit later disputed the colonists’ interpretation of their rights. The shore locates the dispute. The document does not bound individual pastures.', jamestown],
+    [block, conanicut, '1657-04-27', '1678-11-14', 'Conanicut proprietors', 'deed-extent', 'Cashanaquoont’s April 17 Old Style deed named the principal island and the interests conveyed to the proprietors. Its stipulation about removing residents attests to their cornfields and labor. It does not date their departure. Subsequent confirmations and division among the proprietors concern title. The town was constituted in 1678.', 'https://ldsgenealogy.com/RI/books/History-of-Newport-County-Rhode-Island-From-the-year-1638-to-the-year-1887-including-the-settlement-of-its-towns-and-their-subsequent-progress-part-68.htm'],
+    [block, conanicut, '1678-11-14', null, 'Jamestown on Conanicut', 'english', 'On November 4 Old Style the Assembly constituted the island plantation a town on the inhabitants’ petition. Its established farms, ferry landings and road connected Newport to the Narragansett shore. The island shore bounds the district drawn here. The act names Conanicut. Separate offshore properties have their own documentary history.', 'https://upload.wikimedia.org/wikipedia/commons/e/e0/State_of_Rhode_Island_and_Providence_Plantations_at_the_end_of_the_century_-_a_history_%28IA_stateofrhodeisla04fiel%29.pdf'],
     [block, manisses, '1500', '1614', 'Manisses island communities', 'unresolved', 'Great Salt Pond archaeology documents a long-lived island community. The shore locates its island; the evidence leaves the offices, leaders and divisions of 1500 unresolved.', senate],
     [block, manisses, '1614', '1637', 'Manissean communities', 'indigenous', 'Trade with Block in 1614 and the villages attacked by Endicott in 1636 identify island communities. The shore bounds the island homeland; internal divisions are unknown.', survey],
     [block, manisses, '1637', '1661', 'Manissean communities and Massachusetts Bay', 'contested', 'After two military expeditions, Miantonomi acknowledged the Bay claim and the islanders agreed to tribute. A trading station changed hands in 1653. The evidence supports tribute and trade, with Manisseans still living on the island.', survey],
