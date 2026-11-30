@@ -16,6 +16,7 @@ const statenIslandGrantRing = [[65,7380],[91,7353],[128,7335],[171,7343],
   const restored = 'https://www.archontology.org/nations/us/new_york/01_polity_1673_74.php';
   const localCourts = 'https://history.nycourts.gov/about_period/local-courts-in-new-netherland/';
   const oaths = archive + 'minute-qualifying-magistrates-several-towns';
+  const districtInstructions = archive + 'minute-instructions-schout-and-magistrates-have-been-sent-long-island-south-river-esopus';
   const summons = archive + 'summons-english-towns-long-island-and-westchester-send-delegates-new-orange';
   const refusal = archive + 'answer-town-southampton-refusing-swear-allegiance-dutch-government';
   const delegates = archive + 'answer-dutch-authorities-petition-delegates-five-english-towns-long-island';
@@ -78,9 +79,12 @@ const statenIslandGrantRing = [[65,7380],[91,7353],[128,7335],[171,7343],
   h('1664-09-08',null,'Lenape land interests under English rule','unresolved','The European transfer records specify changes in provincial authority. They supply no reconstruction of Lenape tenure on particular Manhattan parcels, or of continuing access around the harbor.',lenape);
   h('1630','1661','Staten Island • patroon grants and failed settlements','claim','The West India Company granted land to Pauw. Several subsequent attempts at settlement were destroyed amid conflict with local communities. No continuous administration across the island follows from the grant.',staten);
   h('1661','1664-09-08','Oude Dorp on Staten Island','dutch','Stuyvesant authorized a fortified village near the northern part of South Beach. Twelve to fourteen families lived there by 1664. The point locates the eastern shore vicinity.',staten,[294,7445]);
-  h('1664-09-08','1670','Oude Dorp under English government','english','The existing fortified village passed to English provincial government. An island-wide deed followed in 1670. The blockhouse location is approximate.',staten,[294,7445]);
+  h('1664-09-08','1673-08-09','Oude Dorp under English government','english','The existing fortified village passed to English provincial government. The 1670 conveyance concerned land title. The blockhouse location is approximate.',staten,[294,7445]);
   h('1670',null,'Staten Island conveyance by several sachems','deed-extent','Thirteen sachems and representatives from several Lenape communities took part in the island conveyance. The polygon shows the portion of the island visible on this sheet. Its effects on continuing settlement and use require separate evidence.','https://www.nps.gov/pagr/learn/historyculture/upload/Paterson-Great-Falls-Historic-Resource-Study-2020-Final508-2.pdf',statenIslandGrantRing);
-  h('1683-11-11',null,'Richmond County • Staten Island','english','The act made Staten Island and nearby islands in the bay a county. The southwest edge of the artwork truncates this jurisdiction. The point locates the visible island.',countyAct,[294,7445]);
+  h('1673-08-09','1673-08-13','Staten Island • provincial handover','unresolved','The English fort on Manhattan had fallen. A Dutch council minute dated August 13 records that the island’s deputies had already submitted. The day of their appearance is uncertain.',archive+'minute-submission-dutch-towns-long-island-and-staten-island',[294,7445]);
+  h('1673-08-13','1674-11-10','Staten Island • local Dutch magistracy','dutch','The Dutch council recorded the Staten Islanders’ submission by August 13 and ordered nominations for schout, secretary and schepens. Magistrates were appointed on August 25. The point marks the island settlement. The minute concerns the inhabitants and does not delimit their lands.',archive+'minute-submission-dutch-towns-long-island-and-staten-island',[294,7445]);
+  h('1674-11-10','1683-11-11','Staten Island • settlements under New York','english','English provincial government resumed. In 1679 Jasper Danckaerts visited both Old Town, where several houses stood empty, and New Dorp, then continued among individual plantations. His itinerary supports continued settlement with gaps between occupied places.','https://tile.loc.gov/storage-services/service/gdc/lhbtn/13556/13556.pdf',[294,7445]);
+  h('1683-11-11',null,'Richmond County • Staten Island','english','The November 1 Old Style county act assigned all Staten Island to Richmond County. The fill follows the visible mainland of the island, clipped at the southwest artwork edge. The act also names several small offshore islands whose individual positions are unresolved here. The 1670 conveyance by Lenape leaders remains a distinct event.',countyAct,statenIslandGrantRing);
   h('1600',null,'Hackensack and Tappan communities','indigenous','The Hackensack and lower Passaic valleys, and the corridor between Hackensack and Hudson, appear in seventeenth-century records. Leaders from several communities later joined in the Staten Island conveyance. Their separate territorial limits remain unresolved.','https://www.nps.gov/pagr/learn/historyculture/upload/Paterson-Great-Falls-Historic-Resource-Study-2020-Final508-2.pdf');
   h('1643','1646','Lenape communities and New Netherland during Kieft’s War','contested','Massacres at Pavonia and Corlear’s Hook and attacks on outlying farms disrupted colonial settlement throughout the lower estuary. The 1645 peace did not establish a single new boundary.','https://www.nps.gov/sapa/planyourvisit/new-netherland-the-dutch-commercial-colony.htm');
   const kingstonRecords = 'https://upload.wikimedia.org/wikipedia/commons/a/a7/Historical_account_and_inventory_of_records_of_the_city_of_Kingston_%28IA_historicalaccoun00univ%29.pdf';
@@ -95,8 +99,8 @@ const statenIslandGrantRing = [[65,7380],[91,7353],[128,7335],[171,7343],
   h('1652-04-10','1664-09-24','Beverwijck and Fort Orange','dutch','Stuyvesant separated the company court from the surrounding patroonship. The proclamation specified 3,000 feet around Fort Orange. The fort’s registered position is too uncertain to plot that measure.',fortCourt,[1007,2701]);
   h('1664-10-05','1673-08-09','Albany court','english','Fort Orange surrendered separately later in September. The English court heard cases from Albany, Rensselaerswijck and Schenectady. The marker locates its approximate seat.',fortCourt,[1007,2701]);
   h('1673-09-01','1674-11-10','Willemstadt court','dutch','During the restoration the court at Willemstadt also served Rensselaerswijck and Schenectady. Surviving October 1673 conveyances name the court. Local handover days remain unresolved.',fortCourt,[1007,2701]);
-  h('1674-11-10','1686','Albany court under New York','english','English government resumed. The court continued to keep records in Dutch.',fortCourt,[1007,2701]);
-  h('1686',null,'City of Albany','english','Dongan chartered the municipality. The point marks the approximate town center. The extensive charter bounds cannot be traced on this part of the artwork.',fortCourt,[1007,2701]);
+  h('1674-11-10','1686-08-01','Albany court under New York','english','English government resumed. The court continued to keep records in Dutch.',fortCourt,[1007,2701]);
+  h('1686-08-01',null,'City of Albany','english','Dongan’s charter of July 22 Old Style incorporated Albany. Miller’s 1695 plan locates the defended town beside the Hudson. The artwork omits this river reach, so the point locates the approximate city seat. Its charter extended inland beyond the defended blocks.','https://www.loc.gov/item/mm78003407/',[1007,2701]);
   for (const [place, point] of [['Beverwijck',[1007,2701]],['Schenectady',[683,2285]]]) {
     h('1664-09-24','1664-10-05',place+' • upper Hudson handover','unresolved','The court editors date Fort Orange’s surrender to 24 September but do not label its calendar in the introduction. This interval covers the reported day in both calendars (24 September or 4 October Gregorian). Local court minutes for the transition are missing.',upperTransfer,point);
     h('1673-08-09','1673-09-01',place+' • upper Hudson transfer','unresolved','News and Dutch troops traveled upriver after the capture of Manhattan. A Dutch council order of 1 September names Willemstadt. The uncertain interval distinguishes the upper river from the transfer at the coast.',fortCourt,point);
@@ -125,17 +129,37 @@ const statenIslandGrantRing = [[65,7380],[91,7353],[128,7335],[171,7343],
   h('1658','1664-09-24','Wiltwijck stockade','dutch','The inhabitants moved uphill into a palisade in 1658. Archaeology places it in the Kingston Stockade district. Its expansions cannot be measured on this sheet.','https://clerk.ulstercountyny.gov/FAQ/archives/what-stockade-national-historic-district-why-persen-house-part-it-what-else-there-dosee',kingston);
   h('1664-11','1673-08-09','Esopus town under New York','english','New York inherited the stockaded settlement and its court. Esopus sachems separately negotiated the 1665 peace.',esopus,kingston);
   h('1673-10-31','1674-11-10','Swaenenburgh (Kingston)','dutch','The restoration government appointed magistrates at Swaenenburgh, Hurley and Marbletown. The Dutch October order records how their oaths were to be administered.',archive+'oath-be-administered-magistrates-and-militia-officers-esopus',kingston);
-  h('1674-11-10',null,'Kingston under New York','english','The town returned to English government. Its stockade expanded again in 1677. Only the approximate town seat is located.','https://clerk.ulstercountyny.gov/FAQ/archives/what-stockade-national-historic-district-why-persen-house-part-it-what-else-there-dosee',kingston);
+  h('1674-11-10','1677','Kingston under New York','english','The town returned to English government in the existing enclosure. The county archaeological reconstruction identifies a southward extension by 1670. Only the approximate town seat is located.','https://clerk.ulstercountyny.gov/node/56148',kingston);
+  h('1677','1695','Kingston • final southern stockade extension','english','The county dates the last enlargement of the palisade to 1677. The Esopus and Rondout creek locations on this artwork do not register its street corners reliably.','https://clerk.ulstercountyny.gov/node/56148',kingston);
+  h('1695',null,'Kingston • Miller’s stockade plan','english','John Miller located the gates, the blockhouse and a separately fortified portion inside the town. Ulster County’s excavation report overlays the earlier construction phases on the plan. The printed town seat locates this defended district at regional scale.','https://clerk.ulstercountyny.gov/sites/default/files/resources/Persen%20House%20Archaeological%20Excavations%20Vol.1%2C%202004_compressed.pdf',kingston);
   h('1677',null,'New Paltz • English patent','claim','Governor Andros granted the patent following negotiations with Esopus owners. The grant extended inland from the Hudson. The point locates the later settlement on the Wallkill. Survey corners remain unregistered.','https://dos.ny.gov/system/files/documents/2020/06/lloydappb.pdf',[228,4537]);
   h('1661','1662','Mohawk grant at Schenectady','claim','Mohawk representatives granted land at the Great Flats. Van Curler sought Dutch permission to settle it. The deed is distinct from the later town and grant of individual lots.','https://schenectadyhistory.org/resources/mvgw/history/021.html',[683,2285]);
   h('1662','1664-09-24','Schenectady • Dutch settlement','dutch','Settlers laid out a community on the Mohawk flats. The point is extrapolated in the part of the artwork lacking the Mohawk River.','https://schenectadyhistory.org/resources/mvgw/history/021.html',[683,2285]);
   h('1664-10-05','1673-08-09','Schenectady under Albany court','english','English officials extended Albany’s court to Schenectady and Rensselaerswijck.',fortCourt,[683,2285]);
   h('1673-09-01','1674-11-10','Schenectady under Willemstadt court','dutch','The restored Dutch court’s title includes Schenectady in surviving 1673 conveyances.',fortCourt,[683,2285]);
-  h('1674-11-10',null,'Schenectady under New York','english','English provincial administration resumed on the Mohawk flats. French and Indigenous forces destroyed much of the settlement in 1690. The raid established no French municipal government here.','https://www.nps.gov/fost/upload/508_FOST-Final-508-LibertyUGRR-Study-2021.pdf',[683,2285]);
-  h('1660','1664-09-08','Bergen village','dutch','Planned settlement west of the Hudson near the later Bergen church. The village center lies on the ridge between Newark Bay and the Hudson.','https://npgallery.nps.gov/GetAsset/a1e09873-3a17-475a-baab-210d7b499927',[329,7147]);
-  h('1664-09-08','1673-08-09','Bergen under English administration','english','New Jersey passed into English hands in the 1664 conquest. The ridge settlement persisted as a local community.','https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7BCFF0AF6B-E944-4FC5-B769-FEE4F6F3E414%7D',[329,7147]);
-  h('1673-08-21','1674-11-10','Bergen • Dutch magistrates','dutch','Bergen’s schout and magistrates swore to the Dutch council during August. The schout also sought and received authority to conduct auctions.',oaths,[329,7147]);
-  h('1674-11-10',null,'Bergen under English government','english','The restoration ended with the return of the province to English government. The town’s church and center continued on the same ridge.',restored,[329,7147]);
+  h('1674-11-10','1684-11-11','Schenectady under New York','english','English provincial administration resumed on the Mohawk flats. Residents continued to choose local commissaries.','https://www.schenectadyhistory.org/resources/patent/05.html',[683,2285]);
+  h('1672','1684-11-11','Schenectady • Mohawk representatives’ valley conveyance','claim','Dongan’s patent recites a 1672 deed from Tohorywachqua and Crage on behalf of Mohawk representatives. It describes land on both sides of the river between Canaquarioeny and Ael Place. Those corners are absent from the artwork. The deed concerns one tract within continuing Mohawk country.','https://schenectadyhistory.org/resources/mvgw/history/023.html',[683,2285]);
+  h('1684-11-11','1690-02','Schenectady • Dongan township patent','english','Dongan’s November 1 Old Style patent vested the lands in five named holders acting for the inhabitants. Earlier commissaries had overseen local affairs. The river and the outlying limits are unregistered here.','https://www.schenectadyhistory.org/resources/patent/05.html',[683,2285]);
+  h('1690-02','1695','Schenectady • destroyed stockade and rebuilding','english','A French and Indigenous force burned nearly the whole village in February 1690. The inhabitants rebuilt the stockade. The state military museum describes the immediate reconstruction, although its exact day and the rebuilding sequence are uncertain.','https://museum.dmna.ny.gov/forts/schenectady-stockade',[683,2285]);
+  h('1695',null,'Schenectady • rebuilt fort in Miller’s survey','english','John Miller’s 1695 plan depicts a defended settlement on the Mohawk after the 1690 destruction. Its gates and defenses locate an English garrison within Schenectady. The underlying artwork does not show the river or supply control points for its walls.','https://digitalcommons.unl.edu/etas/17/',[683,2285]);
+  const bergenSquare = [[325,7148],[328,7143],[333,7146],[330,7151]];
+  h('1660','1664-09-08','Bergen village','dutch','The original village square occupied four blocks around the crossing of Bergen Avenue and Academy Street. Its enclosing streets survive as Newkirk, Tuers, Vroom and Van Reypen. The outline approximates this small enclosure on the ridge between Newark Bay and the Hudson.','https://jclibrary.libguides.com/jerseycitypastandpresent/bergensquare',bergenSquare);
+  h('1664-09-08','1668-10-02','Bergen under English administration','english','The Dutch settlement passed to English provincial government. The shape locates the original village square. Carteret’s later charter included the other plantations and farms.','https://www.nj.gov/transportation/commuter/roads/rt1_9t/covert.shtm',bergenSquare);
+  const bergenPeninsula = [[473,6974],[437,6954],[389,6933],
+    [391,6949],[386,6958],[346,6960],
+    [322,6975],[302,6990],[295,7005],[288,7020],[285,7035],[284,7050],
+    [280,7065],[274,7080],[276,7091],[310,7092],[299,7110],[282,7125],
+    [270,7140],[265,7155],[251,7170],[241,7186],[224,7215],[208,7240],
+    [191,7275],[168,7305],[177,7330],[240,7325],[281,7309],[296,7299],
+    [278,7287],[269,7276],[277,7259],[288,7241],[322,7218],[350,7199],
+    [381,7187],[407,7170],[421,7138],[429,7105],[435,7075],[449,7040],
+    [460,7015]];
+  const bergenCharter = 'https://www.hobokenmuseum.org/wp-content/uploads/2023/09/1854-1855-Gavit.pdf';
+  h('1668-10-02','1673-08-09','Bergen • Carteret’s town jurisdiction','english','The September 22 Old Style charter put the villages and plantations of the Bergen peninsula under one town government. Its survey reported 11,520 English acres between the Hackensack, Newark Bay, Kill van Kull and Hudson. The northern fence from Mordavis Meadow above Weehawken to the Hackensack is approximate. Individual farms and earlier Hackensack land interests had separate histories.',bergenCharter,bergenPeninsula);
+  h('1673-08-21','1673-10-01','Bergen • Dutch magistrates','dutch','Bergen’s schout and magistrates swore to the Dutch council during August. The outline marks the village where they administered local affairs.',oaths,bergenSquare);
+  h('1673-10-01','1674-11-10','Bergen • district under the Dutch magistrates','dutch','The October 1 Dutch council minute records instructions sent to Bergen’s sworn officials. They could regulate highways, land allotments and public works in their district, with a special limit on the value of cases they could decide. The outline approximates the existing town bounds between the Hudson and Hackensack. The council gave no replacement survey.',districtInstructions,bergenPeninsula);
+  h('1674-11-10','1674-11-16','Bergen • restoration of English provincial government','unresolved','The New York handover preceded publication of Philip Carteret’s commission at Bergen. The sources establish local installation on November 6 Old Style.','https://upload.wikimedia.org/wikipedia/commons/d/d8/East_Jersey_under_the_proprietary_governments-_%28IA_eastjerseyunderp01whit%29.pdf',[329,7147]);
+  h('1674-11-16',null,'Bergen • restored English township','english','Philip Carteret published his commission at Bergen on November 6 Old Style before commissioners from the surrounding towns. Municipal administration resumed within the earlier surveyed peninsula. Danckaerts’s 1679 journey independently places Communipaw between the Kill van Kull, the Hudson and the water toward Elizabethtown.','https://upload.wikimedia.org/wikipedia/commons/d/d8/East_Jersey_under_the_proprietary_governments-_%28IA_eastjerseyunderp01whit%29.pdf',bergenPeninsula);
   h('1673-08-09','1673-08-21','Bergen • handover pending','unresolved','The capture of Manhattan preceded the recorded oath of the Bergen magistrates.',oaths,[329,7147]);
   const westchester = [693,6947];
   h('1654','1656','Westchester • disputed settlement','contested','Pell’s associates and settlers on the mainland claimed land under an Indigenous conveyance. New Netherland challenged their authority. The point locates the community near Westchester Creek.','https://www.ngsgenealogy.org/wp-content/uploads/Archive/ngsq_106n1_issue_low_secured.pdf',westchester);
@@ -172,10 +196,16 @@ const statenIslandGrantRing = [[65,7380],[91,7353],[128,7335],[171,7343],
   const smithtownBounds = [...huntingtonEast,[1772,6898],[1847,6952],[1948,6905],
     [1941,6828],[1891,6582]];
   li('1677-04-04',null,'Smithtown • Andros confirmation','english','The March 25 Old Style patent confirmed the Nissequogue tract and described two parts, using Stony Brook, Ronkonkoma Pond, the head of the Nissequogue and the Huntington line. The outline generalizes those calls. The line with Brookhaven remained contested, and the patent did not resolve ownership of the river or harbor.',smith,smithtownBounds);
-  const huntingtonBase = [[1364,6650],[1367,6836],[1376,7032],[1400,7235]];
-  const huntingtonNorth = [huntingtonBase[0],huntingtonBase[1],[1371,6922],[1577,6926],
-    [1713,6868],[1711,6760],[1701,6615]];
-  const huntingtonBounds = [...huntingtonBase,[1690,7235],[1702,7065],...huntingtonEast.slice().reverse()];
+  // The shared edge starts in Cold Spring Harbor, reaches its illustrated
+  // head, and continues toward Narraskatuck Creek on the southern mainland.
+  const coldSpringLine = [[1373,6748],[1387,6808],[1411,6857],[1420,6922],[1466,7309]];
+  // The narrow connections at Lloyd Neck and Eaton's Neck can be identified
+  // separately. Both estates lay outside the northern town lands drawn here.
+  const huntingtonCoast = [[1610,6678],[1579,6704],[1574,6714],[1508,6742],[1383,6748]];
+  const huntingtonNorth = [...coldSpringLine.slice(0,4),[1577,6926],
+    ...huntingtonEast.slice().reverse(),...huntingtonCoast];
+  const huntingtonBounds = [...coldSpringLine,[1690,7235],[1702,7065],
+    ...huntingtonEast.slice().reverse(),...huntingtonCoast];
   const huntingtonHistory = 'https://huntingtonny.gov/content/13747/99540/16487/16489/default.aspx';
   const huntingtonFirstDeed = 'https://www.huntingtonny.gov/filestorage/13747/99540/16499/First_Purchase.pdf';
   const huntingtonRecords = 'https://ldsgenealogy.com/NY/Huntington-Town-records-including-Babylon-Long-Island-NY-Volume-I-1653-1688.htm';
@@ -217,7 +247,7 @@ const statenIslandGrantRing = [[65,7380],[91,7353],[128,7335],[171,7343],
   li('1648-05-09','1667-03-23','East Hampton deed • retained Indigenous use','deed-extent','Four sachems granted land from Southampton to the eastern side of Napeague, sea to sea. They reserved hunting, shellfish, fishing and rights to stranded whales. The western line approximates the later Southampton agreement. Lyman Beecher estimated the deed tract at 30,720 acres in 1806. Both parties continued using this tract.',ehRecords,initialEastHampton);
   li('1667-03-23','1673-08-13','East Hampton • Nicolls patent','english','The English governor confirmed town lands from the Southampton division to Montauk Point, where Montaukett residence and pasture rights continued. The surviving patent catalog and Dongan’s later recital give March 13, 1666/67 Old Style, or March 23, 1667 Gregorian. The trustees’ chronology instead lists March 17 Old Style.',ehNicolls,eastHampton);
   li('1673-08-13','1674-11-10','East Hampton township • provincial allegiance contested','contested','The town retained local officers within the earlier patent. Its delegates negotiated with the Dutch council, while the eastern towns disputed the sovereignty claimed at New Orange.',delegates,eastHampton);
-  li('1674-11-10','1686-12-19','East Hampton • English township','english','Under the restored province the town continued to manage meadows and commons. The municipal line follows the old Southampton division and the two shores. Montaukett rights remained distinct.',ehRecords,eastHampton);
+  li('1674-11-10','1686-12-19','East Hampton • English township','english','Andros reasserted the restored province’s laws and grants. The town continued to manage meadows and commons while seeking to remain with Connecticut. The municipal line follows the old Southampton division and the two shores. Montaukett rights remained distinct.',ehRecords,eastHampton);
   li('1686-12-19',null,'East Hampton • Dongan trustees','english','The Dongan patent established elected trustees and restated the limits from Southampton to Montauk Point. The municipality overlapped Montaukett communities, including residence east of Fort Pond.',ehDongan,eastHampton);
   li('1653','1655','Montaukett and East Hampton pasture agreement','indigenous','Proprietors obtained grazing access at Montauk from the Montauketts. Settlement remained concentrated farther west.',montauk,[4228,6406]);
   li('1655','1687','Montaukett fields and English pasture east of Fort Pond','contested','The 1655 agreement required fencing and compensation for damage in return for grazing rights. The boundary follows the Fort Pond vicinity across the South Fork and the illustrated shores eastward.',montauk,eastOfFortPond);
@@ -244,6 +274,47 @@ const statenIslandGrantRing = [[65,7380],[91,7353],[128,7335],[171,7343],
   li('1674-11-10','1683-11-11','Duke’s Laws • English courts restored','english','The code of the English province governed through local courts and ridings following the restoration. The 1683 assembly reorganized the courts and counties.',laws);
   li('1683-11-11',null,'Kings, Queens and Suffolk • New York county jurisdictions','english','The assembly assigned the western Brooklyn towns to Kings and listed Hempstead, Jamaica, Flushing, Newtown and Oyster Bay in Queens. Suffolk extended east from Huntington to Montauk. Town assignments are documented more precisely than the inland dividing lines.',countyAct);
 
+  // Local land use before the cross-island patents. Each outline ends when
+  // the enclosing township takes over, or when provincial control is disputed.
+  const southoldLots = [[3224,6444],[3231,6437],[3240,6430],[3244,6434],
+    [3237,6442],[3233,6447],[3227,6449]];
+  const southoldLotsHistory = 'https://southoldtownny.gov/159/History-of-Southold';
+  li('1640','1673-08-13','Southold • Town Creek home lots','english',
+    'New Haven’s settlers laid out four-acre home lots from Town Creek on land the Corchaug had cleared. The first meetinghouse also served as the seat of government. The footprint follows the approximate creek-head to meetinghouse district. Household corners and the outlying common land are unresolved. Local government continued while New Haven and Connecticut disputed superior jurisdiction.',
+    southoldLotsHistory,southoldLots);
+  li('1674-11-10','1676-11-10','Southold • restored Town Creek district','english',
+    'The return of New York to English administration ended the dispute with New Orange. Southold still sought Connecticut government until Andros’s representative asserted New York jurisdiction there on December 10 Old Style. The Town Creek home-lot district is shown until the Andros township confirmation.',
+    southoldLotsHistory,southoldLots);
+  const southamptonLots = [[3293,6786],[3299,6782],[3304,6784],[3305,6794],
+    [3302,6806],[3297,6809],[3294,6806],[3297,6794]];
+  const southamptonLotsHistory = 'https://www.southamptonhistory.org/post/if-these-walls-could-talk';
+  li('1648','1673-08-13','Southampton • Main Street home lots','english',
+    'The settlers had first lived near the head of Old Town Pond. In 1648 they laid out forty home lots along Main Street, west of their first settlement. The outline approximates the village street and its house lots. Shinnecock residence and cultivation continued in the surrounding country.',
+    southamptonLotsHistory,southamptonLots);
+  li('1674-11-10','1676-11-11','Southampton • restored Main Street district','english',
+    'The wider province returned to English administration. The settlement continued to seek Connecticut government before yielding to Andros. The occupied Main Street district is shown until Andros confirmed the larger township.',
+    southamptonLotsHistory,southamptonLots);
+  const eastHamptonLots = [[3674,6623],[3680,6611],[3694,6599],[3701,6604],[3695,6619],[3705,6638],[3694,6642],[3683,6633]];
+  li('1648','1667-03-23','East Hampton • Hook Pond home lots','english',
+    'East Hampton’s 1648 layout placed eight- to twelve-acre home lots on both sides of the village common. They extended east toward Hook Pond and west to the road behind the lots, now Toilsome Lane. The outline approximates that residential district. The eastern planting plains and the wider deed with its retained Indigenous harvest rights are separate.',
+    'https://www.ehamptonny.gov/DocumentCenter/View/1201/Community-Preservation-Project-Plan---Community-Preservation-Project-Plan-Adopted-PDF',
+    eastHamptonLots);
+  const connecticutCourt = 'https://upload.wikimedia.org/wikipedia/commons/d/d1/History_of_the_town_of_Southampton_%28east_of_Canoe_place%29_%28IA_historyoftownofs00jame%29.pdf';
+  const eastEndReturn = 'https://static1.squarespace.com/static/590be125ff7c502a07752a5b/t/5ccdd7bd51e58c0001e9746a/1556994004043/Whitaker%2C%2BEpher%2C%2BHistory%2Bof%2BSouthold%2C%2BL.I..pdf';
+  for (const [name,lots] of [['Southold',southoldLots],['Southampton',southamptonLots],['East Hampton',eastHamptonLots]]) {
+    li('1674-05-24','1674-11-10',name+' • Connecticut county court','english',
+      'On May 14 Old Style the Connecticut General Court empowered county magistrates for these three eastern towns. A session met at East Hampton on June 13 Old Style. The outline shows the local residential district under that court while New Orange claimed the island. The extent of enforcement beyond the settled districts is uncertain.',
+      connecticutCourt,lots);
+  }
+  const setauketRecords = 'https://longislandgenealogy.com/EarliestBrookhaven.pdf';
+  const setauketLots = [[2031,6675],[2038,6669],[2046,6674],[2041,6681],[2030,6689],[2026,6685]];
+  li('1657','1667-03-17','Setauket • town brook home lots','english',
+    'The surviving town records begin in 1657. John H. Innes locates the first inhabited plat on both sides of the brook above Setauket Harbor, where the later millpond filled the ravine. Home lots ranged from six to ten acres. Their order is incompletely known. The outline approximates the occupied strip above the head of tide.',
+    setauketRecords,setauketLots);
+  li('1659-06','1667-03-17','Setauket • common fields on Crane Neck','english',
+    'In June 1659 the settlers organized work parties for their common fields. Innes identifies a tract of former Indigenous planting ground at the north of Crane Neck, between Flax Pond and the later lighthouse. The outline follows the coastal part of that tract. The inland edge is approximate. Dividing the fields into individual lots in 1661 preserved their place within the settlement.',
+    setauketRecords,[[1969,6625],[2018,6598],[2045,6598],[2044,6619],[2031,6634],[2010,6638],[1992,6641],[1977,6637]]);
+
   // The same village could have English-speaking residents, a locally elected
   // bench and Dutch provincial authority. Color follows the last of these.
   const westernTowns = [
@@ -252,19 +323,134 @@ const statenIslandGrantRing = [[65,7380],[91,7353],[128,7335],[171,7343],
     ['Flushing','1645',[739,7056],localCourts,true],
     ['Gravesend','1645',[506,7388],localCourts,true],
     ['Midwout (Flatbush)','1651',[552,7274],towns,false],
+    ['Amersfoort (Flatlands)','1654',[547,7301],towns,false],
     ['Middelburgh (Newtown)','1652',[624,7104],localCourts,true],
     ['Rustdorp (Jamaica)','1656',[866,7195],localCourts,true],
     ['New Utrecht','1657',[463,7346],towns,false],
     ['Boswijck (Bushwick)','1660',[549,7154],towns,false],
   ];
+  const westernVillagePlans = {
+    'Midwout (Flatbush)': {
+      from: '1654',
+      ring: [[545,7272],[546,7264],[551,7264],[554,7271],[562,7273],
+        [563,7277],[555,7277],[552,7283],[547,7282]],
+      detail: 'The joint court of Midwout and Amersfoort sat principally at Midwout. The village was laid out around the crossing of Flatbush and Church avenues, with central strip lots reserved for the church. New York’s court minutes and archaeology locate that district. The upland plantations lay outside the home lots.',
+      url: 'https://s-media.nyc.gov/agencies/lpc/lp/0170E.pdf',
+    },
+    'Amersfoort (Flatlands)': {
+      ring: [[540,7299],[545,7295],[550,7297],[555,7303],[552,7307],[546,7305]],
+      detail: 'The Dutch charter established a village court in 1654 shared with Midwout. Hubbard’s later map identifies the clustered settlement beside the road to Gravesend near the later Flatbush Avenue and Kings Highway junction. The original three planting plains and the separate Canarsie fields extend beyond this village district.',
+      url: 'https://s-media.nyc.gov/agencies/lpc/arch_reports/260.pdf',
+    },
+    'New Utrecht': {
+      from: '1660',
+      ring: [[454,7343],[459,7341],[474,7347],[472,7351],[457,7346]],
+      detail: 'By 1660 eleven houses stood in the village. The residential street ran along the line of today’s 84th Street between 16th and 18th avenues. Hubbard’s 1666 map depicts the facing strips of home lots there. The outer fields had different bounds.',
+      url: 'https://s-media.nyc.gov/agencies/lpc/lp/1978.pdf',
+    },
+    'Gravesend': {
+      ring: [[503,7385],[509,7385],[509,7391],[503,7391]],
+      detail: 'The Gravesend plan enclosed a sixteen-acre square. Forty home lots occupied four quarters divided by two streets. The outline follows the palisaded square and excludes the radiating farm lots.',
+      url: 'https://s-media.nyc.gov/agencies/lpc/arch_reports/1069.pdf',
+    },
+    'Boswijck (Bushwick)': {
+      ring: [[542,7153],[550,7148],[557,7151],[556,7157],[546,7159]],
+      detail: 'Cortelyou laid out twenty-two home lots at Het Dorp in 1660. The village lay between Bushwick Creek and Newtown Creek around Woodpoint Road, near the later junction of Bushwick and Metropolitan avenues. Its house-lot district is approximate.',
+      url: 'https://s-media.nyc.gov/agencies/lpc/arch_reports/132.pdf',
+    },
+  };
   for (const [name, from, point, url, rebel] of westernTowns) {
-    li(from,rebel ? '1663-11' : '1664-09-08',name+' • New Netherland','dutch','Local settlement under New Netherland. Charters, court appointments and surviving town records locate a community here. The point marks the approximate village, without reconstructing all patented lands.',url,point);
+    const plan = westernVillagePlans[name];
+    const seat = plan ? plan.ring : point;
+    if (plan?.from) li(from,plan.from,name+' • early settlement','dutch','New Netherland authorized the settlement. The point locates its village before the first evidence for the occupied residential district.',url,point);
+    li(plan?.from || from,rebel ? '1663-11' : '1664-09-08',name+' • New Netherland','dutch',plan ? plan.detail : 'Local settlement under New Netherland. Charters, court appointments and surviving town records locate a community here. The point marks the approximate village, without reconstructing all patented lands.',plan ? plan.url : url,seat);
     if (rebel) li('1663-11','1664-09-08',name+' • disputed provincial authority','contested','English towns challenged Dutch officials late in 1663. John Scott claimed leadership of a combination in early 1664. Allegiance changed before the fall of Manhattan.',revolt,point);
-    li('1664-09-08','1673-08-09',name+' • New York','english','English provincial administration replaced New Netherland. Records of the Hempstead convention document continued local representation.',laws,point);
+    li('1664-09-08','1673-08-09',name+' • New York','english','English provincial administration replaced New Netherland. Records of the Hempstead convention document continued local representation.',laws,seat);
     const submitted = ['Hempstead','Flushing','Middelburgh (Newtown)','Rustdorp (Jamaica)'].includes(name) ? '1673-08-22' : '1673-08-21';
     li('1673-08-09',submitted,name+' • transfer pending','contested','The Dutch held Manhattan and summoned towns to submit. This locality’s magistrates and deputies appear in later council minutes.',summons,point);
-    li(submitted,'1674-11-10',name+' • restored New Netherland','dutch','Deputies or magistrates submitted to the Dutch council. Its August minutes identify the individual town and the selection of local officers.',oaths,point);
-    li('1674-11-10',null,name+' • New York','english','The province returned to English administration. This locality point records the town seat. Later county organization introduced another level of government.',restored,point);
+    li(submitted,'1674-11-10',name+' • restored New Netherland','dutch','Deputies or magistrates submitted to the Dutch council. Its August minutes identify the individual town and the selection of local officers.',oaths,seat);
+    li('1674-11-10',null,name+' • restored New York government','english','The province returned to English administration. The town seat continued under the restored province. Later county organization introduced another level of government.',restored,seat);
+  }
+  const hubbard = 'https://bklynlibrary.org/digitalcollections/item/2e1a42d9-89d0-44cb-9111-9ee75badf7ee';
+  const flushingVillage = [[731,7058],[736,7051],[746,7051],[747,7057],
+    [742,7062],[743,7069],[737,7069],[736,7061]];
+  const jamaicaVillage = [[852,7196],[854,7190],[867,7189],[879,7191],
+    [880,7196],[868,7196],[864,7200],[856,7200]];
+  const newtownVillage = [[610,7104],[625,7098],[635,7097],[635,7102],
+    [628,7105],[614,7109]];
+  for (const [name,ring,description] of [
+    ['Flushing',flushingVillage,'Hubbard depicts house lots at the crossing on the east bank of Flushing Creek and separate dwellings along the Sound. The outline approximates the creekside cluster only.'],
+    ['Jamaica',jamaicaVillage,'Hubbard depicts houses along the road east from the Flushing crossroads and an enclosed block south of the hills. The approximate outline covers the village at the junction, west of the separate quartering house.'],
+    ['Newtown',newtownVillage,'Hubbard depicts a line of houses beside the brook and road toward the mill, distinct from the Flushing settlement. New York City’s archaeological surveys identify the original village along Horse Brook in Elmhurst.'],
+  ]) {
+    li('1666-07-13','1667-03-16',name+' • house lots on Hubbard’s survey','english',description+' The map is dated July 3 Old Style.',hubbard,ring);
+    li('1673-08-22','1673-10-01',name+' • occupied village under New Netherland','dutch','The August 22 council minutes record the deputies’ submission and the order to nominate officers. The outline follows the occupied site on Hubbard’s earlier survey. On October 1 the council sent instructions extending specifically to the district’s highways, fields and public works.',oaths,ring);
+  }
+  const newtownRecords = 'https://tile.loc.gov/storage-services/public/gdcmassbookdig/annalsofnewtowni00rike/annalsofnewtowni00rike_bw.pdf';
+  li('1642','1643','Mespat • Doughty’s settlement','dutch','New Netherland granted Doughty and his associates a tract at the headwaters of Newtown Creek. The first village was destroyed in 1643 and its residents withdrew to Manhattan. The later Middleburgh village occupied a different site on Horse Brook.','https://s-media.nyc.gov/agencies/lpc/arch_reports/1722.pdf',[581,7145]);
+  li('1656',null,'Maspeth • shared hunting and gathering lands','indigenous','New York’s Landmarks Preservation Commission describes the 1656 agreement between the Lenape at Mas-pet or Wandowenock and Middleburgh’s settlers as one to share hunting, fishing and gathering lands. Later English township grants and competing accounts of the transaction do not locate or date the end of those uses. The point identifies the vicinity at Newtown Creek.','https://s-media.nyc.gov/agencies/lpc/lp/2593.pdf',[581,7145]);
+  li('1648-04-27','1658-03-26','Flushing • village magistrates','dutch','New Netherland approved village officers to judge local civil cases on April 27, 1648. The approximate creekside district is reconstructed from the later Hubbard plan. Neither the court order nor the map locates every house standing in 1648.','https://upload.wikimedia.org/wikipedia/commons/6/6c/Laws_and_Ordinances_of_New_Netherland%2C_1638-1674_%28IA_lawsandordinanc01calgoog%29.pdf',flushingVillage);
+  li('1658-03-26','1663-11','Flushing • council regulates the local government','dutch','After Flushing’s officers opposed the restrictions on Quakers, the provincial council issued new rules for the village and its officers. Its March 26 ordinance is in the Dutch official calendar. The limits of the occupied creekside center are approximate.',archive+'ordinance-better-government-town-flushing-l-i',flushingVillage);
+  li('1664-09-08','1666-07-13','Flushing • creekside settlement under New York','english','The English government inherited the local settlement on the east side of Flushing Creek. Two delegates took part in the Hempstead convention. Hubbard’s later plan supplies the approximate village extent.',laws,flushingVillage);
+  li('1652','1663-11','Middleburgh • Horse Brook settlement','dutch','Settlers established a village on Horse Brook in 1652 under New Netherland. NYC’s site survey locates the original settlement near the crossing of Broadway and Queens Boulevard. The later Hubbard drawing supplies the approximate row of house lots toward the mill.','https://s-media.nyc.gov/agencies/lpc/arch_reports/524.pdf',newtownVillage);
+  li('1664-09-08','1666-07-13','Newtown • Horse Brook district under New York','english','English administration succeeded New Netherland at the existing Horse Brook settlement. Town records describe the election of town officers and later the levy for a sessions house. Hubbard’s plan shows the residential strip.',newtownRecords,newtownVillage);
+  li('1666-07-13','1669-02-15','Canarsie • planting field and disputed meadow','indigenous','Hubbard’s plan distinguishes a Canarsie planting field from a neighboring meadow in dispute beside Fresh Kill. The point marks that Jamaica Bay shore vicinity. An exact field perimeter cannot be registered. Lovelace’s later confirmation of additional lands to Flatlands changed the colonists’ claim.',hubbard,[649,7286]);
+  const queensBounds = 'https://www.casemine.com/judgement/us/5914cef9add7b0493481e40c';
+  const littleNeckBay = [[895,7061],[887,7045],[880,7024],[878,7003],[875,6985]];
+  const jamaicaHills = [[946,7116],[891,7118],[842,7126],[785,7139],[737,7150]];
+  const flushingTown = [...littleNeckBay,[803,6985],[745,6985],[727,6997],
+    [700,7020],[708,7053],[719,7076],[725,7112],
+    ...jamaicaHills.slice().reverse()];
+  const newtownTown = [[700,7020],[708,7053],[719,7076],[725,7112],[737,7150],
+    [707,7158],[679,7174],[625,7181],[610,7150],[582,7144],[566,7128],
+    [540,7116],[525,7111],[531,7098],[539,7080],[556,7062],[564,7040],
+    [576,7024],[611,7010],[649,7015],[675,7020]];
+  for (const [from,until] of [['1667-03-16','1673-08-09'],['1674-11-10','1686-12-05']]) {
+    li(from,until,from === '1674-11-10' ? 'Newtown • restored township between the two creeks' : 'Newtown • Flushing Creek to Maspeth Kills','english',
+      'Nicolls’s patent of March 6, 1666/67 Old Style placed the plantations between Flushing Creek, the Sound, the south side of the hills and Maspeth Kills under Newtown. The regnal year confirms 1667. One-third of Seller Neck in Jamaica was a meadow right across the town line. The missing western branch of Maspeth Creek and inland hill marks are approximate.',
+      newtownRecords,newtownTown);
+  }
+  li('1672',null,'Newtown and Bushwick • disputed creek and hill division','contested','A 1672 arbitration addressed the disputed Mespat branch and inland hill line. The two towns continued to contest the division beyond 1700. Its later survey cannot supply an undisputed seventeenth-century boundary.',newtownRecords,[610,7150]);
+  li('1686-12-05',null,'Newtown • Dongan town jurisdiction','english','The November 25 Old Style confirmation kept the outlying plantations and old village in one township, while reserving the original purchasers’ control of unallotted lands inside their purchase. The Bushwick boundary was still disputed. Seller Neck meadow rights lay in neighboring Jamaica.',newtownRecords,newtownTown);
+  const jamaicaTown = [...jamaicaHills,[707,7158],[679,7174],[693,7236],
+    [697,7307],[715,7327],[774,7310],[805,7332],[849,7351],[888,7350],
+    [911,7300],[929,7256],[945,7225]];
+  // Follow the mainland fingers into the south bays. Keeping the line in the
+  // tidal channels avoids cutting off the fingers or collecting the outer beach.
+  const hempsteadSouth = [[1341,7343],[1318,7348],[1295,7336],[1270,7336],
+    [1253,7345],[1238,7352],[1222,7364],[1208,7371],[1192,7363],
+    [1179,7364],[1169,7379],[1152,7378],[1139,7372],[1126,7389],
+    [1111,7398],[1094,7396],[1082,7392],[1069,7373],[1052,7365],
+    [1034,7366],[1019,7366],[1004,7372],[993,7377],[986,7406],
+    [982,7431],[948,7432],[945,7225],[946,7116]];
+  const nicollsHempstead = [[895,7061],[1221,7068],[1221,7123],[1330,7123],
+    ...hempsteadSouth];
+  const hempsteadVillage = [[1093,7114],[1099,7110],[1106,7114],[1108,7122],
+    [1101,7128],[1095,7125]];
+  for (const [from,until,status,title] of [['1648','1663-11','dutch','meetinghouse and home lots'],['1664-09-08','1667-03-16','english','English administration of the town spot'],['1673-08-22','1673-10-01','dutch','town spot under restored Dutch government']]) {
+    li(from,until,'Hempstead • '+title,status,'The town spot stood between two streams at the south edge of the Hempstead Plains. The meetinghouse was completed by 1648, and town orders regulated fencing and taxed harvested fields and home lots. The small outline approximates the residential center. The council’s August 1673 record separately dates the Dutch restoration.',
+      'https://www.hempsteadny.gov/475/History-of-the-Town',hempsteadVillage);
+  }
+  for (const [name,ring] of [['Flushing',flushingTown],['Middelburgh',newtownTown],['Rustdorp',jamaicaTown],['Hempstead',nicollsHempstead]]) {
+    li('1673-10-01','1674-11-10',name+' • district under the Dutch magistrates','dutch',
+      'The Dutch council sent the district instructions in English to Schout William Lawrence and the magistrates of the named towns. They could regulate roads, land allotments and public works within each district. The outline uses the last documented town bounds. The council issued no new survey and these instructions settled no disputed proprietary or Indigenous title.',
+      districtInstructions,ring);
+  }
+  li('1685-10-16','1685-11-13','Rockaway Neck • Pamon and Tackapousha deed','claim','Pamon and Tackapousha marked a deed to John Palmer dated October 6 Old Style. The instrument was acknowledged on October 9 and recorded on October 27 Old Style. The ocean inlet marking the neck’s west end has moved substantially. The point indicates the eastern neck.','https://www.nycourts.gov/reporter/pdfs/2017/2017_32796.pdf#page=20',[922,7385]);
+  li('1685-11-13','1687','Rockaway Neck • Palmer’s patent disputed by Hempstead','claim','Dongan patented the neck between Hempstead’s western claim, the ocean, the inlet and Jamaica Bay on November 3 Old Style. Hempstead asserted that the land belonged to its town, and Dongan disputed that interpretation. The moving historic inlet prevents tracing Palmer’s full parcel on the artwork.','https://www.nyc.gov/html/records/pdf/govpub/4321annual_report_queens_dept_parks_1912_part2.pdf',[922,7385]);
+  li('1687','1690','Rockaway Neck • Cornell’s purchase','claim','Richard Cornell acquired Palmer’s property in 1687. The transfer records private ownership. New York’s archaeological assessment places the family’s residence here by 1690.','https://s-media.nyc.gov/agencies/lpc/arch_reports/623.pdf',[922,7385]);
+  li('1690',null,'Rockaway • Cornell household','english','By 1690 Richard Cornell and his family occupied an ocean-facing house near the later Bay 19th Street. The point represents the occupied homestead. Hempstead’s disputed pasture claim, the Palmer deed and the moving barrier have different geographic extents.','https://s-media.nyc.gov/agencies/lpc/arch_reports/1040.pdf',[922,7385]);
+  for (const [from,until] of [['1667-03-16','1673-08-09'],['1674-11-10',null]]) {
+    const resumed = from === '1674-11-10';
+    li(from,until,resumed ? 'Flushing • restored town jurisdiction' : 'Flushing • creek, Sound and moraine jurisdiction','english',
+      'New York’s town lines ran from Flushing Creek along the Sound to Little Neck Bay, southeast toward Rocky Hill, then along the moraine dividing Jamaica. The March 6, 1666/67 Old Style Hempstead confirmation explicitly recognizes Flushing’s eastern boundary. Flushing’s own earlier Nicolls patent is reported as February 15 or 16. The ridge and lost marked trees are approximate. Regional government changed again in 1673–74.',
+      queensBounds,flushingTown);
+    li(from,until,resumed ? 'Jamaica • restored hills and bay jurisdiction' : 'Jamaica • hills and bay jurisdiction','english',
+      'Nicolls assigned the land south of the Flushing hills to the eastern creek at Plunder’s Neck and the Rockaway swamp. The March 1666/67 Hempstead confirmation independently recognizes Jamaica as its neighbor. The county sessions house operated at Jamaica by 1667. The mainland outline omits the shifting barrier and tidal islands. The creek mouths and marked trees are approximate.',
+      'https://hallapproved.com/ny/cases/appeals/1910/5381124/',jamaicaTown);
+    li(from,until || '1685-04-27',resumed ? 'Hempstead • restored Great Plains township' : 'Hempstead • Great Plains township','english',
+      'The operative Nicolls patent (Patents I:76) placed farms in relation to the town while saving individual rights. From the head of Little Neck Bay its northern line approached Robert Williams’s purchase. The eastern boundary turned at the Great Plains and reached the southern meadows. A second, recalled copy described a wider tract. This reconstruction uses the operative version and omits the offshore barriers and unsurveyed stakes.',
+      'https://longislandgenealogy.com/LIpatents.pdf#page=175',nicollsHempstead);
   }
   const easternTowns = [
     ['Southampton','1640','1644','Connecticut',[3299,6787]],
@@ -281,9 +467,20 @@ const statenIslandGrantRing = [[65,7380],[91,7353],[128,7335],[171,7343],
     li(joined,name === 'Southold' ? '1662' : '1664-12-10',name+' • '+colony,'english','The town sought the protection and courts of '+colony+'. Connecticut later claimed the eastern towns. The transfer to New York was negotiated separately from the fall of Manhattan.',eastTowns,point);
     if (name === 'Southold') li('1662','1664-12-10','Southold ? Connecticut claims jurisdiction','contested','Connecticut claimed the Long Island towns under its charter while New Haven remained a separate government. The commissioners? decision settled which province would govern the island.',eastTowns,point);
     li('1664-12-10','1673-08-13',name+' • New York','english','The Connecticut–New York commissioners assigned Long Island to New York on 30 November Julian. The town retained local offices.',commissioners,point);
-    li('1673-08-13','1674-11-10',name+' • disputed allegiance','contested','The Dutch summoned the towns and received a conditional submission from delegates. Enforcement varied. Southampton’s town meeting explicitly refused the oath in October.',name === 'Southampton' ? refusal : delegates,point);
-    li('1674-11-10',null,name+' • New York','english','The return to English government ended the competing provincial claims of the restoration. The town seat marks local jurisdiction.',restored,point);
+    li('1673-08-13',name === 'Setauket (Brookhaven)' ? '1673-10-28' : '1674-11-10',name+' • disputed allegiance','contested','The Dutch summoned the towns and received a conditional submission from delegates. Enforcement varied. Southampton’s town meeting explicitly refused the oath in October.',name === 'Southampton' ? refusal : delegates,point);
+    const setauket = name === 'Setauket (Brookhaven)';
+    const confirmed = setauket ? '1674-11-10' : name === 'Southold' ? '1674-12-20' : '1675-04-16';
+    if (!setauket) li('1674-11-10',confirmed,name+' • Connecticut and New York dispute jurisdiction','contested',
+      'The town continued to press for Connecticut government after Andros took possession at Manhattan. His representative gave formal notice at Southold on December 10 Old Style. The Duke’s acknowledgment of April 6, 1675 Old Style confirms that all three towns had yielded by then. The precise local day of submission for each Hampton is unresolved.',eastEndReturn,point);
+    li(confirmed,null,name+' • New York','english','The town seat marks local jurisdiction under the restored English province of New York.',setauket ? restored : eastEndReturn,point);
   }
+  const dutchCourtOrder = archive+'order-defining-jurisdiction-magistrates-huntington-and-seatalcot';
+  li('1673-10-28','1674-11-10','Huntington • local court under New Netherland','dutch',
+    'The commissioners reported magistrates sworn at Huntington by October 28. Colve’s November 21 order authorized local judgments and reserved larger appeals to the governor and council. The outline shows the earlier settlement district. The record establishes civil government despite resistance to military obligations.',
+    dutchCourtOrder,huntingtonFirst);
+  li('1673-10-28','1674-11-10','Setauket • local court under New Netherland','dutch',
+    'The commissioners reported a sworn Setauket magistrate by October 28. Colve’s November 21 instructions gave the court local civil jurisdiction and reserved larger appeals. The home-lot district locates the court community. The extent of provincial enforcement across the cross-island patent is unresolved.',
+    dutchCourtOrder,setauketLots);
   // The eastern boundary uses the Wading River vicinity and the North Fork’s
   // approximate western end. The Smithtown boundary remained disputed.
   const brookhavenBounds = [[1891,6582],[2120,6544],[2392,6511],[2510,6580],
@@ -298,11 +495,34 @@ const statenIslandGrantRing = [[65,7380],[91,7353],[128,7335],[171,7343],
   li('1687-01-06',null,'Brookhaven • Dongan trustees','english',
     'Dongan’s December 27 Old Style patent established elected trustees with powers over town property, taxes and local government. The outline follows the earlier town corridor. Private holdings, Indigenous claims and the unsettled Smithtown line remained distinct.',
     'https://www.brookhavenny.gov/525/Establishment-of-Brookhaven',brookhavenBounds);
-  li('1653','1663-11','Oyster Bay • English settlement','english','An English settlement grew at the disputed intercolonial division. The marker locates the harbor village.','https://encyclopedia.nahc-mapping.org/place/oyster-bay-ny',[1295,6830]);
+  const oysterTownSpot = [[1280,6827],[1289,6825],[1300,6827],[1310,6832],
+    [1308,6839],[1299,6837],[1296,6843],[1288,6840],[1289,6833],[1280,6832]];
+  li('1653','1663-11','Oyster Bay • English settlement','english','The purchasers built houses at the Town Spot and laid out about twenty six-acre lots between Mill River and Cove Hill, with South Street leading inland from the harbor. The outline approximates those home lots. The settlers handled their own affairs. Neither New Netherland nor the mainland English colonies exercised secure provincial authority over the settlement.','https://oysterbayhistory.org/freejh1.html',oysterTownSpot);
   li('1663-11','1664-09-08','Oyster Bay • competing jurisdictions','contested','Oyster Bay joined the English towns challenging New Netherland. The earlier boundary agreement had left competing interpretations.',revolt,[1295,6830]);
-  li('1664-09-08','1673-08-22','Oyster Bay • New York','english','Oyster Bay participated in the English provincial town system. Dutch officials summoned deputies in August 1673.',laws,[1295,6830]);
-  li('1673-08-22','1674-11-10','Oyster Bay • Dutch council','dutch','Deputies delivered their flag and staff to the council and were ordered to nominate magistrates.',oaths,[1295,6830]);
-  li('1674-11-10',null,'Oyster Bay • New York','english','The town returned to English provincial administration.',restored,[1295,6830]);
+  li('1664-09-08','1673-08-13','Oyster Bay • New York','english','Oyster Bay participated in the English provincial town system. The outline shows the harbor home lots.',laws,oysterTownSpot);
+  li('1673-08-13','1673-08-22','Oyster Bay • Dutch summons pending','contested','The Dutch council summoned the English towns to send deputies. Oyster Bay delivered its flag and staff nine days later. The harbor district marks the settlement whose provincial allegiance was then in question.',summons,oysterTownSpot);
+  li('1673-08-22','1674-11-10','Oyster Bay • Dutch council','dutch','Deputies delivered their flag and staff to the council and were ordered to nominate magistrates. The outline carries forward the occupied harbor district.',oaths,oysterTownSpot);
+  li('1674-11-10','1677-10-09','Oyster Bay • New York','english','The harbor village returned to English provincial administration. The larger statutory township followed under Andros.',restored,oysterTownSpot);
+  const oysterHempsteadLine = [[1341,7343],
+    [1330,7123],[1221,7123],[1221,7068],[1084,6993],[1082,6965],[1081,6945],
+    [1073,6910],[1066,6881],[1051,6854],[1035,6814]];
+  const oysterTownship = [[1351,6700],...coldSpringLine,[1432,7311],[1394,7321],
+    ...oysterHempsteadLine,[1141,6740],[1220,6719]];
+  const donganHempstead = [...littleNeckBay,[885,6935],[892,6890],[915,6850],
+    [949,6818],[1020,6800],...oysterHempsteadLine.slice().reverse(),
+    ...hempsteadSouth.slice(1)];
+  li('1685-04-27',null,'Hempstead • coastal necks and Great Plains township','english',
+    'Dongan’s April 17 Old Style confirmation explicitly traced the shore from Little Neck Bay around the northern necks to Hempstead Harbor and the Cantiagge division, then across the plains and southern meadows. Earlier lawful holdings remained protected. The local agreements with Flushing constrain the western line, and the 1698 Indigenous testimony locates the vicinity of Cantiagge. The lost stakes and shifting southern barrier are omitted or generalized.',
+    'https://longislandgenealogy.com/LIpatents.pdf#page=178',donganHempstead);
+  li('1677-10-09',null,'Oyster Bay • Andros township','english',
+    'The September 29 Old Style patent assigned town government from Hempstead Harbor to Cold Spring and south to the Massapequa meadows. It preserved existing titles and required separate purchases from Indigenous owners. The outline follows the harbor shores and the Huntington division to Narraskatuck Creek. The Cantiagge tree, the plain and the western meadow creek are approximate. The offshore barrier is omitted. Matinecock and Massapequa families continued to live within the township.',
+    'https://www.oysterbayhistorical.org/uploads/4/9/5/1/4951065/_transcription.pdf#page=3',oysterTownship);
+  li('1687',null,'Massapequa families • reserved land at Hempstead Harbor','indigenous',
+    'New York set aside two tracts at the head of Hempstead Harbor. Massapequa people lived there and also continued at Fort Neck on the south shore. The point locates the head of the harbor. No surveyed corners for either reserve are identified here.',
+    'https://nysm.nysed.gov/sites/default/files/nysmrecord-vol5-1.pdf',[1085,6993]);
+  li('1698-11-15',null,'Cantiagge • Indigenous witnesses identify the township boundary','claim',
+    'On November 5 Old Style, Indigenous witnesses from Oyster Bay marked a white oak between Jericho and Hempstead to resolve which tree the towns meant by Cantiagge. The evidence identifies participants and the vicinity. The precise position of that seventeenth-century tree is unresolved.',
+    'https://fromthepage.com/nyc-archives/records-of-slavery/mss0004-4-08-005?page=14');
   const highlands = 'https://findingaids.library.columbia.edu/pdf/cul-4079215.pdf#page=24';
   h('1691-07-25','1697-06-26','Hudson Highlands • Dorlandt and Seberinge deed','claim','Anguikenagg, Raentagg, Wassawrawigh, Mannakahorint, Moakenap, Weaweinoww and Awanganugh signed the conveyance to Lambert Dorlandt and Jan Seberinge (Sebring). The tract reached inland from the Hudson to a marked tree on the Rombout line. The original is Columbia, Philipse–Gouverneur papers, box 2, folder 59, dated 15 July 1691 Old Style. No registered corner fixes that tree.',highlands);
   h('1697-06-26',null,'Hudson Highlands • release to Adolph Philipse','claim','Dorlandt and Seberinge released the land covered by their 1691 deed to Adolph Philipse. The provincial patent issued the next day claimed a larger tract. Columbia, Philipse–Gouverneur papers, box 2, folder 58, original release of 16 June 1697 Old Style. The marked inland boundary remains unregistered.',highlands);

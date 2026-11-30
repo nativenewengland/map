@@ -114,6 +114,39 @@ async function main() {
     }
 
     const territorialChanges = [
+      ['1651-04-13', 'Aquidneck • Coddington’s commission and the island towns', '#b32932'],
+      ['1653-05-27', 'Aquidneck • island assembly challenges Coddington', '#b32932'],
+      ['1674-05-24', 'East Hampton • Connecticut county court', '#b32932'],
+      ['1643-01-01', 'Rehoboth • Ring of the Green', '#b32932'],
+      ['1678-01-01', 'Rehoboth • rebuilt civic core at the Ring', '#b32932'],
+      ['1639-01-01', 'Barnstable • Cobb’s Hill settlement', '#b32932'],
+      ['1639-01-01', 'Yarmouth • northern settlement at Mattacheese', '#b32932'],
+      ['1654-01-01', 'Great Harbor • west-shore home lots', '#b32932'],
+      ['1660-01-01', 'Suckanesset • Salt Pond and Fresh Pond settlement', '#b32932'],
+      ['1661-01-01', 'Nantucket home lots • western arm of Hummock Pond', '#b32932'],
+      ['1671-07-18', 'Edgartown • chartered town at Great Harbor', '#b32932'],
+      ['1677-08-02', 'Woods Hole • Little Harbor allotments', '#b32932'],
+      ['1678-01-01', 'Sherburne • Wescoe Acre Lots', '#b32932'],
+      ['1686-06-14', 'Falmouth • township succeeds Suckanesset village district', '#b32932'],
+      ['1681-07-23', 'Suckanesset • village district bounded by Plymouth', '#b32932'],
+      ['1681-07-23', 'Sandwich • district between Cape Cod Bay and Buzzards Bay', '#b32932'],
+      ['1639-01-01', 'Barnstable • Pond Village settlement', '#b32932'],
+      ['1692-01-01', 'Barnstable • township documented on the 1692 map', '#b32932'],
+      ['1641-06-27', 'Yarmouth • court bounds from Stony Cove to Shuckquam', '#b32932'],
+      ['1681-01-01', 'Yarmouth • eastern boundary moved west of Herring River', '#b32932'],
+      ['1694-09-24', 'Harwich • Satuckett township from bay to sound', '#b32932'],
+      ['1634-01-01', 'Wethersfield • first Broad Street homesteads', '#b32932'],
+      ['1646-01-01', 'Milford • palisaded town plot at Wepawaug', '#b32932'],
+      ['1638-05-23', 'Pocasset / Portsmouth • Founders Brook home lots', '#b32932'],
+      ['1639-05-26', 'Newport • Town Spring and harbor lots', '#b32932'],
+      ['1649-10-27', 'Plum Island • Ipswich, Newbury and Rowley commons', '#b32932'],
+      ['1677-10-09', 'Oyster Bay • Andros township', '#b32932'],
+      ['1671-01-01', 'Deerfield • village street and home lots', '#b32932'],
+      ['1673-01-01', 'Town of Deerfield', '#b32932'],
+      ['1654-01-01', 'Northampton • first home-lot district', '#b32932'],
+      ['1661-01-01', 'West Hadley • Hatfield home lots', '#b32932'],
+      ['1663-01-01', 'Hadley • West Street home-lot district', '#b32932'],
+      ['1670-05-21', 'Hatfield • independent town core', '#b32932'],
       ['1659-06-21', 'Coquinaquand • Atherton north purchase at Quidnessett', '#885a23'],
       ['1659-07-14', 'Coquinaquand • Atherton south purchase at Boston Neck', '#885a23'],
       ['1662-05-03', 'Connecticut • overlapping Narragansett Country claim', '#60447f'],
@@ -179,6 +212,30 @@ async function main() {
           .find(layer => layer._data?.name === name)?.options.fillColor ?? null, name);
         assert.equal(actual, expected, name + ' on ' + selectedDay);
       }
+    }
+
+    // Follow one piece of the Herring River district forward and back across
+    // two jurisdiction changes, independently of the names on the controls.
+    for (const [day, owner] of [
+      ['1641-06-26', null], ['1641-06-27', 'Yarmouth'], ['1680-12-31', 'Yarmouth'],
+      ['1681-01-01', null], ['1694-09-23', null], ['1694-09-24', 'Harwich'],
+      ['1680-12-31', 'Yarmouth'],
+    ]) {
+      await page.locator('#map-date').fill(day);
+      const owners = await page.evaluate(() => {
+        const [x, y] = [7300, 4960];
+        return territoryMarkersLayer.getLayers().filter(layer => {
+          if (layer._data?.popupTitle !== 'English control') return false;
+          const ring = layer.getLatLngs()[0].map(point => map.project(point, 5));
+          let inside = false;
+          for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+            const a = ring[i], b = ring[j];
+            if ((a.y > y) !== (b.y > y) && x < (b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x) inside = !inside;
+          }
+          return inside;
+        }).map(layer => layer._data.name.split(' • ')[0]);
+      });
+      assert.deepEqual(owners, owner ? [owner] : [], 'Herring River on ' + day);
     }
 
     await page.locator('#map-date').fill('1663-07-18');
@@ -250,8 +307,59 @@ async function main() {
         .find(marker => marker.options.title === name)?.options.opacity ?? null, name);
       assert.equal(actual, opacity, name + ' on ' + day);
     }
+    await page.locator('#map-date').fill('1641-06-26');
+    await page.locator('#timeline-play').click();
+    await page.waitForFunction(() => territoryMarkersLayer.getLayers().some(layer =>
+      layer._data?.name === 'Nobscusset • land reserved from the pond to Cape Cod Bay'));
+    await page.locator('#timeline-play').click();
+    await page.locator('#map-date').fill('1692-01-01');
+    const reserveLocation = await page.evaluate(() => {
+      const place = map.unproject([6674,5094],5);
+      map.setView(place, 6, {animate:false});
+      const point = map.latLngToContainerPoint(place);
+      return {x:point.x, y:point.y};
+    });
+    await page.locator('#map').click({position: reserveLocation});
+    await page.locator('.leaflet-popup').getByText('Mashpee Wampanoag', {exact:true}).waitFor();
+    await page.locator('.leaflet-popup-close-button').click();
+    const menu = page.locator('.leaflet-control-layers');
+    await menu.hover();
+    const territories = menu.locator('label').filter({hasText:/^\s*Territories\s*$/}).locator('input');
+    await territories.uncheck();
+    assert.equal(await page.evaluate(() => map.hasLayer(territoryMarkersLayer)), false);
+    await territories.check();
+    assert.equal(await page.evaluate(() => map.hasLayer(territoryMarkersLayer)), true);
+
+    const transitions = await page.evaluate(() => {
+      const records = window.authorityRecords.filter(record => record.ring &&
+        (['english', 'dutch'].includes(record.status) || record.territoryLabel));
+      const normalize = value => (value + '-01-01').slice(0, 10);
+      const dates = new Set(['1500-01-01','1600-01-01','1665-03-09','1700-12-31']);
+      for (const record of records) {
+        for (const value of [record.from, record.until].filter(Boolean)) {
+          const day = normalize(value);
+          dates.add(day);
+          dates.add(new Date(Date.parse(day) - 86400000).toISOString().slice(0, 10));
+        }
+      }
+      const days = [...dates].filter(day => day >= '1500-01-01' && day <= '1700-12-31').sort();
+      const field = document.querySelector('#map-date');
+      for (const day of [...days, ...days.slice().reverse()]) {
+        field.value = day;
+        field.dispatchEvent(new Event('input', {bubbles: true}));
+        const expected = records.filter(record => normalize(record.from) <= day &&
+          (!record.until || day < normalize(record.until))).map(record => record.name).sort();
+        const actual = territoryMarkersLayer.getLayers().filter(layer => layer._data?.dated)
+          .map(layer => layer._data.name).sort();
+        if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+          throw new Error('Dated overlays differ at ' + day + ' (expected ' + expected.length + ', saw ' + actual.length + ')');
+        }
+      }
+      return {days: days.length, areas: records.length};
+    });
     assert.deepEqual(errors, []);
-    console.log('Settlement marker and map overlay checks passed.');
+    console.log('Settlement markers and map overlays passed. Checked ' + transitions.areas +
+      ' dated areas across ' + transitions.days + ' dates in both directions.');
   } finally {
     await browser.close();
   }

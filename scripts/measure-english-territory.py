@@ -173,7 +173,10 @@ def report(records, land):
         f"**{100 * english_close / land_count:.2f}%** of the sheet’s {land_count:,} registered dry pixels.", "",
         "This ledger measures the current map reconstruction. Its red areas include occupied cores, allotments "
         "and municipal jurisdictions at different scales. Artwork pixels are a count of painted land at zoom-5 "
-        "resolution. The drawing has uneven scale and does not provide a real-world acreage conversion.", "",
+        "resolution. The drawing has uneven scale and does not provide a real-world acreage conversion. "
+        "Some dates mark the first evidence for a wider extent. For example, the Barnstable addition in 1692 "
+        "uses a dated reconstruction of an already established township. "
+        "[Map benchmarks and boundary evidence](english-territory-map-benchmarks.md).", "",
         "## Largest net expansions of the red layer", "",
     ]
     for day, gain, loss, _, first_seen, events in peaks:

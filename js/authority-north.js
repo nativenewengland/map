@@ -38,12 +38,13 @@
     missisquoi: 'https://abenakination.com/missisquoi-history'
   };
   const records = [];
-  function add(region, from, until, name, status, detail, url, position) {
+  function add(region, from, until, name, status, detail, url, position, territoryLabel) {
     const record = { region, from, until, name, status, detail, url };
     if (position) {
       if (Array.isArray(position[0])) record.ring = position;
       else record.point = position;
     }
+    if (territoryLabel) record.territoryLabel = territoryLabel;
     records.push(record);
   }
   const ipswich = [6158,2666];
@@ -93,7 +94,8 @@
   add(bay,'1600','1665-02','Pocumtuck at the Deerfield River','indigenous','Pocumtuck settlements, planting grounds and a fortified place are documented along the river. The symbol denotes the artwork’s Pocumtuck locality. No surveyed outer edge or exact fort site is established.',source.deerfield,pocumtuck);
   add(bay,'1665-02','1667','Pocumtuck after the attack on their fort','contested','Historic Deerfield?s narrative dates the attack to early February 1665. Its timeline labels the attack 1664. Survivors moved among neighboring communities and continued using the valley.',source.deerfield,pocumtuck);
   add(bay,'1667','1675','Pocumtuck retained use at Deerfield','indigenous','The first land agreement expressly retained hunting, fishing and gathering rights. English surveys and town incorporation followed. The retained rights had no surveyed boundary in the evidence used here.',source.deerfield,pocumtuck);
-  add(bay,'1673','1675-09','Town of Deerfield','english','The 1673 charter established a town where English households had begun settling in 1669. The outline approximates the occupied village along the Deerfield River.',source.deerfield,deerfieldVillage);
+  add(bay,'1671','1673','Deerfield • village street and home lots','english','English settlement began in 1669. In 1671 the proprietors laid out the mile-long street through the village. The outline approximates the village core around that street. The limits of individual lots are unresolved. Pocumtuck retained hunting, fishing and gathering rights under the earlier agreement.','https://www.historic-deerfield.org/about-us/',deerfieldVillage);
+  add(bay,'1673','1675-09','Town of Deerfield','english','The 1673 charter established town government over the existing settlement. The outline carries forward the village core around the street laid out in 1671.',source.deerfield,deerfieldVillage);
   add(bay,'1675-09','1682','Pocumtuck reoccupation at Deerfield','contested','Allied Native forces drove the English from the town in September 1675. Pocumtuck people planted the fields again in 1676. Wartime violence and dispersal leave the distribution of authority unresolved.',source.reoccupation,pocumtuck);
   add(bay,'1682',null,'Resettled town of Deerfield','english','English settlers reoccupied the town site in 1682. The outline approximates the reoccupied village. The source describes continuing Indigenous ties and conflict in the wider valley.',source.reoccupation,deerfieldVillage);
   add(bay,'1686','1689-04-28','Dominion government in Boston','english','The Crown replaced the charter government with royal officials. The seat of the administration was Boston. Local territorial changes need town-level evidence.',source.archives,boston);
@@ -174,13 +176,126 @@
   add(bay,'1681',null,'Reoccupied township of Lancaster','english','Families again governed and occupied the township. Its former grant remained in force, as the 1701 confirmation by Sholan’s nephew George Tahanto attests. The extra lands obtained in 1701 lie outside this reconstruction.',lancasterRecords,lancasterBounds);
   add(bay,'1600','1653','Nonotuck communities on the middle Connecticut','indigenous','Nonotuck people cultivated the floodplain and lived around the great bend of the Connecticut River. The local sachems’ relations to the river and meadows are documented more securely than the limits of any single district.',northampton,[2960,3498]);
   add(bay,'1653','1675','Nonotuck after the Northampton deed','indigenous','Several Nonotuck sachems negotiated the September 1653 agreement. Northampton’s museum distinguishes continuing Native uses of the valley from the settlers’ understanding of title.',northampton,[2960,3498]);
-  add(bay,'1654',null,'Town of Northampton','english','The first English families settled near the meadows on the west side of the Connecticut in 1654, after the deed and court permission the previous year. The point locates the settlement approximately.',northampton,[2920,3477]);
-  add(bay,'1636',null,'Springfield plantation on the Connecticut','english','William Pynchon’s party established the east-bank settlement in 1636. The agreement covered meadows from Longmeadow toward Chicopee and preserved planted ground separately. Only a settlement locality is drawn because the deed resolves few transverse bounds.',springfield,[2963,3995]);
+  add(bay,'1654',null,'Northampton • first home-lot district','english',
+    'English families established Northampton in 1654. The outline approximates the first lots on Pleasant, King, Market and Hawley streets along the rise west of the Connecticut River meadows. The town-record plan reconstructs individual lots at a scale finer than this artwork. The preceding Nonotuck deed described a considerably larger tract and allowed continued Indigenous uses.',
+    'https://historicnorthampton.org/timeline/',
+    [[2903,3467],[2914,3462],[2929,3468],[2940,3477],[2931,3488],[2916,3485],[2906,3478]]);
+
+  // These narrow village footprints use the river bends and meadow margins.
+  // The original streets and lot stakes are below the artwork's resolution.
+  add(bay,'1663',null,'Hadley • West Street home-lot district','english',
+    'Hadley’s 1663 village plan records forty-seven home lots on both sides of a single broad street in the Connecticut River bend. English settlement began by 1659 and the town was incorporated in 1661. The red outline dates to the documented layout and approximates the West Street core. It excludes the much larger deed tract and the west-bank settlement.',
+    'https://upload.wikimedia.org/wikipedia/commons/2/29/Celebration_of_the_two_hundredth_anniversary_of_the_settlement_of_Hadley%2C_Massachusetts%2C_at_Hadley%2C_June_8%2C_1859%3B_including_the_address_%28IA_celebrationoftwo00hadl%29.pdf',
+    [[2943,3429],[2953,3426],[2965,3431],[2968,3445],[2965,3459],[2956,3459],[2949,3449]]);
+  const hatfieldLots = [[2960,3328],[2970,3327],[2974,3341],
+    [2972,3358],[2964,3365],[2956,3359],[2957,3343]];
+  const hatfieldSurvey = 'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/htf.pdf';
+  add(bay,'1661','1670-05-21','West Hadley • Hatfield home lots','english',
+    'Hadley proprietors laid out west-bank home lots near the southern end of present Main Street. The state survey documents the first settlement cluster in 1661. This outline follows the village corridor beside the Connecticut and excludes the larger 1660 deed and separately divided meadows. Capawonk and Nonotuck people continued to use local lands.',
+    hatfieldSurvey,hatfieldLots);
+  add(bay,'1670-05-21',null,'Hatfield • independent town core','english',
+    'Hatfield separated from Hadley on May 11 Old Style. The town retained the documented Main Street core. This approximate outline does not encompass the wider town bounds or settle rights to the meadows reserved to Hadley.',
+    'https://ldsgenealogy.com/MA/books/Gazetteer-of-Hampshire-County-Mass-1654-1887-part-35.htm',hatfieldLots);
+  add(bay,'1636','1640','Springfield plantation on the Connecticut','english','William Pynchon’s party established the east-bank settlement in 1636. The agreement covered meadows from Longmeadow toward Chicopee and preserved planted ground separately. The founding record locates the settlement without fixing the extent of its first house lots.',springfield,[2963,3995]);
+  add(bay,'1640',null,'Springfield • Town Street home lots','english',
+    'The National Register inventory reproduces a reconstruction of Springfield and describes the village in 1640. The house lots faced the west side of Town Street, between the Connecticut River and the wet meadow. The outline follows the east-bank strip upstream of the Westfield River mouth. Its ends and individual lot lines are approximate. The 1636 deed reserved Indigenous planting ground. The 1675 attack burned much of the village, but settlers continued to hold the site.',
+    'https://npgallery.nps.gov/pdfhost/docs/NRHP/Text/64000278.pdf',
+    [[2943,3977],[2951,3974],[2961,3985],[2971,3995],[2981,4007],[2973,4011],[2961,4001],[2952,3990]]);
   add(bay,'1636','1675','Agawam rights retained in planting ground','indigenous','Commuck and Metaneham acted for several rights holders in the 1636 bargain, which excluded already planted land. The record distinguishes holdings on each bank and underlines the limits of the English purchase. The individual fields remain unlocated.', 'https://tile.loc.gov/storage-services/service/gdc/gdclccn/84/24/25/19/84242519/84242519.pdf');
   add(bay,'1600','1675','Squakheag community on the Connecticut','indigenous','Squakheag people occupied the intervales near the river crossing. English town records describe land dealings in the 1670s. They leave the bounds of the earlier polity unresolved.',squakheag,[3236,2604]);
-  add(bay,'1673','1675-09','English plantation at Squakheag','english','Settlers established a plantation in 1673 and fled in September 1675. This locality is on the east bank of the Connecticut.',squakheag,[3224,2593]);
+  // Green's reproduction of the Danforth plan, fitted to Massapoag and Forge ponds.
+  const grotonBounds = [[4646,2643],[4814,2624],[4864,2591],[4892,2630],[4887,2720],[4882,2745],[4882,2762],[4891,2811],[4887,2901],[4837,2956],[4806,3036],[4588,2965]];
+  add(bay,'1668-04','1676-03-23','Groton • surveyed plantation','english',
+    'Jonathan Danforth’s April 1668 survey fixes the bounds of the inhabited plantation first granted in 1655. Its traverse runs from the Nashua past Buck Meadow and neighboring farms to Massapoag Pond, follows the Chelmsford and Nashobah sides and crosses the Nashua again in the southwest. The outline is a reconstruction from the survey plan, aligned to Massapoag and Forge ponds. The town allocated land within this jurisdiction. The survey does not establish English occupation of every parcel or extinguish Native rights.',
+    'https://upload.wikimedia.org/wikipedia/commons/e/e8/The_boundary_lines_of_old_Groton_%28IA_boundarylinesofo00ingree%29.pdf#page=10',grotonBounds);
+  add(bay,'1676-03-23','1678-07-09','Groton • destruction and evacuation','claim',
+    'The attack on March 13 Old Style destroyed much of the settlement. Residents evacuated after sheltering in garrisons. English proprietors retained a claim to the surveyed township. Hubbard still labels Groton on his 1677 map during the interruption in resident government. The precise departure and return dates of individual households are uncertain.',
+    'https://www.grotonhistory.org/exploring/1677-hubbard/',grotonBounds);
+  add(bay,'1678-07-09',null,'Groton • restored township','english',
+    'After resettlement the town meeting of June 29 Old Style redistributed common land near the former meetinghouse. This supplies a dated benchmark for resumed town government within the 1668 survey. Some households returned earlier. The 1694 attack caused deaths, including that of the town clerk, but the town records continue. The outline shows the approximate township jurisdiction.',
+    'https://upload.wikimedia.org/wikipedia/commons/1/1c/The_early_records_of_Groton%2C_Massachusetts._1662-1707_%28IA_earlyrecordsofgr00grot%29.pdf',grotonBounds);
+  const northfieldSurvey = 'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/nfl.pdf';
+  const marlboroughPlan = 'https://marlborough-ma.gov/DocumentCenter/View/768/1667-Marlborough-Plantation-Map-PDF';
+  const courtVolumeFive = 'https://archive.org/details/recordsofgoverno05mass';
+  // Cooke's reconstruction of the 1638 register, fitted to Horn, Winter and Wedge ponds.
+  const waterfield = [[5420,3171],[5512,3117],[5516,3126],[5524,3121],[5527,3133],
+    [5532,3137],[5521,3148],[5520,3161],[5508,3169],[5504,3185],[5498,3201],
+    [5450,3229],[5443,3210],[5435,3212],[5429,3193]];
+  add(bay,'1638','1642-10-07','Charlestown • Waterfield lot divisions','english',
+    'The 1638 Charlestown Book of Possessions records town allocations around Horn, Winter and Wedge ponds. George Cooke reconstructed the strips from that register. The outline follows their extent and excludes the unsurveyed commons. Some recipients managed or sold their lots from Charlestown. Later dams and canals changed the waterways, making the river-side edges approximate.',
+    'https://www.winchester.us/DocumentCenter/View/3028#page=2',waterfield);
+  add(bay,'1642-10-07','1650-12-26','Waterfield • Charlestown and Woburn','english',
+    'Woburn became a separate town on September 27 Old Style. Its inhabitants began allocating land previously administered by Charlestown. The two towns disputed the position of their division. This outline identifies the previously registered Waterfield strips under English administration while the line remained unsettled.',
+    'https://woburnma.gov/about-woburn/history/',waterfield);
+  add(bay,'1650-12-26',null,'Waterfield • Charlestown–Woburn division agreed','english',
+    'On December 16 Old Style the representatives signed the July settlement of their bounds. The division passed the northwest end of Nowell’s lot and ran between the Symmes and Converse farms. The Woburn side lay north of the division, the Charlestown side south. The outline retains the registered Waterfield lots. The agreement also exchanged 500 acres of commons for 3,000 acres in the north, whose edges are outside this outline.',
+    'https://www.pelhamnhhistory.org/library/pdffiles/neighbors/histories/woburn_johnson.pdf',waterfield);
+  const quinsigamondSurvey = courtVolumeFive+'/page/413/mode/2up';
+  const worcesterStudy = 'https://www.americanantiquarian.org/proceedings/44806618.pdf';
+  // 1683 traverse in rods, registered at the northern end of Lake Quinsigamond.
+  const quinsigamond = [[4449,3643],[4279,3756],[4201,3365],[4371,3251],[4421,3485],[4440,3546]];
+  add(bay,'1668-11-03','1683-05-29','Quinsigamond • proposed inland plantation','claim',
+    'The October 24 Old Style grant called for the equivalent of eight miles square near the lake. The committee drew a perimeter only later. A small first settlement followed in 1673–74 and was abandoned in 1675. Pakachoag, Tataessit and Wigwam Hill were distinct Nipmuc village localities within or beside the proposed tract.',
+    quinsigamondSurvey);
+  add(bay,'1674-07-23',null,'Quinsigamond • agreement with Pakachoag and Tataessit sachems','deed-extent',
+    'On July 13 Old Style the Pakachoag and Tataessit sachems agreed with the plantation committee to convey rights in the land around Quinsigamond. The named parties and consideration identify a transaction. They do not delimit each village or demonstrate resident English administration throughout the later survey.',
+    'https://www.umass.edu/nativetrails/nations/Nipmuc/history.html');
+  add(bay,'1683-05-29','1684-05-04','Quinsigamond • plantation survey return','deed-extent',
+    'The survey dated May 19 Old Style records six courses, measured in rods, from a chestnut by the pond, across Pakachoag Hill and back to the pond’s north end. The court approved the return. The outline uses those courses anchored at the lake. The 1668 grant specified area but did not locate these corners.',
+    quinsigamondSurvey,quinsigamond);
+  add(bay,'1684-05-04','1699','Quinsigamond • second English plantation, later Worcester','english',
+    'Residents were present by spring 1684. On April 24 Old Style the plantation committee allocated lots for a sawmill and gristmill. The outline follows the approved 1683 survey, with approximate corners. Actual settlement clustered near Mill Brook and Sagatabscot. The October 1684 court session named the plantation Worcester. War and departures progressively reduced the settled area.',
+    worcesterStudy,quinsigamond);
+  add(bay,'1699',null,'Worcester • withdrawal of frontier support','contested',
+    'Worcester ceased to appear on the list of frontier towns in 1699. Some households remained after others withdrew. Accounts place final abandonment in the early 1700s. The earlier survey identifies the affected jurisdiction, while control of land beyond the remaining households is unresolved.',
+    worcesterStudy,quinsigamond);
+  // Andrews's bearings and distances start at the northwest corner of the planting field.
+  const marlboroughBounds = [[4773,3401],[4761,3300],[4545,3400],[4610,3557],[4702,3543],
+    [4719,3560],[4813,3560],[4858,3493],[4868,3457],[4868,3398],[4796,3398],[4793,3412],[4774,3409]];
+  const whipsufferage = [[4773,3401],[4761,3300],[4814,3293],[4821,3325],[4864,3322],
+    [4868,3398],[4796,3398],[4793,3412],[4774,3409]];
+  const whipsufferagePlan = 'https://upload.wikimedia.org/wikipedia/commons/1/1c/History_of_the_town_of_Marlborough%2C_Middlesex_County_%28IA_cu31924025963285%29.pdf#page=43';
+  const whipsufferageName = 'Ockoocangansett Nipmuc';
+  add(bay,'1654-05-13','1659-06-29','Ockoocangansett • Indigenous praying town','indigenous',
+    'Nipmuc families cultivated the planting hill before colonial recognition. The May 3 Old Style order allowed their town and restricted alienation. A later order specified 6,000 acres with meadow. The English survey subsequently fixed two of its borders.',
+    whipsufferagePlan,[4774,3409]);
+  add(bay,'1659-06-29','1675-09-09','Ockoocangansett • Nipmuc plantation and planting field','indigenous',
+    'The June 19 Old Style committee return placed the 6,000-acre plantation’s west limit at the existing planting-field fence. Hudson’s diagram combines two early plans. The west side crossed the Assabet. The planting field projected toward Marlborough’s meetinghouse. The stepped northeast outline is approximate. Gookin recorded Onomog’s leadership and the community’s own officers in 1674.',
+    whipsufferagePlan,whipsufferage,whipsufferageName);
+  add(bay,'1675-09-09','1682-05-29','Ockoocangansett • wartime removal','contested',
+    'On August 30 Old Style colonial soldiers arrested people at the community’s fort and the government ordered confinement to other designated towns. This interrupted resident governance. There was no documented conveyance of the plantation with this removal.',
+    'https://historicipswich.net/wp-content/uploads/2021/12/894f4-gookin-praying-indians-account.pdf',whipsufferage);
+  add(bay,'1667-05-27','1676-04-05','Marlborough • surveyed English township','english',
+    'Samuel Andrews’s 1667 plan locates the settlement, the neighboring Indigenous planting field, Cedar Swamp and the Sudbury River. The deputies approved the survey on May 17 Old Style. Its main tract measured 29,419 acres. The outline follows the survey courses from the planting field near the meetinghouse. It excludes the separate 6,000-acre Indigenous plantation to the northeast and a small detached addition whose registration is uncertain.',
+    marlboroughPlan,marlboroughBounds);
+  add(bay,'1676-04-05','1677-06-11','Marlborough • town dispersed','contested',
+    'The March 26 Old Style attack burned the meetinghouse, houses and barns. Surviving garrisons sheltered residents, and most families withdrew. The former survey shows the extent of the interrupted township. The surviving garrisons provide no perimeter for control of its countryside.',
+    'https://www.southboroughma.gov/DocumentCenter/View/1308/Narrative-History-of-Southborough-PDF',marlboroughBounds);
+  add(bay,'1677-06-11',null,'Marlborough • town government reestablished','english',
+    'Constable John Woods reported the return of twenty-seven families. The June 1 Old Style court session authorized an election of selectmen and other officers. The old survey identifies the English jurisdiction. Individual farms were resettled at different times. The adjoining Indigenous township remained legally distinct.',
+    courtVolumeFive+'/page/146/mode/2up',marlboroughBounds);
+  add(bay,'1682-05-29','1685-06','Whipsufferage proprietors • Gookin mill lease','indigenous',
+    'Indigenous proprietors at Whipsufferage licensed Samuel Gookin to construct a sawmill and dam on approximately three acres for thirty years, with specified timber rights. Their agreement, acknowledged at Natick on May 19 Old Style, documents continuing authority within the Indigenous township. The mill site cannot be placed securely.',
+    courtVolumeFive+'/page/353/mode/2up',whipsufferage,'Whipsufferage Nipmuc proprietors');
+  add(bay,'1684-07-25','1685-06','Whipsufferage • disputed township conveyance','claim',
+    'A deed dated July 15 Old Style purported to sell 5,800 acres of the Indigenous township to Marlborough inhabitants. The General Court later declared it void. There is no established transfer of township government on this date.',
+    courtVolumeFive+'/page/486/mode/2up');
+  add(bay,'1685-06','1686-11-08','Whipsufferage • court voids the sale','indigenous',
+    'The court invalidated the 1684 instrument and required its license for any later transfer. The ruling documents both the Indigenous proprietors’ continuing interest and colonial restrictions on alienation. The 6,000-acre tract is excluded from the adjacent English polygon.',
+    courtVolumeFive+'/page/486/mode/2up',whipsufferage,'Whipsufferage Nipmuc proprietors');
+  add(bay,'1686-11-08',null,'Whipsufferage • English lot division despite voided sale','contested',
+    'Although the court had voided the deed, on October 29 Old Style the English proprietors ordered thirty-acre lots surveyed for each member and highways laid out. Their 1693 agreement continued this private division. Indigenous owners had contested the sale and the proprietors still lacked confirmation in 1700. The outline is the affected Indigenous plantation; individual lots cannot be located.',
+    'https://upload.wikimedia.org/wikipedia/commons/1/1c/History_of_the_town_of_Marlborough%2C_Middlesex_County_%28IA_cu31924025963285%29.pdf#page=106',whipsufferage,'Whipsufferage Nipmuc rights and disputed English lot divisions');
+  add(bay,'1700-07-13',null,'Marlborough • annexation toward Stow','claim',
+    'The July 2 Old Style resolve added land to Marlborough for town duties and privileges. The council located it by Stow, Alcock’s farm and Marlborough and described land once reserved for an Indigenous plantation. Hudson’s comparison of early plans places the addition north of the plantation. Other histories include the plantation itself. The record changes municipal jurisdiction, while its precise perimeter and the validity of the private purchasers’ title are separate issues.',
+    'https://books.google.com/books?id=ZfwUAAAAQAAJ&pg=PA389');
+  add(bay,'1673','1675-09','English plantation at Squakheag','english',
+    'The 1672 plan assigned twenty house lots on the southern part of Town Street. Sixteen households occupied lots in 1673 on land already cleared and cultivated by Squakheag people. The outline approximates that first occupied row on the east-bank terrace. Its palisade and lot corners cannot be resolved. The English evacuated in September 1675.',
+    northfieldSurvey,[[3235,2594],[3244,2596],[3238,2608],[3232,2621],[3223,2619],[3228,2607]]);
   add(bay,'1675-09','1683','Squakheag and allied river peoples','contested','After the settlers withdrew, Squakheag, Pocumtuck, Nonotuck and Agawam people gathered near Bennett’s Meadow in 1676. The dates of return and control of individual fields remain uncertain.',squakheag,[3236,2604]);
-  add(bay,'1683','1688','Second English settlement at Squakheag','english','Households again occupied the crossing by 1683. Their settlement clustered near the river and Mill Brook. The records disagree about the final evacuation.',squakheag,[3224,2593]);
+  add(bay,'1683','1688','Second English settlement at Squakheag','english',
+    'By 1683 households had reoccupied the east bank. The state survey locates the new house lots on Main Street between Mill Brook and Maple Street. The outline approximates that corridor upstream of the first village. The survey dates final evacuation to 1690. Other accounts emphasize the 1688 attack, so continuous occupation of the whole corridor after 1688 is uncertain.',
+    northfieldSurvey,[[3242,2573],[3251,2574],[3248,2587],[3242,2601],[3234,2599],[3239,2586]]);
   add(bay,'1688',null,'Contested upper river crossing at Squakheag','contested','Accounts date the settlers’ withdrawal to the 1688 attack or to 1690. Local authority at the crossing during the following years is unresolved. Permanent English resettlement followed after this timeline.', 'https://americancenturies.org/collection/l02-006/',[3236,2604]);
   const penobscot = 'https://www.penobscotnation.org/services/cultural_historic_preservation/historic_preservation/tribal_timeline/index.php';
   add(me,'1568','1615','Bessabez and the Penobscot River','indigenous','The Penobscot Nation dates an account naming the chief Bessabez to 1568 and his death to 1615. The documentary interval is long. The tribal chronology connects these accounts without specifying a continuous perimeter. The river lies beyond the registered artwork.',penobscot);
@@ -219,6 +334,85 @@
     'The incorporated town developed a village at Meetinghouse Green and along the river, with early lots following the High Street and North Main corridors. This outline is limited to the village vicinity. Ipswich administered lands elsewhere and Masconomet retained a distinct Indigenous authority.',
     'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/ips.pdf',
     [[6144,2653],[6160,2651],[6173,2660],[6176,2671],[6164,2681],[6150,2678],[6140,2666]]);
+  // Fit the Essex shore villages to the Merrimack entrance, Parker River
+  // crossing, and the two ends of Plum Island on the illustrated coastline.
+  add(bay,'1635',null,'Newbury • Lower Green and Parker River landing','english',
+    'English households settled on the north bank of the Parker River in 1635. The outline approximates the first lots around Lower Green and the lane leading to the landing. Some families stayed when the town established a new center in 1642. The outer marshes and scattered fields had separate allotments.',
+    'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/new.pdf',
+    [[5987,2455],[5997,2451],[6008,2453],[6016,2460],[6011,2465],[6003,2462],[5993,2462]]);
+  add(bay,'1642',null,'Newbury • Upper Green settlement','english',
+    'The town laid out Upper Green in 1642 as a training ground and new civic center north of its first Parker River settlement. This outline follows the village around the green. The state survey dates recorded house and farm allotments in New Town to 1645. The inland common and the intervening farms are outside this reconstruction.',
+    'https://www.newburyma.gov/DocumentCenter/View/2208/Upper-Green-National-Historical-Registry-District-PDF',
+    [[5968,2405],[5976,2399],[5985,2405],[5992,2416],[5986,2420],[5976,2414]]);
+  add(bay,'1639',null,'Salisbury • first division around the Green','english',
+    'The first division assigned house lots along the circular road around the Green, now identifiable by Mudnock Road and the Ferry Road and Beach Road approaches. The outline approximates these lots on the north side of the Merrimack. Outlying grants, pasture and salt marsh had separate boundaries.',
+    'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/sls.pdf',
+    [[5967,2304],[5972,2296],[5986,2296],[5996,2300],[5994,2309],[5985,2315],[5976,2315]]);
+  add(bay,'1643',null,'Rowley • registered village house lots','english',
+    'Rowley was settled in 1639. Its 1643 register lists fifty-nine householders. The largest cluster of lots followed Bradford, Wethersfield and Holme streets. The outline approximates that cluster inland from the tidal Rowley River. The separate meadow, planting-field and mill allotments are outside it.',
+    'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/row.pdf',
+    [[5942,2542],[5955,2539],[5965,2546],[5971,2556],[5962,2560],[5955,2552],[5946,2553]]);
+  // The connecting segments pass through water so the shared land mask
+  // supplies the actual island shore and channels at every zoom level.
+  add(bay,'1649-10-27',null,'Plum Island • Ipswich, Newbury and Rowley commons','english',
+    'The October 17 Old Style General Court grant assigned two fifths of Plum Island to each of Ipswich and Newbury, and one fifth to Rowley. Towns regulated grazing and hay cutting here. The outline follows the barrier island between the Merrimack and Ipswich entrances. Changes in the shoreline and the internal divisions prevent an exact seventeenth-century parcel map. The order concerns the towns’ rights and supplies no evidence of an Indigenous surrender.',
+    'https://historicipswich.net/history-of-plum-island/',
+    [[6034,2345],[6046,2354],[6034,2355],[6034,2357],[6041,2372],[6044,2384],[6049,2392],
+      [6057,2399],[6061,2412],[6059,2425],[6055,2433],[6055,2443],[6051,2449],[6051,2454],
+      [6064,2455],[6059,2459],[6059,2466],[6064,2485],[6064,2492],[6061,2500],[6062,2510],
+      [6070,2526],[6076,2532],[6077,2543],[6085,2549],[6083,2553],[6083,2559],[6091,2568],
+      [6092,2576],[6100,2578],[6100,2581],[6106,2584],[6120,2585],[6114,2586],[6113,2588],
+      [6106,2589],[6102,2590],[6110,2595],[6105,2600],[6116,2604],[6124,2604],[6133,2597],
+      [6135,2594],[6135,2590],[6125,2561],[6114,2542],[6107,2525],[6099,2498],[6091,2480],
+      [6090,2465],[6086,2449],[6072,2405],[6074,2373],[6062,2355],[6046,2345]]);
+  const islandFarms = 'https://www.nps.gov/boha/learn/historyculture/farming.htm';
+  const nahant = [[5846,3219],[5859,3219],[5874,3223],[5863,3240],[5866,3246],[5907,3245],
+    [5923,3268],[5918,3280],[5848,3280],[5848,3248],[5852,3237]];
+  add(bay,'1634','1657','Nahant • Saugus common pasture','english',
+    'William Wood’s 1634 account describes Saugus settlers keeping cattle, goats and swine behind a fence on the neck at the end of the long beach. The outline follows Little and Great Nahant beyond the beach. Later witnesses gave conflicting testimony about Thomas Dexter’s claimed purchase from Black Will and the settlers’ right to use the common.',
+    'https://ldsgenealogy.com/MA/books/History-of-Lynn-Essex-County-Massachusetts-including-Lynnfield-Saugus-Swampscot-and-Nahant-1629-1864-part-14.htm',nahant);
+  add(bay,'1657',null,'Nahant • Lynn planting lots and common pasture','english',
+    'Lynn assigned temporary planting lots to householders. Town rules required sowing grass before returning the land to common pasture and forbade building on the lots. The state survey and the contested testimony distinguish the town’s management from Dexter’s disputed title. No change to the peninsula’s outer extent is implied.',
+    'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/nah.pdf',nahant);
+  const deerIsland = [[5803,3422],[5798,3427],[5809,3432],[5822,3447],[5828,3447],[5827,3433],[5812,3422]];
+  const thompsonIsland = [[5737,3500],[5717,3517],[5723,3520],[5719,3523],[5725,3528],[5731,3528],[5740,3506],[5749,3500]];
+  const peddocks = [[5862,3544],[5857,3546],[5856,3557],[5845,3572],[5831,3573],
+    [5829,3575],[5833,3581],[5839,3581],[5855,3580],[5853,3573],[5859,3566],[5862,3558],[5872,3550],[5872,3545],[5870,3544]];
+  add(bay,'1633-04-11',null,'Noddle’s Island • Maverick farm and reserved wood rights','english',
+    'On April 1 Old Style the court granted Noddle’s Island to Samuel Maverick with an annual rent. Boston and Charlestown inhabitants retained the right to gather wood on its southern side. The red area follows the island across the channel from Shawmut, before the filling of East Boston. The 1640 decision about tidal flats falls outside the drawn land.',
+    'https://www.nps.gov/boha/learn/historyculture/timbering.htm',
+    [[5715,3343],[5708,3347],[5705,3351],[5675,3352],[5672,3354],[5671,3357],[5673,3360],[5674,3368],
+      [5667,3383],[5673,3397],[5678,3402],[5697,3402],[5702,3398],[5702,3394],[5690,3390],[5690,3384],
+      [5692,3382],[5696,3381],[5697,3379],[5711,3378],[5718,3376],[5716,3373],[5699,3371],[5699,3370],
+      [5705,3369],[5712,3361],[5721,3360],[5725,3356],[5729,3349],[5724,3343]]);
+  add(bay,'1634-09-13','1642-04-19','Peddocks Island • Charlestown pasture','english',
+    'The September 3 Old Style lease put this island under Charlestown for pasture. The National Park Service records early cattle grazing. A conditional assignment to Nantasket followed in 1641, and commissioners named its planters in 1642. The outline includes the island heads between Houghs Neck and Nantasket, with tidal bars shown as on the artwork.',
+    'https://irma.nps.gov/DataStore/FileSource/Get/2288324?filename=BOHA_Peddocks+Island_CLI+Park+Report_2021rev.pdf',peddocks);
+  add(bay,'1642-04-19',null,'Peddocks Island • Nantasket planting allotments','english',
+    'On April 9 Old Style commissioners authorized Nantasket planters to plant on Peddocks and provided for later four-acre allotments. Compensation was due if the final division moved a planter. Fishing stages remained open for use and part of the island continued as common ground. The change reassigned the same island.',
+    'https://upload.wikimedia.org/wikipedia/commons/1/15/Records_of_the_governor_and_company_of_the_Massachusetts_bay_in_New_England_-_Printed_by_order_of_the_legislature_%28IA_cu31924091024582%29.pdf',peddocks);
+  add(bay,'1636-11','1675-11-09','Deer Island • Boston woodlot and tenant farm','english',
+    'Boston’s November 1636 order regulated the townspeople’s cutting of wood across Deer Island. The town later leased the farm and in 1655 restricted cutting to supply the tenant. The shore below Pulling Point fixes the island’s local extent.',
+    'https://www.nps.gov/boha/learn/historyculture/timbering.htm',deerIsland);
+  add(bay,'1675-11-09','1677','Deer Island • colonial confinement and release','english',
+    'Daniel Gookin dates the forced embarkation of Natick families to October 30 Old Style. The colony imprisoned Indigenous people on Deer and Long islands, where many died from exposure and hunger. In May 1676 the General Court authorized removal to the mainland. People left at different times. This island outline identifies where the colony exercised that power.',
+    'https://historicipswich.net/wp-content/uploads/2021/12/894f4-gookin-praying-indians-account.pdf',deerIsland);
+  add(bay,'1677',null,'Deer Island • Boston after wartime confinement','english',
+    'By 1677 the wartime confinement had ended. Boston continued to administer Deer Island. The island remained significant to the descendants of the Indigenous families imprisoned there in 1675–76.',
+    'https://www.nps.gov/places/deer-island.htm',deerIsland);
+  add(bay,'1639',null,'Long Island • Boston planting lots','english',
+    'Boston’s records locate tenant planting lots on this island by 1639, following the 1634 grant. Farm fields, orchards and pastures are documented through the end of the century. Colonial officials also confined Indigenous families here during the war of 1675–76. The shoreline limits the area of Boston’s administration. Individual leases cannot be separated on this sheet.',
+    islandFarms,[[5818,3474],[5799,3495],[5793,3517],[5786,3525],[5797,3525],[5808,3518],[5814,3492],[5826,3478],[5825,3474]]);
+  add(bay,'1649-04',null,'Spectacle Island • Boston school-rent lots','english',
+    'Boston townspeople had cleared land here by 1640. In April 1649 fifteen holders undertook to pay the town sixpence per acre annually for the school or forfeit their lots. The outline follows the two drumlins and their narrow connecting bar. The lot boundaries and the original tidal shoreline remain approximate.',
+    'https://upload.wikimedia.org/wikipedia/commons/a/a9/Catalogue_of_the_Boston_Public_Latin_School%2C_established_in_1635_-_with_an_historical_sketch_%28IA_catalogueofbosto00bostrich%29.pdf',
+    [[5754,3482],[5760,3478],[5774,3479],[5774,3485],[5768,3491],[5772,3497],[5769,3502],[5759,3501],[5759,3491]]);
+  add(bay,'1639','1648','Thompson Island • Dorchester school rents','english',
+    'David Thompson established a trading post on the island in 1626. In 1639 Dorchester voted to use the island rent for a school. The outline shows the town-administered island beside the mouth of the Neponset. The precise limits of the earlier post are unknown.',
+    'https://ldsgenealogy.com/MA/books/History-of-the-town-of-Dorchester-Massachusetts-part-28.htm',thompsonIsland);
+  add(bay,'1648',null,'Thompson Island • court award to John Thompson','english',
+    'The court awarded the island to John Thompson as heir of David in 1648, ending Dorchester’s school revenues there. A notarial instrument from that year identifies the island as his property. The island continued under colonial jurisdiction and was used for husbandry. Its Indigenous occupants before colonization and the later Native claim mentioned in testimony are distinct from the English succession.',
+    'https://ldsgenealogy.com/MA/books/Volume-relating-to-the-early-history-of-Boston-containing-the-Aspinwall-notarial-records-from-1644-to-1651-part-13.htm',thompsonIsland);
   add(bay,'1635-09-28',null,'Hingham • Town Street and Broad Cove lots','english',
     'The house lots drawn September 18 Old Style lay along Town Street and extended toward Broad Cove Lane. The town’s harbor history and early lot map place this occupied strip at the head of the inner harbor. The polygon approximates that strip on the artwork.',
     'https://www.hingham-ma.gov/839/History-of-Hingham-Harbor',

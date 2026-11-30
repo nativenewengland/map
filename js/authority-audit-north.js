@@ -8,6 +8,13 @@
     window.authorityRecords.push({region, from, until, name, status, detail, url, ...location});
   };
 
+  add(nh, '1665', '1671', 'Lower Piscataqua • manuscript survey of the settled river', 'historical-map',
+    'A manuscript generally dated around 1665–1670 depicts houses at Strawberry Banke, Great Island and the Kittery reaches. The dotted route is a shipping channel. The alternating shore colors supply no evidence of a provincial boundary. This regional entry locates the observations in time. The main artwork lacks the estuary needed to place the neighborhoods.',
+    'https://www.1713treatyofportsmouth.com/maps.html');
+  add(me, '1700', null, 'Middle Parish of Kittery • settlement through 1700', 'historical-map',
+    'The historical map reproduced in the Army Corps harbor study identifies riverfront holdings from 1632 through 1700. Holdings on the eastern Piscataqua shore appear at different dates, including Leighton lands in 1656 and 1680. The grid measures distance. It supplies no uniform inland limit of English government. The study includes both a map and archaeological context for this reach beyond the registered artwork.',
+    'https://www.nae.usace.army.mil/Portals/74/docs/Topics/Portsmouth/AppendixI.pdf');
+
   const popham = window.authorityRecords.find(record => record.name === 'Popham colony at the Kennebec mouth');
   Object.assign(popham, {
     from: '1607-08-29',

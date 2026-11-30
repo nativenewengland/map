@@ -10,6 +10,33 @@
     records.push({region, from, until, status, name, ring, detail, url});
   }
 
+  add('1638-05-23','1640-03-22','english','Pocasset / Portsmouth • Founders Brook home lots',
+    [[5311,5107],[5317,5103],[5321,5105],[5320,5113],[5315,5116],[5310,5114]],
+    'At their May 13 Old Style meeting the settlers chose the spring near Town Pond for their town and apportioned land. The outline approximates the home lots beside Founders Brook on northern Aquidneck. The April deed involved Narragansett and resident island leadership. The later island government absorbed this local district.',
+    'https://old.portsmouthhistorical.org/wp-content/uploads/2016/11/John_Tripp_1611-1678_V11-10-16.pdf');
+  add('1639-05-26','1640-03-22','english','Newport • Town Spring and harbor lots',
+    [[5191,5391],[5198,5390],[5202,5394],[5199,5403],[5191,5406],[5189,5401]],
+    'The May 16 Old Style order named the already begun settlement Newport and directed building on either side of the spring and south along the harbor. The waterfront and spring district anchor this approximate home-lot outline. Portsmouth remained a separate settlement until the common island election.',
+    'https://upload.wikimedia.org/wikipedia/commons/1/18/State_of_Rhode_Island_and_Providence_Plantations_at_the_end_of_the_century_-_a_history_%28IA_stateofrhodeisla01fiel%29.pdf');
+
+  const pawtuxetFalls = [[5064,4801],[5065,4795],[5070,4793],[5073,4798],
+    [5070,4803],[5067,4808],[5063,4808]];
+  add('1638','1642-09-18','english','Pawtuxet • village at the falls and cove',pawtuxetFalls,
+    'By 1638 settlers from Providence had formed a hamlet at the little falls and sheltered cove. The short reach near the river mouth locates the occupied district and excludes inland proprietor tracts. The individual houses are below the resolution of the artwork.',
+    'https://www.cranstonri.gov/residents/historic-district-commission/historic-locations/pawtuxet-village-historic-district/');
+  add('1642-09-18','1658-06-05','english','Pawtuxet • Massachusetts protection of local settlers',pawtuxetFalls,
+    'On September 8 Old Style the Massachusetts General Court received the submission of Pawtuxet settlers including William Arnold, William Carpenter, Robert Cole and Benedict Arnold. Their lands and households were at issue. The retained village footprint leaves their separate tracts and the claims of other residents unresolved.',
+    'https://www.cranstonri.gov/_resources/common/userfiles/file/1952.01%20Laid%20in%20the%20Alien%20Field-Potters%20Field%20Report.pdf');
+  add('1658-06-05','1676-02-06','english','Pawtuxet • return to Rhode Island jurisdiction',pawtuxetFalls,
+    'The May 26 Old Style transfer ended the settlers’ allegiance to Massachusetts. The occupied village remained at the falls. The dates of particular wartime losses differ: the January 27, 1675/76 Old Style attack disrupted the settlement, while Hubbard reported further house burnings in early March.',
+    chronology);
+  add('1676-02-06','1677-11','contested','Pawtuxet • flight and wartime destruction',null,
+    'The January attack destroyed houses and displaced families. Harris described losses and removal to Aquidneck. Accounts differ about the sequence of burning across the village. A household garrison survived for at least part of the war, but its perimeter is unresolved.',
+    'https://upload.wikimedia.org/wikipedia/commons/d/dd/Harris_papers_%28IA_harrispapers00rho%29.pdf');
+  add('1677-11',null,'english','Pawtuxet • postwar settlement and land hearings',pawtuxetFalls,
+    'Residents returned after the war and rebuilt around the falls. The November 1677 adjudication of Pawtuxet proprietary bounds provides a dated postwar administrative reference. The map restores the village core at that reference. The first return of each household and the disputed inland line remain unresolved.',
+    'https://upload.wikimedia.org/wikipedia/commons/8/82/Harris_papers_%28IA_harrispapers00rhod%29.pdf');
+
   add('1644-03-24','1663-07-18','claim','Providence Plantations • Parliamentary patent',
     null,
     'The March 14, 1643/44 Old Style patent authorized Providence, Portsmouth and Newport to form a civil government. Its geographic description refers to Massachusetts, Plymouth, the ocean and Narragansett country, with an approximate reach toward Pequot country. The description does not close a perimeter. The 1663 charter states different and more explicit boundary calls.',
@@ -64,4 +91,48 @@
       [5001,5556],[4967,5517],[4972,5460],[4954,5384],[4941,5312]],
     'The July 4 Old Style deed names Boston Neck and runs its north boundary from Cocumscussoc Brook by Annaquatucket toward Pausacaco Pond. The outline approximates the coast and the neck along the Pettaquamscutt River. Earlier Smith and Holden property was excepted. Exact inland lines and the excluded parcels are unresolved.',
     potter);
+
+  // Shore envelopes isolate each island on the original artwork. The west
+  // indentation off Prudence excludes Patience, and the southwest excludes Hope.
+  const prudence = [[5145,5017],[5163,5018],[5178,5072],[5204,5092],
+    [5231,5117],[5232,5173],[5210,5223],[5180,5238],[5158,5212],
+    [5159,5172],[5173,5146],[5178,5131],[5177,5123],[5167,5116],
+    [5129,5106],[5132,5061],[5140,5051],[5135,5042]];
+  const patience = [[5107,5030],[5122,5028],[5137,5036],
+    [5136,5048],[5128,5064],[5115,5059]];
+  const portsmouthSurvey = 'https://preservation.ri.gov/sites/g/files/xkgbur406/files/pdfs_zips_downloads/survey_pdfs/portsmouth.pdf';
+  const islandHistory = 'https://nbnerr.org/wp-content/uploads/2016/12/Ecol-Profile-CH03-Land-Use-History.pdf';
+  add('1637','1669','deed-extent','Canonicus and Miantonomi • Prudence Island conveyance',
+    prudence,
+    'The Narragansett sachems conveyed Chibachuwett to Roger Williams and John Winthrop. The named island supplies its geographic extent. Williams held the north portion and Winthrop the south. The residents’ stock farms and later Portsmouth town jurisdiction have separate evidence.',
+    islandHistory);
+  add('1647',null,'english','Portsmouth • Prudence Island town jurisdiction',prudence,
+    'The state historic survey dates the island’s attachment to Portsmouth to 1647. The island shore defines the town jurisdiction. Tenant farms are documented around Potters Cove and the neck by about 1665. Metacom disputed the Narragansett conveyance, and Rhode Island prosecuted John Paine over a New York patent in 1672. Some families left during King Philip’s War; the survey records continuing town affiliation.',
+    portsmouthSurvey);
+  add('1664',null,'english','Portsmouth • Patience Island town jurisdiction',patience,
+    'The Portsmouth historic survey places Patience Island’s attachment to the town in 1664. The Farnham Farm National Register account groups Patience with Prudence in 1647. This outline uses the later, island-specific date. It identifies the reach of Portsmouth town government; the seventeenth-century distribution of farms on Patience remains uncertain.',
+    portsmouthSurvey);
+  add('1669','1672-08-04','deed-extent','Metacom • rival title to Chibachuwett',prudence,
+    'Metacom conveyed Prudence Island to John Paine in 1669. Wampanoag leaders challenged the original Narragansett disposal in 1670. Both instruments concerned the island as a whole. The competing title ran alongside Portsmouth’s authority over local settlers and preceded the New York patent.',
+    islandHistory);
+  add('1672-08-04','1672-11-09','territorial-claim','New York • Sophy Manor on Prudence Island',prudence,
+    'Governor Lovelace issued Paine a confirmation on July 25 Old Style. Paine sought to bring the island under New York. Rhode Island arrested and tried him. His defense on October 29 Old Style is a dated witness to the conflict; the day he finally relinquished his claim is uncertain. Local Portsmouth government is carried through the dispute.',
+    'https://www.newyorkfamilyhistory.org/knowledgebase/manors-new-york-part-two');
+
+  const millCove = [[4952,5212],[4959,5206],[4965,5205],[4970,5210],
+    [4967,5219],[4960,5225],[4951,5224]];
+  const kingsTownActs = 'https://tile.loc.gov/storage-services/public/gdcmassbookdig/washingtoncounty00arno/washingtoncounty00arno.pdf';
+  const kingstownSurvey = 'https://preservation.ri.gov/sites/g/files/xkgbur406/files/pdfs_zips_downloads/survey_pdfs/north_kingstown.pdf';
+  add('1663-07-20','1665-03-30','english','Wickford • Connecticut town officers at Cocumscussoc',millCove,
+    'On July 10 Old Style Connecticut appointed selectmen and a constable to act at Richard Smith’s trading house. The records make this an administered locality. The drawing covers the house and farm vicinity on Mill Cove, north of the later village of Wickford. The Quidnessett residents’ submission and the Atherton land claims extended farther.',
+    kingsTownActs);
+  add('1665-03-30','1674-11-07','english','Wickford • Mill Cove settlement in the King’s Province',millCove,
+    'The royal commissioners authorized magistrates drawn from Rhode Island in Narragansett Country. English settlement persisted at Mill Cove under disputed colonial loyalties. The outline retains the administrative and trading locality. The wider King’s Province included Narragansett communities and had separate boundaries.',
+    commission);
+  add('1674-11-07','1676','english','Kings Towne • Mill Cove settlement',millCove,
+    'On October 28 Old Style Rhode Island’s Assembly approved the council’s establishment of Kings Towne and resisted Connecticut’s jurisdiction. The outline retains the occupied cove. Colonial troops used the Smith property in December 1675. The site museum and state survey date its destruction to 1676; its replacement stood by 1678.',
+    kingsTownActs);
+  add('1678',null,'english','Kings Towne • rebuilt Cocumscussoc settlement',millCove,
+    'The rebuilt Smith house faced Mill Cove on the site of the former trading and military station. The surviving structure and documentary evidence anchor renewed settlement in 1678. This footprint covers its immediate farm setting. The much larger Updike plantation acreage belongs to a later period.',
+    kingstownSurvey);
 }
