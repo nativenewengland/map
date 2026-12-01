@@ -81,7 +81,7 @@ const additionalTowns = [
   ["Dunstable","MA",1656,[55.529,37.178],"settled"],
   ["East Bridgewater","MA",1649,[-2.855,76.509],"settled"],
   ["East Brookfield","MA",1664,[17.602,-10.02],"settled"],
-  ["Eastham","MA",1644,[-20,152],"settled"],
+  ["Eastham","MA",1644,[-21.94305,152.22656],"settled near Town Cove"],
   ["Easthampton","MA",1664,[23.403,-62.051],"settled"],
   ["Easton","MA",1694,[-2.285,62.974],"settled"],
   ["Edgartown","MA",1642,[-56.1700,110.6543],"settled"],

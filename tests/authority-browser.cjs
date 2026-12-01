@@ -30,7 +30,7 @@ async function main() {
       ['1641-04-19', 'Fishers Island • Connecticut confirmation', '#885a23'],
       ['1644-01-01', 'Munnatawket • reported Pequot conveyance', '#885a23'],
       ['1668-04-07', 'Fishers Island • Winthrop manor patent', '#885a23'],
-      ['1666-06-10', 'Shelter Island • Nicolls manorial confirmation', '#885a23'],
+      ['1666-06-10', 'Shelter Island • Nicolls manorial confirmation', '#b32932'],
       ['1673-08-29', 'Shelter Island • Dutch restoration patent', '#885a23'],
       ['1641-10-23', 'Mayhew’s proprietary claim to Nantucket', '#885a23'],
       ['1641-11-02', 'Forrett enlargement • Martin’s Vineyard and Elizabeth Islands', '#885a23'],
