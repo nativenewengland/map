@@ -30,8 +30,9 @@
   const sakonnet = 'https://preservation.ri.gov/sites/g/files/xkgbur406/files/pdfs_zips_downloads/survey_pdfs/little_compton.pdf';
   const province = 'https://www.colonialsociety.org/node/350';
   const records = window.authorityRecords;
-  function add(region, from, until, status, name, geometry, detail, url) {
+  function add(region, from, until, status, name, geometry, detail, url, options) {
     const record = {region, from, until, status, name, detail, url};
+    if (options) Object.assign(record, options);
     if (geometry) record[Array.isArray(geometry[0]) ? 'ring' : 'point'] = geometry;
     records.push(record);
   }
@@ -131,10 +132,46 @@
     'https://archontology.org/nations/us/new_haven/01_polity.php');
   add(ct,'1638-12-04',null,'indigenous','Quinnipiac retained land and use rights',[2437,5890],
     'Momauguin and his council negotiated with Eaton and Davenport on November 24 Old Style. They retained a planting place and conditional hunting and fishing rights. The point marks the east side of the harbor. The historical shoreline and reserved parcel are incompletely registered.',quinnipiac);
-  for (const [name,from,point] of [['Milford at Wepawaug','1639',[2070,5925]],['Stratford at Cupheag','1639',[1943,5950]],['Branford at Totoket','1644',[2572,5876]]]) {
-    add(ct,from,null,'english',name + ' town settlement',point,
-      'The Connecticut town register records this English settlement. The map marks its locality. Town boundaries and Indigenous reserved land changed through separate local grants and agreements.',towns);
-  }
+  add(ct,'1639','1641','english','Milford at Wepawaug town settlement',[2151,6044],
+    'The planters met on November 20 Old Style and authorized the division of land. The marker locates their settlement at the head of the harbor. Milford Land Records I, opening town orders.',
+    'https://milfordct.us/1053/Historic-Land-Records', {timelineEvent: true});
+  add(ct,'1641','1646','english','Milford • meetinghouse and mill at the Wepawaug',
+    [[2148,6040],[2152,6037],[2155,6039],[2154,6044],[2151,6046],[2148,6044]],
+    'The early meetinghouse and Fowler’s mill locate the inhabited reach of the Wepawaug above the harbor. The short outline approximates these town sites. The surviving reconstruction of the larger enclosure and sixty-six house lots dates to 1646. The city’s Downtown Plan, pp. 10–11, places the 1641 meetinghouse at the site of the First Church.',
+    'https://www.milfordct.us/DocumentCenter/View/582/Milford-Downtown-Plan-PDF#page=11');
+  const oldGreenwich = [1245,6478];
+  const grimesBook = 'https://ldsgenealogy.com/CT/books/Ye-historie-of-ye-town-of-Greenwich-county-of-Fairfield-and-State-of-Connecticut-with-genealogical-notes-on-the-Adams-part-4.htm';
+  add(ct,'1640-07-28',null,'claim','Asamuck and Patomuck • Old Greenwich purchase',oldGreenwich,
+    'Amogerone and other Munsee-speaking grantors conveyed interests between two streams to Robert Feake and Daniel Patrick. Monakewego, now Greenwich Point, was Elizabeth Feake’s particular purchase. The price was twenty-five coats, partially paid at the signing on July 18 Old Style. The point locates the eastern side of Greenwich Cove. The instrument and the settlers’ later submission to Dutch protection concern distinct rights.',
+    'https://greenwichhistory.org/founders-day/');
+  add(ct,'1645','1650','dutch','Greenwich • Feake homestead under Dutch protection',oldGreenwich,
+    'Tree-ring analysis dates the oldest part of the house near the entrance to Greenwich Point to about 1645. Elizabeth Feake and Daniel Patrick had accepted Dutch protection in 1642. The location marks the house vicinity. The 1650 Hartford boundary agreement and the later transfer to Stamford have distinct dates.',
+    'https://www.greenwichpoint.org/feakferris-house', {timelineEvent: true});
+  const grimesShore = [[1240,6468],[1245,6469],[1247,6472],[1245,6476],[1241,6475],[1241,6472]];
+  add(ct,'1670-07-28',null,'claim','Greenwich • William Grimes’s gift at Shorelands',[1243,6472],
+    'Grimes signed his gift on July 18 Old Style, effective at his death. Joseph Mead, John Renolds and Eliphalet Jones were to settle inhabitants. Mead identifies the tract as thirty-one acres on Greenwich Cove. In 1691 Jones described its assignment for the minister’s support and for teaching children when the town lacked a minister. Mead, pp. 36–37.',
+    grimesBook);
+  add(ct,'1670',null,'english','Greenwich • meetinghouse district on the cove',grimesShore,
+    'Greenwich built its first church near the cove on what became Shorelands. The outline locates the occupied portion of the Grimes tract on the east side of the inlet. The parcel extended beyond the church. The shore is generalized and the house lots are too small to distinguish individually. A second meetinghouse opened inland in 1694.',
+    'https://ldsgenealogy.com/CT/books/Greenwich-old-new-a-history-part-2.htm');
+  add(ct,'1672',null,'claim','Horseneck • first division among twenty-seven proprietors',[1135,6462],
+    'The town had examined Horseneck in 1669. In 1672 its proprietors began drawing lots in present central Greenwich. The point locates the vicinity west of the Mianus. The published town orders distinguish this from a 1675 survey commission for land south of the Westchester Path.',
+    'https://greenwichhistory.org/greenwich-historic-communities/');
+  add(ct,'1686',null,'claim','Mianus–Byram conveyance and Mead Point planting reservation',[1181,6488],
+    'Four Indigenous proprietors conveyed an interest to seven Greenwich proprietors between the Mianus and Byram, inland to the New York line. They received thirty acres of fenced planting ground near present Indian Field Road. The locality marks the Mead Point vicinity. The boundary of the reserved field has not been registered. Greenwich Historical Society, Putnam scrapbook, copy of the 1686 instrument.',
+    'https://greenwichhistory.org/serious-business-of-yesteryear/');
+  add(ct,'1639',null,'english','Stratford at Cupheag town settlement',
+    [[2017,6133],[2023,6132],[2025,6139],[2028,6147],[2025,6150],[2021,6147],[2019,6141]],
+    'At Sandy Hollow on the west bank of the Housatonic, settlers built near the tidal inlet later called Mac’s Harbor. Home lots followed Front and Main streets north toward Watch House Hill. The outline follows that short occupied reach using the river mouth and the shore opposite Nells Island. The inlet has silted in. Its former edge and individual two-acre lots are approximate. Cupheag was already an Indigenous settlement.',
+    'https://www.towngreens.com/datacenter/historical/academy-hill-common');
+  add(ct,'1641',null,'english','Rippowam / Stamford • Mill River and meetinghouse settlement',
+    [[1267,6431],[1275,6428],[1279,6430],[1279,6435],[1271,6437],[1267,6435]],
+    'The settlers occupied high ground above the harbor in 1641. The first mill on the Rippowam and the meetinghouse near the later Main and Atlantic streets locate the village center. The outline approximates that short corridor. The 1640 agreement retained planting ground for Ponus and others. Later negotiations and Stamford’s transfer from New Haven to Connecticut concerned a wider area.',
+    'https://www.stamfordhistory.org/m_sabbath.htm');
+  add(ct,'1644-06-28',null,'english','Branford at Totoket town settlement',
+    [[2574,5934],[2582,5932],[2586,5935],[2584,5940],[2580,5941],[2574,5939]],
+    'The first town-book entry, June 18 Old Style, distinguishes the settled place from four meadow divisions. The mapped village follows the old path near present South Main Street and the first meetinghouse at the burying ground above the tidal river. Its edges are approximate. The settlers used primarily the west side of the river, and Indigenous residents continued to use the east. The later meetinghouse on the Green dates to 1701.',
+    'https://upload.wikimedia.org/wikipedia/commons/c/c4/A_history_of_the_First_Church_and_Society_of_Branford%2C_Connecticut%2C_1644-1919_%28IA_historyoffirstch00simo%29.pdf#page=26');
   // Retain the beach-road alignment and locate the core west of Ash Creek.
   // The artwork omits the five original streets, so the corners are approximate.
   add(ct,'1639',null,'english','Fairfield • four-square town core',
@@ -215,6 +252,20 @@
     'The Rhode Island Assembly incorporated Westerly on May 14 Old Style. The outline retains the documented east-bank village core. The town’s claimed jurisdiction also included country later divided into Charlestown, Richmond and Hopkinton. Its larger seventeenth-century limits and the competing Connecticut claim remain distinct.',
     'https://preservation.ri.gov/sites/g/files/xkgbur406/files/pdfs_zips_downloads/survey_pdfs/westerly.pdf');
   const greenwichSurvey = 'https://preservation.ri.gov/sites/g/files/xkgbur406/files/pdfs_zips_downloads/survey_pdfs/east_greenwich.pdf';
+  const clarkeSurvey = 'https://preservation.ri.gov/sites/g/files/xkgbur406/files/pdfs_zips_downloads/national_pdfs/richmond/rich_lewiston-avenue-106_samuel-clarke-farm.pdf#page=17';
+  const clarkeFarm = [4638,5528];
+  add(ri,'1661',null,'claim','Wuttiashtant • Wayunckeke to Pamechipsk',[4826,4510],
+    'Providence proprietors Thomas Olney Sr., John Brown and Roger Williams acquired an interest from Nipmuc sachem Wuttiashtant between Wionkhiege and Wolf Hill. The town appointed viewers to consider a settlement. The point represents the vicinity of the two hills. The surveyors’ charge supplies no perimeter. Smithfield Comprehensive Plan, historical resources.',
+    'https://planning.ri.gov/sites/g/files/xkgbur826/files/documents/comp/2017/Smithfield-comp-plan-9-29-R-2017.pdf#page=226');
+  add(ri,'1663-07-13',null,'claim','William Hawkins • Wayunkeake at Reaper Brook',[4826,4556],
+    'On July 3 Old Style Providence granted Hawkins fifty acres near present Greenville Avenue on both sides of the brook. He was to build, cut hay and live there for three years. Early sale or removal required the town’s consent. The point locates the brook near the Smithfield–Johnston line. Neither the house nor the parcel corners have been located.',
+    'https://preservation.ri.gov/sites/g/files/xkgbur406/files/pdfs_zips_downloads/survey_pdfs/smithfield.pdf#page=50');
+  add(ri,'1662',null,'claim','Wannumachon • Stanton and Gardiner purchase',clarkeFarm,
+    'Narragansett sachem Wannumachon conveyed an interest to Robert Stanton and George Gardiner in a neck described as one mile wide and five miles long, between the Beaver and Usquepaug rivers, south to the Pawcatuck. The point locates the southern part of the neck. Its northern limit is unregistered. Brayton, pp. 101–109, cited in the Samuel Clarke Farm nomination, section 8.',clarkeSurvey);
+  add(ri,'1692',null,'claim','Westerly • Joseph Clarke’s overlapping town grant',clarkeFarm,
+    'Westerly granted Joseph Clarke two hundred acres east of Beaver River and north of the Pawcatuck, overlapping the earlier purchase. He requested a survey. The point identifies the farm vicinity. The present forty-acre registered historic property covers only part of the grant. Westerly Town Records and Land Evidence I, p. 138.',clarkeSurvey);
+  add(ri,'1694',null,'claim','Joseph Clarke • purchase from the Stanton and Gardiner heirs',clarkeFarm,
+    'To secure his title under the overlapping town grant Clarke purchased the same two hundred acres from the earlier purchasers’ heirs. His subsequent deed to Samuel recited long-standing occupation and improvements. Westerly Land Evidence I, p. 138 and II, p. 100.',clarkeSurvey);
   add(ri,'1677-11-10',null,'claim','East Greenwich • 5,000-acre township grant',[4934,5031],
     'The October 31 Old Style charter allotted 500 acres near the sea for house lots and 4,500 acres for farms. The earliest plat is missing and the later 1716 survey incorporates boundary changes. The point identifies the Greenwich Cove locality.',greenwichSurvey);
   add(ri,'1678',null,'english','East Greenwich • Greenwich Cove house-lot district',
@@ -529,9 +580,31 @@
   add(ply,'1668-06-11',null,'deed-extent','Taunton North Purchase',tauntonNorth,
     'Plymouth Colony agents conveyed this tract on June 1 Old Style, as dated in Chaffin’s deed transcription. Clark’s 1859 reconstruction follows Bridgewater’s western bound, turns at Cobbler’s Corner around the older Taunton tract, and meets the Rehoboth and Attleborough lines. The northern edge follows Clark’s later reconstruction of the Massachusetts line, disputed into the eighteenth century. The separately excepted Bundy and Briggs grants are unlocated within this outline. Punkapoag people also asserted a claim to part of the tract.',
     'https://upload.wikimedia.org/wikipedia/commons/f/f8/A_history_of_the_town_of_Norton%2C_Bristol_County%2C_Massachusetts%2C_from_1669-1859%3B_%28IA_historyoftownofn00clar_0%29.pdf#page=38');
-  add(ply,'1694',null,'english','Tiverton township in the Province of Massachusetts Bay',[5383,5159],
-    'The town emerged from land that Plymouth had conveyed in the Pocasset Purchase. Tiverton’s municipal history dates incorporation under the province to 1694. This point locates the town.',
+  const pocassetLots = [[5383,5089],[5390,5091],[5389,5103],[5385,5113],[5387,5120],
+    [5395,5125],[5408,5129],[5410,5134],[5405,5133],[5391,5129],[5381,5123],
+    [5376,5117],[5376,5112],[5379,5104],[5381,5098]];
+  const pocassetBook = 'https://ldsgenealogy.com/RI/books/History-of-Newport-County-Rhode-Island-From-the-year-1638-to-the-year-1887-including-the-settlement-of-its-towns-and-their-subsequent-progress-part-84.htm';
+  const tivertonSurvey = 'https://preservation.ri.gov/sites/g/files/xkgbur406/files/pdfs_zips_downloads/survey_pdfs/tiverton.pdf#page=21';
+  for (const [grantee, acres] of [['Roger Goulding',100],['David Lake',60],['Thomas Lake',40]]) {
+    add(ply,'1676-11-11',null,'claim',grantee + ' • Plymouth award east of Nonquit Pond',[5444,5348],
+      'On November 1 Old Style Plymouth awarded ' + grantee + ' land for service in the war. The Rhode Island survey gives his share as ' + acres + ' acres, north of the Sakonnet boundary and east of Nonquit Pond. The later Pocasset deed excepted Goulding’s hundred acres and the Lakes’ combined hundred. The point identifies the vicinity of the awards. Individual bounds are unresolved.',
+      'https://www.sailsinc.org/durfee/phillips1-10.pdf#page=9', {authority:'Plymouth General Court', grantee, acreage:acres});
+  }
+  add(ply,'1681-05-01','1694','english','Pocasset • ferry and shore house lots',pocassetLots,
+    'The proprietors recorded thirty house lots on April 21 Old Style. The first, allotted to Gideon Freeborn, measured eight by eighty rods. The outline approximates the waterfront district between the north ferry and Sin-and-Flesh Brook at the head of Nannaquaket Pond. The road, beaches, ferry and ministry lots had distinct uses. Nannaquaket Neck was excluded. The lots formed the center of the provisional government in Pocasset Wampanoag country. See the lot book transcribed on pp. 892–893 and the 1715 copy in Rhode Island Historical Society MSS 219, folder 6.',
+    pocassetBook);
+  add(ply,'1694',null,'english','Tiverton township in the Province of Massachusetts Bay',pocassetLots,
+    'The province incorporated the earlier Pocasset settlement as Tiverton. Twenty-seven official residents were recorded. The outline retains the shore house-lot district. The municipality extended inland and into present Fall River, and the northern and eastern bounds remained disputed.',
     'https://www.tiverton.ri.gov/242/History');
+  add(ply,'1695-01-25',null,'claim','Pocasset • Puncatest–Dartmouth division',null,
+    'On July 25, 1694 Old Style the purchasers ordered thirty shares surveyed between Puncatest and Dartmouth. After the December survey, seventeen proprietors drew lots on January 15 Old Style. Nathaniel Thomas drew five and Lydia Gray drew lot three. Common ways were reserved. The tract is identified regionally. The book gives lot numbers without corners that can be located on this sheet. Newport County history, p. 896.',
+    pocassetBook);
+  add(ply,'1696-06',null,'claim','Pocasset • second division toward South Watuppa Pond',[5500,4985],
+    'The proprietors subdivided land between the Eight Rod Way and South Watuppa Pond, extending from the Quequechan River to the Puncatest outlots. The June division is dated to the month in the Rhode Island survey, p. 7. The unbuilt stretches of the road and the outlot boundary prevent a closed outline.',
+    tivertonSurvey);
+  add(ply,'1700',null,'claim','Pocasset • fifty-acre allotments south of Stafford Pond',[5485,5111],
+    'The proprietors allotted the remaining undivided land in fifty-acre parcels south of Stafford Pond. The state survey identifies this as the sixth division. The surviving locality description does not locate individual lot corners. Rhode Island survey, p. 7.',
+    tivertonSurvey);
   add(ply,'1670-06-17',null,'english','Plymouth and Sandwich boundary agreement',[6781,4823],
     'The town chronology records that the bounds with Sandwich were established on June 7 Old Style. This marker locates Sandwich. The actual boundary requires the surviving court entry or survey.',
     'https://plymouthcolony.net/magenweb/plymouthcounty/cdates.html');

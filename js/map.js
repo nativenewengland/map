@@ -3122,6 +3122,7 @@ const townSources = {
 };
 const townNotes = {
   "Boston": "Early settlement at Shawmut is listed in 1625. Boston was established as a town in 1630.",
+  "Woburn": "Planning meetings took place at Charlestown in 1640. In 1641 the proprietors laid out house lots north of Horn Pond. Incorporation followed in 1642.",
   "Windsor": "A Plymouth Colony trading post was established in 1633. English settlement expanded in 1634 and 1635.",
   "Sandwich": "The organized settlement dates to 1637. The state town table lists earlier settlement in 1630.",
   "Rehoboth / Seekonk": "The original Rehoboth settlement at Seekonk is shown at the approximate location of the 1643 Ring of the Green in present-day Rumford."
@@ -3150,7 +3151,7 @@ const earlyTowns = [
   ["Marshfield","1632",[0.96675,97.77832],"MA"],
   ["Hingham","1633",[19.6,80],"MA"],
   ["Ipswich","1633",[53.07,90.62],"MA"],
-  ["Windsor","1633",[-16,-49],"CT"],
+  ["Windsor","1633",[-16.00358,-51.94336],"CT"],
   ["Braintree","1634",[16,71],"MA"],
   ["Essex","1634",[51.6,95.6],"MA"],
   ["Wethersfield","1634",[-31.27855,-54.97559],"CT"],
@@ -3165,13 +3166,13 @@ const earlyTowns = [
   ["Rehoboth / Seekonk","1643",[-22.22809,45.17578],"RS"],
   ["Springfield","1636",[4.43404,-49.70215],"MA"],
   ["Hartford","1636",[-23.6445,-54.0088],"CT"],
-  ["Providence","1636",[-23,38],"RI"],
+  ["Providence","1636",[-23.72501,41.52832],"RI"],
   ["Billerica","1637",[43,48],"MA"],
   ["Sandwich","1637",[-31.12820,118.21289],"SA"],
   ["Sudbury","1638",[33,39],"MA"],
-  ["Taunton","1638",[-17.83,70.8],"MA"],
+  ["Taunton","1638",[-16.38339,65.74219],"MA"],
   ["Tewksbury","1637",[48,52],"MA"],
-  ["Woburn","1640",[38,59],"WO"],
+  ["Woburn","1641-02",[38.92523,60.68848],"WO"],
   ["Exeter","1638",[70,86],"EX"],
   ["Flatlands","1636",[-78.4,-151],"FL"],
 ];
@@ -3180,7 +3181,7 @@ for (const [name, from, point, sourceKey] of earlyTowns) {
     name, from, point,
     country: sourceKey === 'NY' || sourceKey === 'FL' ? 'dutch' : 'english',
     detail: (townNotes[name] || 'Colonial settlement recorded in ' + from + '.') +
-      ' The marker uses year-level dating and an approximate position on this map.',
+      ' The marker shows an approximate position on this map.',
     source: townSources[sourceKey],
   });
 }
@@ -3195,7 +3196,20 @@ for (const [town, state, year, point, event, source = state, country = 'english'
 
 // Hastings and Rye were distinct villages before Connecticut united them.
 const ryeHistory = 'https://www.ryehistory.org/brief-history';
+const middleboroughHistory = 'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/mid.pdf#page=6';
 colonialSites.push(
+  {name:'Middleborough, MA', from:'1661', until:'1679', point:[-15.96133,79.93652],
+    country:'english', source:middleboroughHistory,
+    detail:'By about 1661 a settlement stood at Burying Hill east of the Nemasket. Families withdrew in 1675. The 1677 return is dated to the rebuilding vote. The exact locations of the first returning households are unknown.'},
+  {name:'Middleborough, MA', from:'1679', point:[-15.58071,81.43066],
+    country:'english', source:middleboroughHistory,
+    detail:'By about 1679 the rebuilt village had a center at the Green, east of the earlier Burying Hill settlement.'},
+  {name:'Southampton, NY', from:'1640-06', until:'1648', point:[-75.71563,-32.47559],
+    country:'english', source:'https://www.southamptontownny.gov/ArchiveCenter/ViewFile/Item/722#page=21',
+    detail:'The first village stood at the head of Old Town Pond. The town dates settlement here to June 1640.'},
+  {name:'Southampton, NY', from:'1648', point:[-75.60680,-35.02441],
+    country:'english', source:'https://www.southamptonhistory.org/post/if-these-walls-could-talk',
+    detail:'In 1648 the settlers moved west from Old Town Pond and laid out forty home lots along Main Street.'},
   {name:'Hastings (Manursing Island), NY', from:'1660', point:[-73.55330,-133.06641],
     country:'english', source:ryeHistory,
     detail:'The island village was abandoned in 1665. Its fade starts at the Connecticut court’s documented May merger. The day the last household departed is unknown.'},

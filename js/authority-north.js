@@ -183,10 +183,14 @@
 
   // These narrow village footprints use the river bends and meadow margins.
   // The original streets and lot stakes are below the artwork's resolution.
+  const hadleyWestStreet = [[2943,3429],[2953,3426],[2965,3431],[2968,3445],[2965,3459],[2956,3459],[2949,3449]];
+  add(bay,'1659','1663','Hadley • first settlement on West Street','english',
+    'The first households settled along a mile-long street in the bend of the Connecticut in 1659. The town’s preservation plan identifies the original residential layout on both sides of the street. The outline follows that corridor as reconstructed from the later home-lot plan. It excludes the common meadows, the west-bank settlement and the wider deed tract. The founding year does not date the occupation of each lot.',
+    'https://www.hadleyma.org/sites/g/files/vyhlif651/f/uploads/hadleymasterplan_0.pdf#page=63',hadleyWestStreet);
   add(bay,'1663',null,'Hadley • West Street home-lot district','english',
-    'Hadley’s 1663 village plan records forty-seven home lots on both sides of a single broad street in the Connecticut River bend. English settlement began by 1659 and the town was incorporated in 1661. The red outline dates to the documented layout and approximates the West Street core. It excludes the much larger deed tract and the west-bank settlement.',
+    'Hadley’s 1663 village plan records forty-seven home lots on both sides of a single broad street in the Connecticut River bend. English settlement began here by 1659 and the town was incorporated in 1661. The outline follows the street shared by the recorded lots. The larger deed tract and the west-bank settlement have separate entries.',
     'https://upload.wikimedia.org/wikipedia/commons/2/29/Celebration_of_the_two_hundredth_anniversary_of_the_settlement_of_Hadley%2C_Massachusetts%2C_at_Hadley%2C_June_8%2C_1859%3B_including_the_address_%28IA_celebrationoftwo00hadl%29.pdf',
-    [[2943,3429],[2953,3426],[2965,3431],[2968,3445],[2965,3459],[2956,3459],[2949,3449]]);
+    hadleyWestStreet);
   const hatfieldLots = [[2960,3328],[2970,3327],[2974,3341],
     [2972,3358],[2964,3365],[2956,3359],[2957,3343]];
   const hatfieldSurvey = 'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/htf.pdf';

@@ -115,6 +115,21 @@ async function main() {
     }
 
     const territorialChanges = [
+      ['1664-06-01', 'Gravesande • district along the Strom Kill', '#c15c0a'],
+      ['1670-07-11', 'Gravesend • Lovelace confirmation at the Strom Kill', '#b32932'],
+      ['1673-08-21', 'Gravesande • restored Dutch town district', '#c15c0a'],
+      ['1674-11-10', 'Gravesend • mainland district returned to New York', '#b32932'],
+      ['1624-01-01', 'West India Company settlers on Nutten Island', '#c15c0a'],
+      ['1639-01-01', 'Noten Eylandt • Dutch mill and farm island', '#c15c0a'],
+      ['1648-04-27', 'Vlissingen • Dutch town jurisdiction from the Sound to the hills', '#c15c0a'],
+      ['1661-09-05', 'Bergen • Dutch court district on the west bank', '#c15c0a'],
+      ['1673-11-14', 'New Orange • Out District on Manhattan', '#c15c0a'],
+      ['1639-01-01', 'Stratford at Cupheag town settlement', '#b32932'],
+      ['1641-01-01', 'Rippowam / Stamford • Mill River and meetinghouse settlement', '#b32932'],
+      ['1644-06-28', 'Branford at Totoket town settlement', '#b32932'],
+      ['1659-01-01', 'Hadley • first settlement on West Street', '#b32932'],
+      ['1681-05-01', 'Pocasset • ferry and shore house lots', '#b32932'],
+      ['1694-01-01', 'Tiverton township in the Province of Massachusetts Bay', '#b32932'],
       ['1651-04-13', 'Aquidneck • Coddington’s commission and the island towns', '#b32932'],
       ['1653-05-27', 'Aquidneck • island assembly challenges Coddington', '#b32932'],
       ['1674-05-24', 'East Hampton • Connecticut county court', '#b32932'],
@@ -195,7 +210,7 @@ async function main() {
       ['1682-07-17', 'Taunton • Assonet Neck annexation', '#b32932'],
     ];
     for (const [day, name, color] of territorialChanges) {
-      if (color !== '#b32932') {
+      if (color !== '#b32932' && color !== '#c15c0a') {
         await page.locator('#map-date').fill(day);
         assert.deepEqual(await page.evaluate(name => {
           const record = window.authorityRecords.find(item => item.name === name);
@@ -213,6 +228,47 @@ async function main() {
           .find(layer => layer._data?.name === name)?.options.fillColor ?? null, name);
         assert.equal(actual, expected, name + ' on ' + selectedDay);
       }
+    }
+
+    for (const [day, name] of [
+      ['1663-11-01', 'Vlissingen • Dutch town jurisdiction from the Sound to the hills'],
+      ['1664-09-08', 'Bergen • Dutch court district on the west bank'],
+      ['1664-09-08', 'Gravesande • district along the Strom Kill'],
+      ['1674-11-10', 'Gravesande • restored Dutch town district'],
+      ['1674-11-10', 'New Orange • Out District on Manhattan'],
+      ['1625-01-01', 'West India Company settlers on Nutten Island'],
+      ['1664-09-08', 'Noten Eylandt • Dutch mill and farm island'],
+    ]) {
+      await page.locator('#map-date').fill(day);
+      assert.equal(await page.evaluate(name => territoryMarkersLayer.getLayers()
+        .some(layer => layer._data?.name === name), name), false, name);
+    }
+
+    // Test the visible village marker against its own dated territory. Two
+    // Southampton dates exercise the move away from Old Town Pond.
+    for (const [date, village, district] of [
+      ['1640-06-30', 'Southampton, NY', 'Southampton • Old Town Pond settlement'],
+      ['1648-12-31', 'Southampton, NY', 'Southampton • Main Street home lots'],
+      ['1644-06-28', 'Branford, CT', 'Branford at Totoket town settlement'],
+      ['1659-12-31', 'Hadley, MA', 'Hadley • first settlement on West Street'],
+      ['1681-05-01', 'Tiverton, RI', 'Pocasset • ferry and shore house lots'],
+      ['1641-12-31', 'Woburn', 'Charlestown Village • Woburn meetinghouse and house lots'],
+    ]) {
+      await page.locator('#map-date').fill(date);
+      const result = await page.evaluate(([village, district]) => {
+        const markers = Settlements.getLayers().filter(layer => layer.options.title === village);
+        const area = territoryMarkersLayer.getLayers().find(layer => layer._data?.name === district);
+        if (markers.length !== 1 || !area || !map.hasLayer(area)) return false;
+        const {x, y} = map.project(markers[0].getLatLng(), 5);
+        const ring = area.getLatLngs()[0].map(point => map.project(point, 5));
+        let inside = false;
+        for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+          const a = ring[i], b = ring[j];
+          if ((a.y > y) !== (b.y > y) && x < (b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x) inside = !inside;
+        }
+        return inside && area.options.fillColor === '#b32932';
+      }, [village, district]);
+      assert.equal(result, true, village + ' inside ' + district + ' on ' + date);
     }
 
     // Follow one piece of the Herring River district forward and back across
