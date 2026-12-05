@@ -79,12 +79,32 @@ const pagganckShore = [[421,7229],[428,7225],[432,7226],[435,7229],[435,7234],
   h('1626-11-05','1664-09-08','Manhattes agreement and continuing Lenape interests','claim','On 5 November 1626 Schaghen reported receiving news of a purchase. The shore locates the island named in his letter. It omits the signers, terms and limits of actual settlement. Lenape interpretations emphasize shared use.','https://nysl.nysed.gov/newnetherland/schaghentrans',manhattan);
   h('1664-09-08',null,'Lenape land interests under English rule','unresolved','The European transfer records specify changes in provincial authority. They supply no reconstruction of Lenape tenure on particular Manhattan parcels, or of continuing access around the harbor.',lenape);
   h('1630','1661','Staten Island • patroon grants and failed settlements','claim','The West India Company granted land to Pauw. Several subsequent attempts at settlement were destroyed amid conflict with local communities. No continuous administration across the island follows from the grant.',staten);
-  h('1661','1664-09-08','Oude Dorp on Staten Island','dutch','Stuyvesant authorized a fortified village near the northern part of South Beach. Twelve to fourteen families lived there by 1664. The point locates the eastern shore vicinity.',staten,[294,7445]);
-  h('1664-09-08','1673-08-09','Oude Dorp under English government','english','The existing fortified village passed to English provincial government. The 1670 conveyance concerned land title. The blockhouse location is approximate.',staten,[294,7445]);
+  h('1630-08-10',null,'Staten Island • recorded conveyance to Michiel Pauw','claim',
+    'The Dutch register records Krahorat, Tamekap, Tetemakwemama, Wieromies, Siearewach, Sackwewew, Wissipoock and Saheinsios conveying an interest for merchandise to Michiel Pauw. The ring follows the visible island on the artwork. Subsequent patroonships and continuing Lenape interests had distinct histories. NYSA A1880, GG:6.',
+    archive+'patent-michael-pauw-staten-island',statenIslandGrantRing);
+  const oudeDorpLots = [[304,7454],[313,7456],[310,7464],[304,7472],[297,7468],[298,7462]];
+  const oldTownPlan = 'https://s-media.nyc.gov/agencies/lpc/arch_reports/1613.pdf#page=83';
+  h('1661-08-22',null,'Staten Island • Billou and other immigrants petition for land','claim',
+    'Pierre Billou and other newly arrived immigrants petitioned the Dutch council for land. The point marks the eventual Old Town settlement near northern South Beach. The petition preceded the occupied village and gives no lot perimeter. NYSA A1809, 9:735.',
+    archive+'petition-several-recently-arrived-immigrants-land-staten-island',[304,7463]);
+  h('1662','1664-09-08','Oude Dorp on Staten Island','dutch',
+    'Stuyvesant reported in April 1664 that twelve to fourteen Dutch and French households had settled here about two years earlier. McMillen’s lot reconstruction, archaeological report figure 3.11, places them along Old Town Road near Old Town Creek and the northern end of South Beach. The outline generalizes that shore-side village cluster. The blockhouse and individual farms are below the resolution of the artwork.',
+    oldTownPlan,oudeDorpLots);
+  h('1664-09-08','1673-08-09','Oude Dorp under English government','english',
+    'The existing village passed to English provincial government. The outline retains the documented Old Town locality, while the 1670 conveyance concerned broader island title.',
+    oldTownPlan,oudeDorpLots);
   h('1670',null,'Staten Island conveyance by several sachems','deed-extent','Thirteen sachems and representatives from several Lenape communities took part in the island conveyance. The polygon shows the portion of the island visible on this sheet. Its effects on continuing settlement and use require separate evidence.','https://www.nps.gov/pagr/learn/historyculture/upload/Paterson-Great-Falls-Historic-Resource-Study-2020-Final508-2.pdf',statenIslandGrantRing);
   h('1673-08-09','1673-08-13','Staten Island • provincial handover','unresolved','The English fort on Manhattan had fallen. A Dutch council minute dated August 13 records that the island’s deputies had already submitted. The day of their appearance is uncertain.',archive+'minute-submission-dutch-towns-long-island-and-staten-island',[294,7445]);
-  h('1673-08-13','1674-11-10','Staten Island • local Dutch magistracy','dutch','The Dutch council recorded the Staten Islanders’ submission by August 13 and ordered nominations for schout, secretary and schepens. Magistrates were appointed on August 25. The point marks the island settlement. The minute concerns the inhabitants and does not delimit their lands.',archive+'minute-submission-dutch-towns-long-island-and-staten-island',[294,7445]);
+  h('1673-08-13','1673-08-25','Staten Island • local Dutch magistracy','dutch',
+    'The council recorded the islanders’ submission by August 13 and called for nominations for local offices. The outline locates the occupied district of Old Town. The minute supplies no bounds for the island magistracy.',
+    archive+'minute-submission-dutch-towns-long-island-and-staten-island',oudeDorpLots);
+  h('1673-08-25','1674-11-10','Oude Dorp • restored Dutch administration','dutch',
+    'On August 25 the Dutch council appointed magistrates for Staten Island. The outline locates Old Town on the reconstructed house-lot plan. The officers represented island inhabitants outside this village as well. NYSA A1881, 23:32.',
+    archive+'order-towns-east-end-long-island-nominate-magistrates-appointment-magistrates-staten-island',oudeDorpLots);
   h('1674-11-10','1683-11-11','Staten Island • settlements under New York','english','English provincial government resumed. In 1679 Jasper Danckaerts visited both Old Town, where several houses stood empty, and New Dorp, then continued among individual plantations. His itinerary supports continued settlement with gaps between occupied places.','https://tile.loc.gov/storage-services/service/gdc/lhbtn/13556/13556.pdf',[294,7445]);
+  h('1674-11-10','1683-11-11','Oude Dorp • English administration restored','english',
+    'New York resumed provincial government. Jasper Danckaerts’s 1679 itinerary distinguishes Old Town, where some houses stood empty, from New Dorp. The outline retains the Old Town locality and ends when the county act established the broader Richmond jurisdiction.',
+    'https://tile.loc.gov/storage-services/service/gdc/lhbtn/13556/13556.pdf',oudeDorpLots);
   h('1683-11-11',null,'Richmond County • Staten Island','english','The November 1 Old Style county act assigned all Staten Island to Richmond County. The fill follows the visible mainland of the island, clipped at the southwest artwork edge. The act also names several small offshore islands whose individual positions are unresolved here. The 1670 conveyance by Lenape leaders remains a distinct event.',countyAct,statenIslandGrantRing);
   h('1600',null,'Hackensack and Tappan communities','indigenous','The Hackensack and lower Passaic valleys, and the corridor between Hackensack and Hudson, appear in seventeenth-century records. Leaders from several communities later joined in the Staten Island conveyance. Their separate territorial limits remain unresolved.','https://www.nps.gov/pagr/learn/historyculture/upload/Paterson-Great-Falls-Historic-Resource-Study-2020-Final508-2.pdf');
   h('1643','1646','Lenape communities and New Netherland during Kieft’s War','contested','Massacres at Pavonia and Corlear’s Hook and attacks on outlying farms disrupted colonial settlement throughout the lower estuary. The 1645 peace did not establish a single new boundary.','https://www.nps.gov/sapa/planyourvisit/new-netherland-the-dutch-commercial-colony.htm');
@@ -137,6 +157,11 @@ const pagganckShore = [[421,7229],[428,7225],[432,7226],[435,7229],[435,7234],
   h('1687-03-17',null,'New Harlem • Dongan confirmation of freeholders','english','Dongan confirmed the freeholders while expressly saving the city’s and other owners’ rights. His instrument is dated March 7, 1686 Old Style in James II’s third regnal year, March 17, 1687 Gregorian. The outline locates the inhabited village, a small part of the confirmed lands.','https://upload.wikimedia.org/wikipedia/commons/d/d9/New_Harlem_past_and_present%3B_the_story_of_an_amazing_civic_wrong%2C_now_at_last_to_be_righted_%28IA_newharlempast00pier%29.pdf#page=193',haarlemLots);
   h('1665-06-22','1673-08-09','City of New York • Manhattan Island','english','The 12 June Julian charter incorporated the residents of New York and New Harlem under one mayor, aldermen and sheriff. The shoreline encloses their municipal jurisdiction. Farming and settlement density varied across it.',nicollsCharter,manhattan);
   h('1673-08-09','1674-11-10','New Orange • lower town','dutch','Dutch troops captured the fort on 30 July Julian / 9 August Gregorian 1673. The previous urban core identifies where the new government sat.',restored,wallCore);
+  const greatBouwery = [[470,7141],[478,7127],[485,7119],[500,7123],[499,7133],
+    [503,7140],[497,7145],[488,7144],[481,7148]];
+  h('1651-03-12','1664-09-08','Great Bouwery • Stuyvesant’s working farms','dutch',
+    'The West India Company conveyed its working Bowery farms to Petrus Stuyvesant on March 12, 1651. The purchase included farm buildings, livestock and two enslaved people. The outline approximates the cultivated east-side corridor described in the Bowery Historic District nomination, from the old highway near Cooper Square toward the East River in the vicinity of present Fifth through Seventeenth streets. The estate grew through separate transactions. The outline gives the general farm locality, with individual property lines unresolved.',
+    'https://npgallery.nps.gov/GetAsset/299316bc-9174-4860-beb0-b14d2a6bd37e#page=74',greatBouwery);
   const manhattanOutDistrict = [[435,7130],[437,7115],[450,7092],[463,7057],[473,7052],
     [532,6941],[537,6932],[550,7058],[538,7070],[516,7091],[503,7111],[498,7125],
     [498,7133],[505,7140],[500,7150],[500,7158],[443,7162],[428,7164]];
@@ -156,6 +181,12 @@ const pagganckShore = [[421,7229],[428,7225],[432,7226],[435,7229],[435,7234],
   h('1673-08-28','1673-12-27','Haarlem • recorded oaths of allegiance','dutch','The surviving August 28 roll names those who took the oath at Haarlem. It establishes local allegiance months before Colve’s December letter. New York State Archives A1881, volume 23, folio 276.','https://upload.wikimedia.org/wikipedia/commons/c/cb/Calendar_of_historical_manuscripts_in_the_office_of_the_secretary_of_state%2C_Albany%2C_N.Y._%28IA_cu31924092229446%29.pdf#page=40',haarlemLots);
   const fordhamStreet = [[625,6833],[628,6834],[626,6841],[624,6846],[622,6847],[624,6841],[625,6838]];
   const threeFarms = [[632,6793],[638,6792],[643,6793],[643,6796],[637,6797],[632,6796]];
+  h('1645',null,'Saeghkil • Van der Donck’s original mill grant','claim',
+    'Van der Donck’s petition of May 26, 1653 recites his 1645 grant at the Saw Mill River and separately seeks protection of his lands at Paperinemin (Spuyten Duyvil). This record identifies the Yonkers river mouth geographically. The stream and original parcel corners cannot be identified reliably on the artwork. NYSA A1810, 11:80a.',
+    archive+'petition-adriaen-van-der-donck-concerning-land-granted-him-saeghkil-1645',[660,6580]);
+  h('1646',null,'Nepperhaem / Colen Donck • patroonship claim','claim',
+    'Adriaen van der Donck’s estate reached inland toward the Bronx River from the east bank of the Hudson. The 1666 English confirmation recites limits at Mackassin, Nepperhaem, Spuyten Duyvil and Paperinemen. The archaeological reconstruction and confirmed deed identify the region but differ in the precision of the north reach. The point identifies the lower estate locality near Kingsbridge. The missing tributary controls leave the full perimeter unresolved.',
+    'https://s-media.nyc.gov/agencies/lpc/arch_reports/54.pdf#page=53',[632,6822]);
   const fordhamMap = 'https://s-media.nyc.gov/agencies/lpc/arch_reports/43.pdf#page=18';
   h('1669-08-10','1671-11-23','Fordham • tenant village at the wading place','english','The contemporary Draught of Fordham and the Meadow shows tenant houses in a row on the east bank of the Harlem River near the wading place. On May 3 Old Style Lovelace gave Archer leave to settle sixteen families. The outline approximates the shoreward part of the village street, on the mainland opposite the eastern entrance of Spuyten Duyvil Creek. Law Papers I, p. 12; NYC archaeological report 43, figure 6.',fordhamMap,fordhamStreet);
   h('1671-11-23','1673-08-09','Fordham • village under Archer’s manor','english','Lovelace’s November 13 Old Style patent identifies an existing village and establishes Archer’s manor. The outline follows the inhabited street documented in the earlier survey. The patent claimed a much wider tract toward the Bronx River. New York Patents IV, pp. 83–85.','https://hpsbg.weebly.com/uploads/2/3/6/6/2366012/1848_history_of_county_-_bolton.pdf#page=359',fordhamStreet);
@@ -530,6 +561,16 @@ const pagganckShore = [[421,7229],[428,7225],[432,7226],[435,7229],[435,7234],
       url: 'https://s-media.nyc.gov/agencies/lpc/arch_reports/132.pdf',
     },
   };
+  const achterveltFarm = [[534,7300],[538,7298],[542,7299],[542,7302],[538,7304],[534,7303]];
+  li('1636-06-16',null,'Keskateuw • western flat conveyance to Hudde and Gerritsen','claim',
+    'Tenkirau and six fellow owners conveyed the western flat to Andries Hudde and Wolphert Gerritsen. Pennawys and Kakappetteno witnessed as district chiefs. The instrument names a tidal stream, a marsh and woods without surviving corners that close the tract. The point locates the western Flatlands vicinity. The register notes ratification on August 22, 1658. NYSA A1880, GG:14.',
+    archive+'patent-andries-hudde-and-wolphert-gerritsen-van-couwenhoven-tract-land-long-island',[538,7301]);
+  li('1638','1654','Achtervelt • Dutch farm at the western flat','dutch',
+    'The early inventory records a palisaded house, barn and hayrick. In 1639 Hudde released his interest in the buildings and garden to Gerritsen while retaining an interest in land and livestock. The small outline places the occupied farm precinct near the later Flatlands road junction. The city archaeological study discusses a possible homestead site near East 35th Street and Kings Highway. The larger tract and exact building footprint remain unresolved.',
+    'https://s-media.nyc.gov/agencies/lpc/arch_reports/260.pdf#page=12',achterveltFarm);
+  li('1652-11-22',null,'Gowanus to Mechwanienck • Van Werckhoven conveyance','claim',
+    'The notarized record documents Cornelis van Werckhoven’s payment to Seijseu and Mattano to settle an earlier Company purchase. It describes land from behind Paulus’s property at Gowanus over the hills to Mechwanienck, past Gravesend to the sea, and along the bay. The point locates the New Utrecht vicinity. The upland turning point and marked-tree line remain unresolved. Dutch correspondence, pp. 186–187.',
+    'https://www.newnetherlandinstitute.org/application/files/2116/8372/4466/42652574_Correspondence_1647-1653.pdf#page=219',[463,7346]);
   const ferryHouse = [[471,7199],[475,7198],[477,7200],[474,7202],[471,7201]];
   const bedfordCorners = [[534,7238],[539,7236],[543,7237],[542,7241],[538,7243],[535,7241]];
   const bedfordSurvey = 'https://s-media.nyc.gov/agencies/lpc/arch_reports/137.pdf#page=25';

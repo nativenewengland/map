@@ -115,6 +115,13 @@ async function main() {
     }
 
     const territorialChanges = [
+      ['1638-01-01', 'Achtervelt • Dutch farm at the western flat', '#c15c0a'],
+      ['1651-03-12', 'Great Bouwery • Stuyvesant’s working farms', '#c15c0a'],
+      ['1662-01-01', 'Oude Dorp on Staten Island', '#c15c0a'],
+      ['1664-09-08', 'Oude Dorp under English government', '#b32932'],
+      ['1673-08-13', 'Staten Island • local Dutch magistracy', '#c15c0a'],
+      ['1673-08-25', 'Oude Dorp • restored Dutch administration', '#c15c0a'],
+      ['1674-11-10', 'Oude Dorp • English administration restored', '#b32932'],
       ['1664-06-01', 'Gravesande • district along the Strom Kill', '#c15c0a'],
       ['1670-07-11', 'Gravesend • Lovelace confirmation at the Strom Kill', '#b32932'],
       ['1673-08-21', 'Gravesande • restored Dutch town district', '#c15c0a'],
