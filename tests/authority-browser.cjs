@@ -116,6 +116,7 @@ async function main() {
 
     const territorialChanges = [
       ['1638-01-01', 'Achtervelt • Dutch farm at the western flat', '#c15c0a'],
+      ['1643-06-14', 'Vredendael • La Montagne’s farm under lease', '#c15c0a'],
       ['1651-03-12', 'Great Bouwery • Stuyvesant’s working farms', '#c15c0a'],
       ['1662-01-01', 'Oude Dorp on Staten Island', '#c15c0a'],
       ['1664-09-08', 'Oude Dorp under English government', '#b32932'],
@@ -238,6 +239,7 @@ async function main() {
     }
 
     for (const [day, name] of [
+      ['1646-06-14', 'Vredendael • La Montagne’s farm under lease'],
       ['1663-11-01', 'Vlissingen • Dutch town jurisdiction from the Sound to the hills'],
       ['1664-09-08', 'Bergen • Dutch court district on the west bank'],
       ['1664-09-08', 'Gravesande • district along the Strom Kill'],

@@ -1,19 +1,19 @@
 # Village markers and territorial evidence, 1620–1700
 
-The village-marker review brought the map to 983 dated authority records beginning in this period, up from 852 in the review baseline. The Dutch-boundary passes brought it to 1,011. A record can describe a grant, reservation, settlement, change of government or successive phase of the same tract. The map draws occupied districts and jurisdiction according to the existing layer rules. Other events appear in the dated timeline. [Starting inventory and source checklist](grants-inventory.md) · [Dutch additions and sources](authority-west.md#dutch-boundary-review)
+The village-marker review brought the map to 983 dated authority records beginning in this period, up from 852 in the review baseline. The current inventory contains 1,017 records. A record can describe a grant, reservation, settlement, change of government or successive phase of the same tract. The map draws occupied districts and jurisdiction according to the existing layer rules. Other events appear in the dated timeline. [Starting inventory and source checklist](grants-inventory.md) · [Dutch additions and sources](authority-west.md#dutch-boundary-review)
 
 | Region | Polygon records | Point records | Inventory only |
 |---|---:|---:|---:|
-| Hudson Valley and Manhattan | 71 | 53 | 26 |
-| Long Island | 138 | 95 | 12 |
-| Connecticut and the Sound | 53 | 32 | 9 |
-| Rhode Island and Narragansett Bay | 59 | 16 | 17 |
+| Hudson Valley and Manhattan | 72 | 54 | 29 |
+| Long Island | 139 | 96 | 11 |
+| Connecticut and the Sound | 56 | 32 | 6 |
+| Rhode Island and Narragansett Bay | 62 | 18 | 12 |
 | Plymouth and Wampanoag country | 105 | 68 | 6 |
 | Massachusetts Bay and interior | 113 | 35 | 8 |
 | New Hampshire | 0 | 1 | 35 |
 | Maine | 0 | 0 | 54 |
 | Northern edge | 0 | 0 | 5 |
-| **Total** | **539** | **300** | **172** |
+| **Total** | **547** | **304** | **166** |
 
 Of 323 English settlement-marker phases active at the end of their recorded first year, 58 fall inside a contemporary red outline, up from 33 of 323. This spatial check can include overlapping town districts. Some village centers have stronger evidence several years after settlement. Others had English inhabitants under Dutch government. One household can also be smaller than a pixel at regional scale.
 
