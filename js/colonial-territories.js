@@ -23,20 +23,41 @@
     .filter(record => record.ring && mappedAuthority(record))
     .map(record => {
       const {color, label, dashArray} = mappedAuthority(record);
+      const merged = Object.hasOwn(controls, record.status);
       const polygon = addPolygonToMap({
         name: record.name,
         overlay: 'Territories',
         dated: true,
         popupTitle: label,
         coords: record.ring.map(point => map.unproject(point, 5)),
-        style: {color, fillColor: color, weight: 1, fillOpacity: 0.28, dashArray},
+        style: {color, fillColor: color, weight: 1, opacity: merged ? 0 : 1,
+          fillOpacity: merged ? 0 : 0.28, dashArray},
       });
       return {record, polygon};
     });
 
+  // Draw a single footprint per authority. The original polygons still receive
+  // clicks so the dated records keep their individual popups.
+  const footprints = Object.entries(controls).map(([status, {color}]) => ({
+    status,
+    active: [],
+    layer: L.polygon([], {
+      color, fillColor: color, weight: 1, fillOpacity: 0.28, interactive: false, renderer: territoryRenderer,
+    }).addTo(territoryMarkersLayer),
+  }));
+
   function updateColonialTerritories(date) {
+    const isActive = record => date >= record.from && (!record.until || date < record.until);
+    for (const footprint of footprints) {
+      const active = polygons.filter(({record}) => record.status === footprint.status && isActive(record));
+      if (active.length === footprint.active.length && active.every((entry, i) => entry === footprint.active[i])) continue;
+      const union = active.length ? polygonClipping.union(...active.map(({record}) => [record.ring])) : [];
+      footprint.layer.setLatLngs(union.map(polygon => polygon.map(ring =>
+        ring.map(point => map.unproject(point, 5)))));
+      footprint.active = active;
+    }
     for (const {record, polygon} of polygons) {
-      const visible = date >= record.from && (!record.until || date < record.until);
+      const visible = isActive(record);
       if (visible && !territoryMarkersLayer.hasLayer(polygon)) territoryMarkersLayer.addLayer(polygon);
       if (!visible && territoryMarkersLayer.hasLayer(polygon)) territoryMarkersLayer.removeLayer(polygon);
     }

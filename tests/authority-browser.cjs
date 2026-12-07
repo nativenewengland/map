@@ -102,7 +102,7 @@ async function main() {
       const result = await page.evaluate(name => {
         const layers = territoryMarkersLayer.getLayers();
         const colony = layers.find(layer => layer._data?.name === name);
-        const homeland = layers.find(layer => layer instanceof L.Polygon && !layer._data.dated);
+        const homeland = layers.find(layer => layer instanceof L.Polygon && layer._data && !layer._data.dated);
         return {
           color: colony?.options.fillColor,
           sharedRenderer: !!colony && colony.options.renderer === homeland?.options.renderer,
@@ -113,6 +113,17 @@ async function main() {
       const label = color === '#b32932' ? 'English control' : 'Dutch control';
       assert.deepEqual(result, {color, sharedRenderer: true, visible: true, popup: '<b>' + label + '</b>'}, day);
     }
+
+    await page.locator('#map-date').fill('1690-01-01');
+    await page.evaluate(() => {
+      const layers = territoryMarkersLayer.getLayers();
+      const english = layers.filter(layer => layer.options.fillColor === '#b32932');
+      const outlines = english.filter(layer => layer.options.fillOpacity > 0 && layer.options.interactive === false);
+      if (outlines.length !== 1 || outlines[0].getLatLngs().length === 0 ||
+          !english.some(layer => layer._data?.dated && layer.options.fillOpacity === 0)) {
+        throw new Error('English areas should share a visible footprint and keep their individual record popups.');
+      }
+    });
 
     const territorialChanges = [
       ['1638-01-01', 'Achtervelt • Dutch farm at the western flat', '#c15c0a'],
