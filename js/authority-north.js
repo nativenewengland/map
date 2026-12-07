@@ -46,6 +46,7 @@
     }
     if (territoryLabel) record.territoryLabel = territoryLabel;
     records.push(record);
+    return record;
   }
   const ipswich = [6158,2666];
   const wamesit = [5268,2789];
@@ -79,6 +80,12 @@
   add(bay,'1633','1657','Neponset Massachusett under Kutshamakin and Wampatuck','indigenous','Kutshamakin succeeded his brother during Wampatuck’s minority. The chronology does not give the day of Wampatuck’s accession or a fixed boundary after settlement expanded.',source.mass,neponset);
   add(bay,'1657','1669','Ponkapoag under Wampatuck and local sachems','indigenous','Dorchester assigned six thousand acres for the plantation in 1657. Ahauton and Wampatuck continued to act as sachems. Wampatuck sought a deed in 1667. The marker is near Ponkapoag Pond, within the locality of the plantation.',source.ponkapoag,ponkapoag);
   add(bay,'1669','1695','Massachusett succession at Ponkapoag','indigenous','Daniel Chickataubut succeeded his brother. The Massachusett account records an agreement with Metacom over their boundary in 1670. Its route is unresolved here. Charles later succeeded Daniel.',source.mass,ponkapoag);
+  add(bay,'1675','1676','Ponkapoag • forced removal during King Philip’s War','contested',
+    'Massachusetts Bay authorities forcibly removed Massachusett residents from Ponkapoag and confined them on Deer Island in Boston Harbor during the winter of 1675–76. The removal is dated here to the year.',
+    source.ponkapoag,ponkapoag).timelineEvent = true;
+  add(bay,'1676',null,'Ponkapoag • survivors return','indigenous',
+    'Survivors of the wartime confinement were moved first to Milton and returned to Ponkapoag in 1676. Neponset Massachusett families continued to live in and around Ponkapoag.',
+    'https://friendsofthepublicgarden.org/wp-content/uploads/2024/09/Native-Crown-Settler_-The-story-of-the-founding-of-Boston-1.pdf#page=12',ponkapoag).timelineEvent = true;
   add(bay,'1695',null,'Ponkapoag under Charles Chickataubut','indigenous','Charles signed a deed concerning Boston and the harbor islands in 1695, evidence of an ongoing hereditary sachemship alongside English town government. The deed supplies no closed territorial survey here.',source.mass,ponkapoag);
   add(bay,'1626','1635','English settlement at Naumkeag','english','Conant’s party from Cape Ann settled at the Danvers River mouth. Endicott arrived in 1628. Naumkeag remained the Indigenous place-name.',source.salem,salem);
   add(bay,'1635',null,'Salem court and town','english','Salem was a regional court seat by 1635 and an Essex shire town from 1643. Its local seat can be placed. The court district had a wider reach than the settlement.',source.salem,salem);
