@@ -1,5 +1,41 @@
 # Land-grant inventory audit, 1620–1700
 
+## December 12, 2026 • English territory and supporting records
+
+The live authority scripts grew from 1,522 to 1,989 entries during this pass. The number of dated areas in the territory renderer grew from 420 to 616 across all authorities. These counts include changes of government, returns after evacuations, reservations and related deeds. They cannot be used as counts of unique grants.
+
+The table counts only records starting in 1620–1700. Fifty earlier entries remain available on the map. The four geometry columns are mutually exclusive. The two English columns count a subset of the polygons. An outline that disappears and later returns contributes two periods. In 1700 the map merges concurrent areas of the same authority, so the last column counts source areas behind the red fill.
+
+| Region | Polygons | Points | Partial boundaries | Inventory only | English periods | English at end of 1700 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Connecticut and the Sound | 96 | 107 | 0 | 22 | 66 | 43 |
+| Hudson Valley and Manhattan | 111 | 118 | 4 | 52 | 68 | 23 |
+| Long Island | 178 | 107 | 0 | 11 | 109 | 34 |
+| Maine | 0 | 0 | 0 | 67 | 0 | 0 |
+| Massachusetts Bay and interior | 210 | 108 | 0 | 36 | 148 | 94 |
+| New Hampshire | 3 | 12 | 0 | 58 | 2 | 1 |
+| Northern edge | 0 | 0 | 0 | 5 | 0 | 0 |
+| Plymouth and Wampanoag country | 133 | 327 | 0 | 27 | 93 | 52 |
+| Rhode Island and Narragansett Bay | 82 | 48 | 0 | 17 | 47 | 22 |
+| **Total** | **813** | **827** | **4** | **295** | **533** | **269** |
+
+Red represents a documented phase of settlement, estate management or colonial government at the scale described in each entry. A town could regulate grazing or taxation while Indigenous families continued to own or use land there. The separate deeds and claims layer preserves earlier conveyances and partial bounds. Overlapping instruments remain accessible individually. See the [dated footprint ledger](english-territory-growth.md) for additions and contractions measured on the artwork. Its percentage uses the registered dry pixels on this sheet and cannot establish real-world area or exclusive possession.
+
+### Sources and unresolved limits
+
+- **Boston and the Charles, 1634–1695.** Checked Massachusetts Bay Records I, pp. 144, 159–162, 166–167, 179–180, 230–231, 290–291 and 341–342, the orders collected in [Commonwealth v. Roxbury](https://law.justia.com/cases/massachusetts/supreme-court/volumes/75/75mass451.html), and the [state Boston survey](https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/bos.pdf). The Roxbury meadow exception, lost boundary trees and later division cannot be resolved individually. [Jones, Maps 1–2 commentary](https://brooklinehistoricalsociety.org/history/publications/1923/number5.html) supplied the Muddy River holdings. The linked first plate was inaccessible. Points dated by 1641 use the end of that allotment series where the separate vote remains unknown. The different Hibbins acreage figures need the original allotments and probate papers.
+- **Cambridge and Dedham.** [Jackson, pp. 8–16, 49–50, 60–64](https://archive.org/details/cu31924025963376/page/50/mode/2up) distinguishes a rejected offer, the 1677 boundary award and the 1679 election. [Historic Newton](https://www.newtonma.gov/home/showpublisheddocument/121247/638568036650370000) dates township independence to 1688. Consulted the [Dedham minutes](https://web.cortland.edu/wheeler/Genealogy/Appendices/appendix%2000%20V%202.pdf), especially the meetings of January 1649/50, 1656/57 and 1658/59, [Nahaton deed](https://www.dedhammuseum.org/lesson-plan/deed-1680-indigenous-peoples/), [Jauss reconstruction](https://upload.wikimedia.org/wikipedia/commons/9/98/A_New_England_Town_The_First_Hundred_Years_%28IA_in.ernet.dli.2015.213614%29.pdf#page=10) and [Tilden, pp. 34–46](https://archive.org/details/historyoftownofm00tild/page/34/mode/2up). Omitted the uncertain Natick side and avoided extending the central district across the later Wrentham grant.
+- **South Shore and interior.** Checked Bradford’s [1640 commissioners’ agreement](https://www.colonialsociety.org/publications/3705/anno-domini-1639-anno-domini-1640), [Braintree town records, pp. 14–15](https://archive.org/details/recordsoftownofb00brai/page/14/mode/2up), the Milton incorporation order, state reconnaissance surveys and the Wrentham, Milford and Worcester County histories cited in the entries. The Boston agreement was signed in 1647 and copied in 1673. Hingham and Weymouth share a generalized Back River line. The Lovells Cove timber privilege did not allow improvement of the soil. Mendon’s eight-mile description fails to close at the Charles, so the outline omits the uncertain strip.
+- **Plymouth, Cape Cod and islands.** Checked the 1660s–1690s Middleborough, Rehoboth and Taunton divisions, Everett’s Agawam reconstruction, Barnstable purchases, the Sturgis Library fishing-land instrument SSDeeds.3.1.1679, Pamet divisions, Smith’s Monomoit purchases and Emerson’s Naushon accounts. The entries separate Indigenous rights, court and proprietor actions, and later local government. Old Harbor and Strong Island are outside the reconstructed Monomoit district. The earlier Nickerson house is smaller than a mask pixel and contributes no measurable dry area. The Naushon lease preserves the reserved acreage without locating its perimeter.
+- **Providence.** Compared the mill, Weybosset and Neck records, Pawtuxet compromise and the 1697–98 jurisdiction orders in the Harris papers and Rhode Island records III, p. 323. The disputed seven-mile line remains approximate. No completed outer survey is assumed by 1700.
+- The [northern](grants-north.md), [southern](grants-south.md) and [western](grants-west.md) reports document the parallel regional checks, including Billerica, Dunstable, the western Sound, Narragansett Bay, Long Island and the Hudson manors. The unregistered northern tracts, northwest Connecticut and incomplete Hudson lines still need survey work. This was a targeted extension of the inventory.
+
+### Local checks
+
+The browser tests verify that mapped records link to their recorded sources. External availability varies. Direct automated requests timed out on the Internet Archive viewers for Jackson p. 50, Massachusetts Bay Records I p. 342 and Tilden p. 34. Alternate copies consulted include [Jackson’s history](https://upload.wikimedia.org/wikipedia/commons/f/fa/A_history_of_the_early_settlement_of_Newton%2C_county_of_Middlesex%2C_Massachusetts_-_from_1639_to_1800_%28IA_cu31924025963376%29.pdf#page=56), [the collected court orders](https://law.justia.com/cases/massachusetts/supreme-court/volumes/75/75mass451.html) and [Tilden’s history](https://upload.wikimedia.org/wikipedia/commons/5/54/History_of_the_town_of_Medfield%2C_Massachusetts%2C_1650-1886_-_with_genealogies_of_the_families_that_held_real_estate_or_made_any_considerable_stay_in_the_town_during_the_first_%28IA_historyoftownofm00tild%29.pdf#page=57). Brookline Historical Society and Dedham Museum returned 503 and 403 to direct requests, respectively. Their indexed texts were readable. The [Dedham record editor’s account](https://ldsgenealogy.com/MA/The-early-records-of-the-town-of-Dedham-Massachusetts-1659-1673-Volume-4.htm) also gives the 1680 bounds.
+
+The browser exercised 616 dated areas across 729 dates in both directions. The visible merged red fill was checked at Weymouth and Hingham on June 18–19, 1640, across the wartime breaks in Wrentham, Mendon and Dunstable, and at Cambridge Village on September 6, 1679. Sample locations at Golden Hill, Coram, Ponkapoag and Natick were outside the red fill on December 31, 1700. Duplicate title and start-date pairs, invalid dates, reversed intervals and crossing ring segments were checked separately. These checks cannot resolve every alternate name for a single instrument.
+
 ## Starting inventory
 
 Revision 02756aca. The 21 additions in that revision comprise seven Hudson patents and fourteen northern grants. The table includes earlier grant claims and related entries from all six authority files. Its rows include related deeds, later governance, and regional views of the same instrument. A row count therefore measures dated evidence entries.
@@ -145,3 +181,69 @@ The regional registers record further sources, duplicates and outstanding volume
 The 1,614 additions include related deeds, confirmations and divisions. The authority inventory grew from 566 to 2,179 records after matching the duplicate Rombout entry. Additional checks covered individual East Jersey Patents I entries in folios 93–176 and Plymouth Court Orders I, pp. 35, 46–48 and 55–57, including annual hay rights. Intervening and later folios still need systematic review.
 
 The local browser regression passed 4,122 timeline checks and 2,500 regional checks across nine regions. Separate browser checks exercised dated points, polygon hit testing, inventory entries, layer controls and citation anchors. Static checks found no invalid dates or duplicate date/region/title keys. External link testing was partial. Some hosts denied or throttled automated requests.
+
+## December 8 instrument review
+
+This pass counts entries in the authority files loaded by the main map. Earlier supplemental grant files remain a research inventory. Some instruments recorded there, including individual Plymouth allotments and Connecticut patents, were checked and added to the active map for the first time.
+
+| Region | Polygon geometry | Locality point | Inventory only |
+|---|---:|---:|---:|
+| Hudson Valley and Manhattan | 0 | 31 | 26 |
+| Long Island | 4 | 8 | 1 |
+| Connecticut and the Sound | 0 | 30 | 0 |
+| Rhode Island and Narragansett Bay | 0 | 20 | 0 |
+| Plymouth and Wampanoag country | 3 | 244 | 22 |
+| Massachusetts Bay and interior | 5 | 5 | 10 |
+| New Hampshire | 0 | 11 | 19 |
+| Maine | 0 | 0 | 13 |
+| **Total** | **12** | **349** | **91** |
+
+The active data increased from 1,069 to 1,521 entries. The 452 additions include individual lots and successive instruments affecting the same tract. Geometry identifies land mentioned in the source. These grant and deed entries appear in the dated timeline, with land-claim geometry retained in the inventory. The control layer continues to apply its existing rules for territorial fill. The observed changes to existing start dates were New Paltz, Poospatuck, Winnacunnet/Hampton and the Thompson Island court award.
+
+The browser test passed 420 dated area records across 520 dates in both directions, including selected new source-linked timeline entries and the separate same-day Ponkapoag and Clap votes. The full inventory passed calendar and duplicate region/title/start checks. Every new polygon and locality point intersects the map’s land mask. The Ponkapoag and Nyack links returned HTTP 200. Some direct rechecks timed out, including one PDF transfer that had begun successfully. External link coverage remains partial.
+
+**Review dates.** Try 1623 for Plymouth’s named allotments, February 1, 1641 for First Cliff, December 1, 1652 for Nyack, December 17, 1657 for Ponkapoag, May 7, 1659 and June 1, 1666 for the interests in Plum Island, and March 21, 1698 for the Titicut partition. Dates shown by the map are Gregorian.
+
+- **Plymouth Colony deeds.** Read the 1620 garden sketch and 1623 allotments in *Plymouth Colony Records* XII, pp. 3–6, and compared the printed pages to the earlier transcription. The shared Plymouth point locates the settlement. The recorded sections identify which side of a brook, road or pond the lots were in. They do not establish individual sidelines. The two anonymous Edward entries retain distinct lots, and the struck-out duplicate Stacey row was omitted. Hobomok’s ground between the Howland and Hopkins allotments is recorded separately as excluded ground. The concluding undated allotments on p. 6 still need reconciliation. Checked the 1640–41 private deeds at pp. 64–72, the 1645 Cooper’s Island conveyance at pp. 105–106, and selected instruments at pp. 153–192. [Printed transcription](https://upload.wikimedia.org/wikipedia/commons/5/5f/Records_of_the_colony_of_New_Plymouth%2C_in_New_England_-_printed_by_order_of_the_legislature_of_the_Commonwealth_of_Massachusetts_%28IA_cu31924082451455%29.pdf#page=19)
+- **Indigenous land records in Plymouth Colony.** Read the *Book of Indian Records for Their Lands* in vol. XII, printed pp. 225–244. Added distinct instruments for Titicut, Assawamsett, Pokeesett, Mattapoisett and nearby districts. The early Mattapoisett statement, Metacom’s Sepecan residence statement and Piowant’s Assonet holding match earlier active records. Undated testimony, the later attestations of already-recorded grants and a guardianship order were kept out of the new grant count. The 1698 Hunter partition was signed in the study period and recorded in 1701. The title recited for David Hunter remains labeled as a recital. [Book of Indian Records](https://upload.wikimedia.org/wikipedia/commons/5/5f/Records_of_the_colony_of_New_Plymouth%2C_in_New_England_-_printed_by_order_of_the_legislature_of_the_Commonwealth_of_Massachusetts_%28IA_cu31924082451455%29.pdf#page=241)
+- **Plymouth Court orders.** Screened land items in vol. I, pp. 49–52 and 58–138, including separate review and confirmation of Conihassett, overlapping coastal grants and the 1639 Seppekann authorization. In vol. VI, reviewed pp. 3–4, 15–18, 28–29, 40, 43–44, 51–52 and 69–73 for Rehoboth, Showamett, Sakonnet, Assawamsett, Mattapoisett and Agawam. Court dates were normalized to Gregorian for the timeline. The reported dates of withdrawn or reassigned grants describe the original instrument or its replacement as stated in each entry. [Court Orders I](https://upload.wikimedia.org/wikipedia/commons/5/56/Records_of_the_colony_of_New_Plymouth%2C_in_New_England_-_printed_by_order_of_the_legislature_of_the_Commonwealth_of_Massachusetts_%28IA_cu31924082456553%29.pdf#page=71) · [Court Orders VI](https://upload.wikimedia.org/wikipedia/commons/c/c7/Records_of_the_colony_of_New_Plymouth%2C_in_New_England_-_printed_by_order_of_the_legislature_of_the_Commonwealth_of_Massachusetts_%28IA_cu31924070695105%29.pdf#page=60)
+- **Coastal registration.** The First Cliff deed’s sea, harbor mouth and navigation-channel calls establish the upland headland. The partial outline follows the artwork shoreline. Its inland closing edge is approximate, and the deed’s 20 acres of marsh are excluded from the drawing. The North River marsh deeds distinguish Hatch’s Old Island from Cooper’s Island. Their historic creek courses cannot be registered confidently against the modern quadrangle after the 1898 inlet change. [Scituate USGS quadrangle](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/USTopo/PDF/MA/MA_Scituate_20150708_TM_geo.pdf) · [First Cliff deed](https://upload.wikimedia.org/wikipedia/commons/5/5f/Records_of_the_colony_of_New_Plymouth%2C_in_New_England_-_printed_by_order_of_the_legislature_of_the_Commonwealth_of_Massachusetts_%28IA_cu31924082451455%29.pdf#page=86)
+- **Remaining Plymouth sources.** Transcription entries outside the pages named above still need instrument-by-instrument checking, including Court Orders II–V, the remainder of Court Orders VI, the balance of the Great Book of Deeds and the original Plymouth Colony Deeds through 1685. The Plymouth County books from 1686–1700 and the independent Scituate, Duxbury, Marshfield and Cape town and proprietor series remain separate work. The county lists Mayers’ index and the original deed series in its official records inventory. [Plymouth County Registry](https://www.plymouthdeeds.org/1272/Records-Inventory)
+
+## Inventory-only boundary review
+
+The review covered the active map files, including earlier inventory entries from 1620–1700. The regional logs retain candidate-specific findings. The **Land deeds and claims** layer is off by default and shows dated outlines when enabled. Click an outline for its instrument and source. The red and orange control layer retains its existing display rules.
+
+Of the 266 previously unplotted entries with start dates from 1620 through 1700, two gained approximate polygons and one gained a locality point. The remaining 263 have no geometry. Both deed outlines use historical boundary calls tied to the map, with the estimated edges documented in the entries.
+
+| Review date | Region | Instrument and result |
+|---|---|---|
+| 1662-02-21 | Long Island | Hither Woods, approximate extent between Napeague and Fort Pond. [Printed deed](https://www.gutenberg.org/cache/epub/24046/pg24046-images.html) |
+| 1670-07-15 | Connecticut and the Sound | Hartford renewal, west-bank outline from the Connecticut River toward Farmington with approximate inland corners. [Printed renewal deed](https://www.cga.ct.gov/hco/books/Genealogical_Notes_1st_Settlers.pdf#page=444) |
+| 1680-06-11 | Plymouth and Wampanoag country | Tubbs and Peirce conditional allotment, locality point at Indian Head River Pond. The order gives no closed boundary. |
+
+See the [western](grants-west.md), [southern](grants-south.md) and [northern](grants-north.md) research logs for unresolved boundaries and the sources checked.
+
+The subsequent historical-survey pass added the approximate Nine-score-acre purchase polygon at Montauk (December 11, 1670 Gregorian), bringing the number of inventory-only entries dated 1620–1700 to 262. The western log records the survey and the remaining registration gaps on Long Island and the Hudson.
+
+The Hudson basemap extension added open boundary lines for Rombout (October 27, 1685) and Cortlandt (June 27, 1697). The review now counts 260 inventory-only entries and two entries with partial boundary lines within the date range. The lines have no enclosed area. See the [western registration notes](grants-west.md#hudson-landmark-registration).
+
+### Plymouth deed and court-order supplement
+
+| Inventory-only entries reviewed | Registration decision |
+|---|---|
+| Bradford to Howland and Howland to Gorham, Marshfield Great Island | The purchase describes an island and meadow from a cedar to a west point. Later accounts describe the transaction but do not securely identify the landform. Gorham took a half interest with no surveyed dividing line. |
+| Pokeesett to Hope and Pawkeesett to Jacob Pampequin | The deeds name neighboring brooks, a former road, a spring, rocks and marked trees. The evidence consulted does not match those boundaries to the artwork. |
+| Kawamasuhkakamid and Monechchan (Black Bank) | Kinnicutt locates Black Bank near the southeastern Plymouth coast and suggests Hedges Pond for Weakpocoinke. Breakheart Hill, the coastal start and the other corners remain uncertain. |
+| Coppoanissett (Pinguin Hole) and Messatuag Neck | Pinguin Hole is documented near Barlow River in Bourne. Skiffe’s line and the three islands are unresolved. For Messatuag the branches, pond and Freeman tree lack secure matches. |
+| Ontsett island and beach | Modern Onset Island is a lead. The deed’s adjoining beach and Quanaconwampith have no verified connection to the modern island. |
+| Sampson’s Pond ruling and Great South Pond grant | The decisions locate the respective ponds broadly. The Wampey ruling provides no tract limits. Higgins’s grant lacks the outline of the upland and the separate meadow parcels. |
+| Nanumett’s three gifts at Herring Pond | The pond and regional landmarks narrow the search. The individual neck, swamp exception and inland parcel lines remain uncertain. |
+| Lakenham initial farm and later allowance | Carver histories place the farm near Six Mile Brook. The swamp and neck corners are unregistered. The later compensation gives no parcel survey. |
+| Josias Cooke on Aggawam Path | The route and four ponds are not uniquely identifiable from the grant. |
+| Manomet ponds grants to Church, Little and Clarke | The record identifies a pond district but does not supply fixed meadow corners or the bounds of the exchanged acreage. |
+| John French’s Rehoboth North Purchase land | The North Purchase is mapped elsewhere. The instrument describes an individual 50-acre share with associated meadow and commonage, whose sidelines remain unknown. |
+| Lawrance’s conditional Pocassett purchase license | The record identifies Sandwich and an adjoining 40-acre holding. An executed purchase or survey is still needed. |
+| Tubbs and Peirce at Indian Head River Pond | Added a locality point using the registered pond. The conditional allotment gives no closed bounds. |
+
+Sources for additional place checks include the [Howland deed chronology](https://pilgrimjohnhowlandsociety.org/images/downloads/Howland_Records/chapter_4.pdf#page=3), [Kinnicutt’s coastal names, pp. 43–44](https://www.loc.gov/resource/gdcmassbookdig.indiannamesofpla00kinni/?sp=50), [History of Carver](https://buzzardsbay.org/download/history_town_of_carver_ma.pdf#page=50), and the [state’s Sampson Pond survey](https://www.mass.gov/info-details/sampson-pond).

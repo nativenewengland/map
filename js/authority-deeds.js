@@ -62,4 +62,10 @@
   for (const [region, from, name, ring, detail, url, until] of deeds) {
     window.authorityRecords.push({region, from, until, name, ring, detail, url, status: 'deed-extent'});
   }
+  window.authorityRecords.push({
+    region: sound, from: '1668-04-07', until: null, status: 'english', ring: fishersShore,
+    name: 'Fishers Island • Winthrop livestock estate',
+    detail: 'The Winthrops operated Fishers Island as a livestock plantation from the 1640s. By the time Nicolls constituted the manor in 1668, the family managed the island as one estate and often leased it as a unit. The drawing follows the shore of the principal island and excludes neighboring hummocks. It shows management of the farm through the competing provincial claims. The reported Pequot conveyance and the manor patent are dated separately. Henry L. Ferguson Museum, 2014 newsletter, p. 12.',
+    url: 'https://fergusonmuseum.org/wp-content/uploads/2020/05/newsletter2014.pdf#page=12',
+  });
 }

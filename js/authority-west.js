@@ -65,14 +65,188 @@ const pagganckShore = [[421,7229],[428,7225],[432,7226],[435,7229],[435,7234],
   function h(...args) { add(hudson, ...args); }
   function li(...args) { add(island, ...args); }
 
+  const plumIsland = [[3658,6171],[3662,6168],[3662,6163],[3668,6156],[3682,6154],[3685,6148],[3692,6144],[3692,6142],[3703,6137],[3723,6143],[3727,6142],[3734,6134],[3743,6135],[3739,6140],[3733,6141],[3730,6144],[3724,6144],[3719,6147],[3704,6147],[3699,6152],[3699,6160],[3682,6192],[3679,6191],[3677,6183],[3672,6178],[3660,6176]];
+  li('1659-05-07',null,'Plum / Plumb Island • Wyandanch deed to Samuel Wyllys','deed-extent',
+    'Wyandanch conveyed the island to Samuel Wyllys of Hartford. Southold proprietors also asserted shares through their own conveyances. The mapped shore follows the island opposite Orient Point in the source artwork, with the smaller coastal features generalized. Andros confirmed Wyllys’s claim in 1675. Albany Deed Book I, p. 15, April 27 Old Style.',
+    'https://lihj.cc.stonybrook.edu/2022/articles/wyandanch-and-the-dispossession-of-indian-land-on-long-island-new-yorkgrand-sachem-puppet-or-culture-broker/',plumIsland);
+  li('1666-06-01',null,'Plum Island and Wading Creek • Southold shares to John Youngs','deed-extent',
+    'Gidion and Joseph Youngs, Robert Tresteane, Barnabas Winnes, Mary Reeve, Thomas Mapes, Samuell King and fellow proprietors conveyed their shares in Plum Island and the Pauquaconsuck meadows to John Youngs. The outline places the island in which they claimed undivided interests; their fractional shares and the meadows have no separate bounds. Wyllys claimed the island independently. Southold Town Records, Liber A, pp. 76 and 105, copies of one May 22 Old Style deed.',
+    'https://thereevesproject.org/data/tiki-index.php?page=1651-1682_NY_Southold_Town_Records_Liber_A',plumIsland);
+  li('1675-04-12',null,'Plum Island • Wyllys manor and successor farms','english',
+    'Governor Edmund Andros granted Samuel Wyllys of Hartford manorial rights on April 2 Old Style. Wyllys grazed livestock here while living elsewhere. Later sales divided the estate into farms. The shoreline places Plum Island only. Great Gull, included in the combined 820 acres reported by French, is omitted. The competing Southold interests and Wyandanch’s earlier conveyance remain separate. New York Land Patents IV, pp. 97–98.',
+    'https://www.newyorkfamilyhistory.org/knowledgebase/manors-new-york-part-two',plumIsland);
+  const brookhavenBookOne = 'https://upload.wikimedia.org/wikipedia/commons/0/00/Records_of_the_town_of_Brookhaven%2C_Suffolk_County%2C_N._Y._.._%28IA_cu31924064122769%29.pdf';
+  li('1664-06-20',null,'Old Man’s to Wading River • grazing and timber rights','claim',
+    'Mayhew of Setawke granted the use of pasture and timber between Old Man’s and Wading River to the Connecticut committee for Setauket. The town book identifies these specific rights and records goods ordered for Mayhew. The inland limit is absent. The point places Setauket, the beneficiary town. Brookhaven Town Records, Book A, p. 9, printed pp. 12–13, June 10 Old Style.',brookhavenBookOne+'#page=32',[2010,6683]);
+  li('1664-06-20',null,'Old Man’s • Massetewse and Sunke Squaw deed','claim',
+    'Massetewse and the Sunke Squaw transferred their interest in the tract called Old Man’s to the inhabitants of Setauket for goods. The adjoining receipt acknowledged that some items remained undelivered. This deed is separate from Mayhew’s pasture and timber grant of the same day. The point places Setauket; the limits of Old Man’s were not stated. Brookhaven Town Records, pp. 12–13, June 10 Old Style.',brookhavenBookOne+'#page=32',[2010,6683]);
+  li('1664-06-20',null,'Oacambamack • Tobaccus’s south-side purchase','claim',
+    'Unkechaug sachem Tobaccus conveyed south-side lands and meadows to the Brookhaven purchasers. In March 1665 he acknowledged payment through Daniell Lane of six pounds ten shillings and four coats and denied having sold land to John Scott. The Fire Place and Carmans River vicinity locates the transaction, but its corners have not been registered. Brookhaven Town Records, pp. 14–15, bill of sale dated June 10 Old Style.',brookhavenBookOne+'#page=34');
+
+  const wappingDeeds = 'https://exhibitions.nysm.nysed.gov/publications/bulletin/511-20361.pdf#page=78';
+  const poughkeepsieVicinity = [476,4760];
+  h('1680-06-25',null,'Pietawickquassik / Wynachkee • Viele gift','claim',
+    'Kashekan (Calkoen), Waspacheek (Spek) and Pillippuwas, acting also for Awannis, made a gift to Arnout Cornelise Viele. It included three flats near Casper Creek, adjoining woods and waters extending to the second falls of Wappinger Creek, Matapan. The point places the Poughkeepsie vicinity. Early Records of Albany II, pp. 84–85, June 15 Old Style.',wappingDeeds,poughkeepsieVicinity);
+  h('1683-05-15',null,'Pooghkepesingh / Minnissingh • Massany’s farm and waterfall gifts','claim',
+    'Massany declared before notary Adrien van Ilpendam that he had given a farm each to Pieter Lansingh and Jan Smeedes and a waterfall for a mill. Witnesses testified concerning his right to convey the land. The point marks Poughkeepsie, without assigning the lost farm boundaries. New York Colonial Documents XIII, p. 571, May 5 Old Style.',wappingDeeds,poughkeepsieVicinity);
+  h('1685-08-09',null,'Minnisink • owners’ deed to Sanders and Harmense','claim',
+    'Paighew, Bissocohquesn, Seen-erwach, Packhasn, Tangontito, Greveraet, Meraquaes, Misquenerose and Lames conveyed land to Robert Sanders and Myndert Harmense. The tract lay on the east bank north of Saveryn’s land. The later patent overlapped the Rombout claim between Casper and Wappinger creeks. Poughkeepsie locality point. Land Patents V, pp. 575–578, July 30 Old Style.',wappingDeeds,poughkeepsieVicinity);
+  h('1686-05-30',null,'Long Reach / Keeckachhameck • owners’ deed to Maria Sanders','claim',
+    'Napihamptett, Quach, Nackenwow, Wauwe, Woot, Rockquamoke, Sinnick and Tochquamin conveyed land to Maria Sanders. The calls run up Wappinger Creek to Keeckachhameck and west to Aquawresinck on the Hudson. It contributed to the later Minisinck patent. The point marks the Poughkeepsie vicinity. Land Patents V, pp. 578–580, May 20 Old Style.',wappingDeeds,poughkeepsieVicinity);
+  h('1688-05-06',null,'Kaghqueront’s conveyance • inland Poughkeepsie lands','claim',
+    'Kaghqueront and other owners conveyed lands inland of the Hudson under a Dongan purchase license. The recital locates them among the Sanders–Harmense, Schuyler, Rombout and Peter the Brewer holdings. The state museum identifies them with the later Cuyler patent. The abstract does not specify the buyers’ names. The point locates the Poughkeepsie vicinity. Land Patents VII, pp. 143–145, April 26 Old Style.',wappingDeeds,poughkeepsieVicinity);
+  h('1696-07-04',null,'Aquasing / Crum Elbow Creek • Ten Eyck deed','claim',
+    'Ninham, Willem, Mattasiwanck, Quagan and Rapawees conveyed land and water from the Hudson along Aquasing eastward toward the Valkil (Fall Kill) to Hendrick Ten Eyck. The tract entered the Great Nine Partners claim in 1697. The river and inland corners are unregistered. FDR Heritage Museum deed, June 24 Old Style, cited by Smith, New York State Museum Bulletin 511, p. 66.',wappingDeeds);
+
+  const mattituckDeed = 'https://static1.squarespace.com/static/590be125ff7c502a07752a5b/t/5e12601b62ad5d43f3ca4026/1578262584155/Craven%2C%2BCharles%2BEdmiston%2C%2BA%2BHistory%2Bof%2BMattituck%2C%2BLong%2BIsland%2C%2BN.Y..pdf#page=11';
+  const corchaugRecords = 'https://www.southoldtownny.gov/DocumentCenter/View/12029/Amanhansuck-or-Corchaug-the-History-of-Southolds-Original-People';
+  const robinsIsland = [[3187,6587],[3189,6583],[3192,6583],[3192,6591],[3209,6589],[3216,6594],[3217,6603],[3215,6609],[3220,6617],[3222,6631],[3216,6626],[3206,6624],[3200,6620],[3193,6607],[3194,6603],[3197,6604],[3199,6596],[3191,6598],[3188,6595]];
+  li('1649-03-31',null,'Mattatuck • Uxsquepassem and brothers’ deed','claim',
+    'Uxsquepassem, Weewacup, Nowconneey and Neesantquaggus conveyed Mattatuck to Theophilus Eaton and Stephen Goodyear for New Haven. The deed followed Conegums Creek and the canoe portage east, between the Sound and bay, west toward Ucquebaak as far as the sellers held rights. It preserved the sachem’s ancestral rights to deer skins from Indigenous water hunts and canoes drawn ashore. The point locates Mattituck generally. The English deed gives March 21, 1648, interpreted in the contemporary legal year. Brookhaven Printed Records I, p. 76.',mattituckDeed,[3050,6570]);
+  li('1658-06-05',null,'Mattatock and Akkabawke • New Haven grant to Southold','claim',
+    'The New Haven court accepted Southold’s request to acquire the lands from the jurisdiction for seven pounds. The deputies accepted the terms and the town paid in wampum the next year. The western extent of the earlier purchase remains indefinite. Point at Mattituck. New Haven General Court, May 26, 1658 Old Style, quoted by Craven, p. 16.',mattituckDeed,[3050,6570]);
+  li('1665-12-17',null,'Southold / Corchaug • North Fork confirming deed','claim',
+    'Forty-three Corchaug signatories, including Ambusco and Paucamp, confirmed prior purchases to John Yongs, Barnabas Horton and Thomas Mapes on behalf of Southold. The bounds run from Wading Creek (Pauquaconsuk) to Plum Island, between the Sound and the Peconic waters, including Corchaug and Mattatuck. The approximate outline reuses the same geographic calls as the 1676 provincial patent. Household occupation, Corchaug planting rights and rights in individual islands had separate histories. December 7 Old Style. Southold Town Records II, pp. 6–8.',corchaugRecords+'#page=9',northFork);
+  li('1665',null,'Roberts / Robins Island • Corchaug quitclaim','claim',
+    'Corchaug signatories relinquished their claim to Roberts Island to confirm Poggatacut’s earlier conveyance to Nathaniel Sylvester. The ring follows the island shown in Peconic Bay, generalized from the artwork’s shoreline. The exact execution day and the relationship to older purchases through Goodyear require comparison with the recorded instrument. Southold Town Records I, pp. 255–256.',corchaugRecords+'#page=9',robinsIsland);
+  li('1664',null,'Hog Neck • Corchaug planting rights','claim',
+    'Southold’s town meeting assigned Corchaug families planting ground at Hog Neck, conditional on a fence around their corn acceptable to the town viewers. The land available was near South Harbor. The point locates the Southold vicinity. The extent of the 1664 ground is uncertain. Southold Town Records I, p. 365.',corchaugRecords+'#page=8',[3232,6427]);
+  li('1685-08',null,'Corchaug Pond / South Harbor • 120 acres reserved','claim',
+    'Southold set aside 120 acres for Corchaug use, required fencing and restricted use of the surrounding common woodland. Corchaug residents claimed the whole neck. A reported 1691 oral arrangement involved Indian Neck, and evidence for abandoning South Harbor is disputed. The point places the Southold vicinity. Southold Town Records II, p. 482 and town historian’s discussion.',corchaugRecords+'#page=11',[3232,6427]);
+  li('1667-07-11',null,'Momeweta / Little Hog Neck • Wells grant','claim',
+    'Southold’s town officers conveyed Little Hog Neck (Nassau Point) and a half interest in the beach leading to it to William Wells in settlement of a cattle claim. The point locates the peninsula. The beach share and location of its inland limit remain unresolved. July 1 Old Style. Southold Town Records I, p. 229.',corchaugRecords+'#page=9',[3250,6553]);
+
+  const livingstonPapers = 'https://findingaids.library.nyu.edu/cbh/arms_1974_018_robert_livingston/contents/aspace_f7ce7a14eb6b69062534219545ddc0ce/';
+  const livingstonPatents = 'https://www.e-rara.ch/download/pdf/24036980.pdf#page=52';
+  const saratogaPatent = 'https://upload.wikimedia.org/wikipedia/commons/a/a4/Our_county_and_its_people-_a_descriptive_and_biographical_record_of_Saratoga_County%2C_New_York_%28IA_ourcountyitspeop00ande%29.pdf#page=33';
+  h('1683-08-05',null,'Sarachtogoe / Ochseratongue / Amissohaendiek • Indigenous deed','claim',
+    'Mohawk proprietors conveyed lands on both sides of the Hudson to Cornelius van Dyck, Peter Schuyler, Jan Jansen Bleecker and Johannes Wendell. Contemporary names for the tract also include Ochsechrage. The Hoosic and Batten Kill valleys establish the river reach. The transverse extent followed the owners’ title. Mohican participation and claims are documented separately. July 26 Old Style, recited in the subsequent patent. Land Patents V, p. 159.',saratogaPatent);
+  h('1684-11-14',null,'Saratoga • Dongan patent','claim',
+    'Governor Dongan patented the Hudson lands and islands recited in the 1683 deed to Cornelius van Dyck, Jan Jansen Bleecker, Peter Schuyler, Johannes Wendell, Dirck Wessels, David Schuyler and Robert Livingston. Woodlands and tributaries were included. The inland reach is unresolved. The patent was reissued in 1708. November 4 Old Style. New York Land Patents V, p. 159.',saratogaPatent);
+  h('1649-05-27',null,'Claverack • Potamkasik Patkock and Stichsoock deed','claim',
+    'Mohican owners Keeseway and Skinaias signed the sale to Brandt van Slichtenhorst for the patroon of Rensselaerswyck. The July 1649 marginal note and later notarial confirmation are on the same sheet. The place names do not establish parcel corners. Robert Livingston Papers, 1974.018, series 1, box 1 folder 3.',livingstonPapers);
+  h('1670-06',null,'Claverack • notarial confirmation of the Keeseway sale','claim',
+    'Keeseway, Anahamet, Andries Toller, Jeremias van Rensselaer and others signed a notarial record confirming the 1649 Potamkasik Patkock and Stichsoock sale. Robert Livingston certified the copy. The Dutch copy is dated June 15; the calendar is unverified. Robert Livingston Papers, series 1, box 1 folder 3.',livingstonPapers);
+  h('1683-07',null,'Roeloff Jansen’s Kill • Livingston purchase','claim',
+    'The Indigenous proprietors conveyed the river flats to Robert Livingston. The archival collection preserves Dutch and English copies, the goods account and a map sketch. Dates differ among later recitals. The subsequent patent describes approximately 2,000 acres. The sheet omits the creek. Robert Livingston Papers, series 1, box 1 folders 5–6.',livingstonPapers);
+  h('1684',null,'Roeloff Jansen’s Kill • round and long flats division','claim',
+    'Robert Livingston and Gerritt Teunisse and Maste Cornelis, acting for Dirck Wessels, divided the inland flats. Livingston took the round flat and Wessels the long flats. The signed Dutch agreement survives with damage at its central fold. The document description does not identify acreage or surveyed corners. Robert Livingston Papers, series 1, box 1 folder 7.',livingstonPapers);
+  h('1684-11-14',null,'Roeloff Jansen’s Kill • Dongan patent to Livingston','claim',
+    'Governor Dongan patented the upper Hudson tract purchased by Robert Livingston in 1683, described as roughly 2,000 acres near the creek. The subsequent Manor of Livingston combined these lands with Tackanick and intervening territory. This instrument is separately recited in the later manor proceedings. November 4 Old Style.',livingstonPatents);
+  h('1685-08',null,'Tachkanak / Taghkanic • survey and preliminary agreement','claim',
+    'The Tachkanak articles include a survey return, a list of measurements and an agreement with the Indigenous owners listing goods. Joris Aertsen van den Baast, Johannis Benson and Teunis signed. The Dutch papers bear August 1, with calendar unverified. The sealed contract followed at Albany. Robert Livingston Papers, series 1, box 1 folder 10.',livingstonPapers);
+  h('1685-08-20',null,'Tachkanak / Taghkanic • owners’ sealed contract of sale','claim',
+    'Tataemshatt, Machwe, Tawihaes, Niehotowaw, Minasees, Tantanenowa (wife of Netipo) and Mamattittawawpe signed the contract with Robert Livingston at Albany. Robert Sanders interpreted. The tract comprised about 300 acres of meadow. August 10 Old Style. Robert Livingston Papers, series 1, box 1 folder 11.',livingstonPapers);
+  h('1685-09-06',null,'Tackanick / Tachkanak • Dongan patent to Livingston','claim',
+    'Governor Dongan patented the meadow tract to Robert Livingston after the August purchase. The earlier June authorization and survey preceded this patent. The grant was subsequently recited in proceedings concerning Livingston Manor. August 27 Old Style.',livingstonPatents);
+  h('1688-02-27',null,'Quisichkook • Claverack contract of sale','claim',
+    'Tataemshatt, Manetipo, Nekantakos, Tatapenowa and Michiel signed the Claverack agreement with Robert Livingston for land behind Tachkanak. Alida Livingston had received a separate January license to purchase 400 acres for her son Phillip; the license alone does not establish the size of this deed. Two aldermen endorsed the contract in June. February 17, 1687/8 Old Style. Robert Livingston Papers, series 1, box 1 folder 13.',livingstonPapers);
+  h('1697-07-17',null,'Roeloff Jansen’s Kill • My Lady and Manhagh agreement','claim',
+    'My Lady and Manhagh executed the Albany agreement with Robert Livingston concerning land on the creek. Goose confirmed it in August. A later unsigned note recounts a complaint by Manhagh’s son Trioas and a renewed confirmation in 1725. No survey is given. July 7 Old Style. Robert Livingston Papers, series 1, box 1 folder 15.',livingstonPapers);
+
+  const mohawkFlats = 'https://mail.schenectadyhistory.org/resources/patent/06.html';
+  const mohawkIslandVicinity = [683,2285];
+  h('1664',null,'Schenectady Great Flat • farms no. 1 Dutch grant','claim',
+    'The later English confirmation recites a 1664 Stuyvesant grant. The first tract lay west of Van Curler’s farm beside a kill and creek, and the second between river and woodland. The Dutch instrument’s exact date and named grantee need verification. The later confirmation names Catalyntje, Arent Bratt’s widow. The point places the settlement. Schenectady County Historical Society, D 906.',
+    'https://schenectadyhistorical.org/wp-content/uploads/2022/07/Historic-Manuscripts-Collection-Deeds-2021.pdf#page=62',mohawkIslandVicinity);
+  h('1685-11-19',null,'De Willegen / Willow Flat • Van Olinda and Van Coppernol','claim',
+    'Governor Dongan granted Pieter Van Olinda and Claas Willemse Van Coppernol the flat at Stone Creek. The call runs downstream 349 rods. Pearson records 33 morgens (66 acres and 90 rods) with 200 acres of adjoining woods. Van Coppernol had the western half and Van Olinda the eastern. The farm is below Port Jackson, outside the map’s registered river detail. November 9 Old Style. Pearson, Schenectady Patent, p. 185, note 4.',
+    'https://www.schenectadyhistory.org/resources/patent/vanolinda.html');
+  const greatFlatFarms = [
+    [3,'Sander Leendertse Glen',null,null],
+    [5,'Willem Teller','1667-07-09','491'],
+    [6,'Gerrit Bancker','1667-05-07','382'],
+    [7,'Pieter Jacobse Bosboom','1668-05-19','552'],
+    [8,'Marten Cornelise van Isselsteyn','1668-04-23','527'],
+    [9,'Simon Volckertse Veeder','1667-01-25','310'],
+    [10,'Teunis Cornelise Swart','1667-01-26','309']
+  ];
+  for (const [number, grantee, confirmed, reference] of greatFlatFarms) {
+    const tract = 'Schenectady Great Flat • farms no. ' + number;
+    const bounds = 'The paired farms lay in the Great Flat west of Arent van Curler’s farm. The point places Schenectady. Individual farm lines are unresolved on the illustrated sheet.';
+    const citation = ' Pearson, Schenectady Patent, ch. VI, farms no. ' + number + (reference ? ', citing Patents ' + reference : '') + '.';
+    h('1664-06-16',null,tract + ' • Dutch patent','claim',
+      'Petrus Stuyvesant granted the paired farms to ' + grantee + '. ' + bounds + citation,mohawkFlats,mohawkIslandVicinity);
+    if (confirmed) h(confirmed,null,tract + ' • Nicolls confirmation','claim',
+      'Governor Richard Nicolls confirmed the earlier Dutch grant to ' + grantee + '. ' + bounds + citation,mohawkFlats,mohawkIslandVicinity);
+  }
+  h('1668-06-12',null,'Schenectady Great Flat • Catelyn de Vos, farms no. 1','claim',
+    'Governor Nicolls patented the two farms west of Van Curler’s land to Catelyn de Vos, widow of Arent Bratt. An archival copy recites a 1664 Dutch grant and identifies creek, river and woodland boundaries. It describes 27 and 22 acres. Her much later will gives different areas. June 2 Old Style. Patents 590, Pearson, p. 63, and Schenectady Historical Society D 906.',mohawkFlats,mohawkIslandVicinity);
+  h('1668-06-25',null,'Schenectady Great Flat • de Vos and Van Ditmars replacement patent','claim',
+    'Governor Nicolls issued a new patent for the two no. 1 farms to Catelyn de Vos and her husband Barent Janse van Ditmars on June 15 Old Style. The point places Schenectady. Patents 593, Pearson, p. 63.',mohawkFlats,mohawkIslandVicinity);
+  h('1667-05-09',null,'Schenectady Great Flat • Van Eps farms no. 2 confirmation','claim',
+    'Governor Nicolls confirmed the administrators’ April 29, 1664 sale of Brouwer’s paired farms to Cornelis van Ness for Jan Dirkse van Eps. The point places Schenectady near the Great Flat. April 29 Old Style. Patents 392 and Deeds II:469, Pearson, p. 63.',mohawkFlats,mohawkIslandVicinity);
+  h('1667-06-15',null,'Schenectady Great Flat • Van Woggelum farms no. 4','claim',
+    'Governor Nicolls patented the foremost and hindmost farms to Pieter Adrianse Soegemakelyk (Van Woggelum), fourteen and twelve morgens respectively. The point places Schenectady near the Great Flat. June 5 Old Style. Patents 478, Pearson, p. 64.',mohawkFlats,mohawkIslandVicinity);
+  h('1672-08-31',null,'Tawalsuntha / Normans Kill • Van Baal patent','claim',
+    'Governor Lovelace granted Jan Hendrickse van Baal land on both banks, from the Sandy Hills northwest to a projecting tract, including woods and meadow. Later Albany deeds recite August 21 Old Style. The historical society indexes its copy one day earlier. Rensselaerswyck surrounded the patented land. The corners are unregistered. Albany Deed Book 17, pp. 376–381, and Schenectady Historical Society D 743.',
+    'https://mckownville.org/historypdfs/1deeds/bk17p376-81transcript.pdf#page=1');
+  h('1667-05-11',null,'Beverwyck • Schermerhorn’s two lots and courtyard','claim',
+    'Governor Nicolls confirmed Jacob Hansen Schermerhorn’s two house lots and courtyard in Beverwyck on May 1 Old Style. The photostat catalogue gives an impossible sixteenth-century date for the underlying Stuyvesant grant. The point locates Beverwyck. Schenectady County Historical Society, Historic Manuscripts D 727.',
+    'https://schenectadyhistorical.org/wp-content/uploads/2022/07/Historic-Manuscripts-Collection-Deeds-2021.pdf',[1007,2701]);
+  h('1662-11-12',null,'Marten’s / Van Slyck’s / Wemp’s Island • Stuyvesant patent','claim',
+    'Stuyvesant patented the Mohawk River island across the Binnen Kil from Schenectady to Jan Barentse Wemp and Jacques Cornelise Van Slyck, heir of his brother Marten. The Schenectady Historical Society has a photograph of the original (D 348A) and a translation (D 2122). The point marks the adjacent settlement. The island shore is absent.',
+    'https://schenectadyhistorical.org/wp-content/uploads/2022/07/Historic-Manuscripts-Collection-Deeds-2021.pdf#page=25',mohawkIslandVicinity);
+  h('1667-04-23',null,'Marten’s Island • Nicolls confirmation','claim',
+    'Governor Nicolls confirmed shares to Jacques Cornelise Van Slyck and Sweer Theunissen, husband of Wemp’s widow. The main island and smaller island comprised about 82 acres. The patent set aside twelve acres for Theunissen before the division. The point marks Schenectady opposite the islands. April 13 Old Style. Pearson, Schenectady Patent, p. 77, citing Patents 357, 1469 and 1474.',mohawkFlats,mohawkIslandVicinity);
+  h('1694-09-23',null,'Marten’s Island • Theunissen heirs’ share','claim',
+    'An English confirmatory patent granted Sweer Teunise’s heirs the specified island share and the smaller island behind it across a creek, together 22 morgens (44 acres). The point marks the neighboring Schenectady settlement. September 13 Old Style. Pearson, Schenectady Patent, pp. 77–78.',mohawkFlats,mohawkIslandVicinity);
+  h('1670-11-19',null,'Varkens / Hog Island • Bosboom confirmation','claim',
+    'The English patent confirmed Pieter Jacobse Bosboom’s claim to the small island north of Van Slyck’s Island, adjoining Sweer Teunise and Jacques Cornelise, about three morgens or six acres. In 1694 Mohawk sachem Rodè testified that Mohawk owners had granted Varkens Island to Marten Cornelise. The point marks nearby Schenectady. November 9 Old Style. Patents 651 and Colonial Manuscripts XXXIX:216, in Pearson, p. 79.',mohawkFlats,mohawkIslandVicinity);
+  h('1699-01-12',null,'Kruysbessen / Gooseberry Island • Schenectady allotment','claim',
+    'Justice Johannes Sanderse Glen and Schenectady’s common council conveyed this north-side island west of Spuyten Duyvel Island to Gysbert Gerritse Van Brakel. The price was 32 beavers, payable over three years. A conveyance to Jellis Fonda followed in 1702. The point marks the town near the islands. January 2, 1698/9 Old Style. Pearson, Schenectady Patent, p. 78, Toll Papers.',mohawkFlats,mohawkIslandVicinity);
+  h('1667-06',null,'Great Island at Niskayuna • Mohawk conveyance to Hilletie','claim',
+    'Mohawk owners conveyed the Great Island in the Mohawk River to Hilletie Cornelise Van Slyck (Van Olinda). Pearson gives June 1 and June 11 in different chapters. Month precision preserves the uncertainty. The island covered about 80 acres in Pearson’s account. Its outline is unavailable on this sheet. Pearson, Schenectady Patent, pp. 77 and 185.',mohawkFlats);
+  h('1668-05-18',null,'Great Island at Niskayuna • Nicolls confirmation','claim',
+    'Governor Richard Nicolls confirmed Hilletie Van Olinda’s island title after the Mohawk conveyance. May 8 Old Style. The island later passed to Johannes Clute. Pearson, Schenectady Patent, pp. 77 and 185.',
+    'https://www.schenectadyhistory.org/resources/patent/vanolinda.html');
+  h('1671-08-12',null,'Great Island at Niskayuna • ratification for Johannes Clute','claim',
+    'The New York governor and council ratified Hilletie and Pieter Van Olinda’s conveyance of the island to Johannes Clute. The deed is reported under March 4, 1669; the couple conveyed again in 1705/6. August 2 Old Style. General Entries IV, p. 283, in Pearson, Schenectady Patent, p. 77.',mohawkFlats);
+
+  const albanyManuscripts = 'https://newnetherlandinstitute.org/wp-content/uploads/2025/05/A_Guide_to_Dutch_Manuscripts_Relating_to_New_Netherland_in_United_States_Repositories_2015_update.pdf#page=44';
+  h('1665-03-31',null,'Moordenaers Kil • purchase by Teunissen, Cloet and Bruyn','claim',
+    'Indigenous sellers contracted with Juriaen Teunissen, Jan Cloet and Jan Hendrickssen Bruyn for land on the Moordenaers Kil. New York State Library manuscript 12303 preserves a photostat with a map. The guide gives March 21/31 and leaves the sellers unnamed. The accompanying plan has yet to be matched to the sheet. Gehring, Guide to Dutch Manuscripts, item 171.',albanyManuscripts);
+  h('1665-09',null,'Anahemsicos / Long Island • Van Schaeick and Schuyler deed','claim',
+    'An Indigenous deed to Goosten Gerritsz van Schaeick and Phillip Pietersz Schuyler identifies this island between the Second and Third Kils. The upper river and island are absent from the artwork. The manuscript guide gives September 11 without identifying the calendar. The inventory retains month precision. NYSL manuscript 13308, photostat, original unlocated. Gehring, Guide to Dutch Manuscripts, item 172.',albanyManuscripts);
+  h('1667-08-05',null,'Conestagioene / Niskayuna • two Mohawk River flats','claim',
+    'Mohawk owners conveyed two flats at Conestagioene to Barent Reyndertsz and Harmen Vedder on July 26 / August 5. The archived description identifies neither flat’s corners. A later confirmation addressed hunting and pasture rights. NYSL Albany Notarial Papers SC10031, box 1, A6. Dutch Settlers Society of Albany Yearbook VI, p. 17.',
+    'https://nysl.nysed.gov/msscfa/sc10031');
+  h('1682-03-14',null,'Conestagioene • confirmation reserving hunting rights','claim',
+    'Theodorake and the sachems Rhode and Saggodio confirmed the earlier conveyance to Claes van Bockhooven and titles to portions held by Barent Ryndertse and Harme Vedder. Theodorake released her reserved pasture right. Indigenous hunting rights remained expressly reserved. Robert Livingston certified the Dutch copy on March 4, 1681/2 Old Style. NYSL Fort Family Papers, SC11592, dated deed and translation.',
+    'https://nysl.nysed.gov/msscfa/sc11592-0');
+
+  li('1652-12-01',null,'Naiecq / Nyack • agreement with Van Werckhoven','claim',
+    'Mattano, Mattaveno and Cossikan agreed with Cornelis van Werckhoven on specified goods and a condition requiring the inhabitants to leave Naiecq. This supplements the November 22 conveyance. The point locates the Fort Hamilton vicinity. The written condition did not end Indigenous residence. Jasper Danckaerts described a Nyack village in 1679. NYSA A1810, XI:74b, Gehring, Correspondence, p. 187.',
+    'https://encyclopedia.nahc-mapping.org/document/indian-deed-nyack-long-island',[400,7365]);
+  h('1661-01-25',null,'Nanoseck / Little Cooper’s Island and Binnen Kil island share','claim',
+    'Syne, Capachick and Nachoman conveyed their interest in one half of an island opposite the farm of Volckert Jansen and Jan Thomassen, together with nearby Nanoseck. Abraham Staats and Rutger Jacobsz interpreted. The geographical identification is disputed in the printed edition. Early Records of Albany III, pp. 50–51, notarial papers fol. 52.',
+    'https://upload.wikimedia.org/wikipedia/commons/b/b9/Early_records_of_the_city_and_county_of_Albany_%28IA_earlyrecordsofci03alba%29.pdf#page=56');
+  h('1661-02-08',null,'Pachonakellick / Mahikanders Island • owners’ conveyance','claim',
+    'Maghsapeet (Machackniemanauw), Sansewanouwe, Paneenseen and Nipapoa conveyed their jointly held Hudson island opposite Bethlehem to Andries Herbertsen and Rutger Jacobsen. The subsequent March 10 provincial patent required surrender for compensation if the island fell within Rensselaerswyck. The sheet omits this island. NYSA A1809, IX:553–554. Fort Orange deeds and wills II, p. 285 records the same conveyance.',
+    'https://digitalcollections.archives.nysed.gov/index.php/Detail/objects/53722');
+  h('1663-10-04',null,'Schotack / Aepje’s Island and east-bank land • Wattavit conveyance','claim',
+    'Wattavit (Wattawit) and his mother Pepewits conveyed land to Jan Tomassen and Volckert Jansen Douw. Four witnesses later affirmed Wattavit’s title to the mainland where Machack Notas’s house stood. The purchasers reported that Rensselaer had forbidden their tenant to continue tilling the island. This sheet omits the island. Fort Orange declaration of May 14, 1664, Albany County Records, printed in Collections on the History of Albany IV, p. 353.',
+    'https://mckownville.org/historypages/3VanBaelsources/Page353collectionsonhis00muns-6.pdf#page=1');
+  h('1663-11-03',null,'Schotack / Aepjes Island • provincial patent','claim',
+    'The New Netherland government patented the island at Gooyers Kil and the east-bank parcel at Machak Notas’s former house to Volckert Jansen and Jan Tomassen. Rensselaer disputed cultivation in May 1664. The upper Hudson islands are absent from this sheet. Gehring, Guide to Dutch Manuscripts, item 170, manuscript 14008.',
+    'https://www.newnetherlandinstitute.org/application/files/7116/8372/5034/Guide_to_Dutch_Manuscripts.pdf#page=38');
+
   h('1500','1620','Mohican council country on the upper Hudson','indigenous','Stockbridge-Munsee history locates the central fire at Schodack Island and Mohican communities along the tidal river. The early date opens the map within that longer history. The artwork omits the upper river channel and its islands.',mohican);
   h('1620',null,'Mohican communities and the Hudson trade','indigenous','The Nation dates the wars with the Mohawk, epidemics and successive colonial land agreements to the 1620s–1700. These changed control of trade and settlement. The sources do not delineate one new border after the fighting.',mohican);
   h('1500',null,'Mohawk Valley and shared upland hunting grounds','indigenous','Mohawk villages moved within the Mohawk Valley. Mohawk and Mohican families also used the Adirondack uplands. Archaeology and oral history describe overlapping hunting and travel, with no surveyed division at the western edge.','https://home.nps.gov/articles/adirondacks-native-americans.htm');
   h('1677',null,'Haudenosaunee–English Covenant Chain councils','indigenous','Mohawk and other Haudenosaunee diplomats negotiated at Albany in 1677. The council established obligations between governments. No line of territorial cession follows from the alliance.','https://nysm.nysed.gov/sites/default/files/onondaga_and_empire_a.pdf');
   h('1600','1675','Wappinger and Esopus communities of the middle Hudson','indigenous','Munsee-speaking communities including Wappinger on the east bank and Esopus on the west used the middle valley and tributaries. The written names describe shifting associations. A riverbank alone would overstate their territorial separation.','https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7BC8F24162-F1BD-4EF4-B054-92AC3D00D0D1%7D');
   h('1675',null,'Mohican, Wappinger and Highlands alliances','indigenous','By 1675 a Mohican-led alliance involved Wappinger and Housatonic communities. Membership establishes diplomacy across the Highlands. The extent and duration of authority over individual valleys remain unresolved.','https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7BC8F24162-F1BD-4EF4-B054-92AC3D00D0D1%7D');
-  h('1683-08-18','1685-10-27','Wappinger agreement • Fishkill to Wappingers Creek','claim','Megriesken and other Wappinger signatories conveyed a tract on the east bank of the Hudson to Francis Rombout and Gulian Verplanck. The creek mouths and a distance measured by travel inland identify the tract. The sheet lacks control points for those calls. The Crown issued the related patent in 1685. Deed of 8 August 1683 Old Style, Book of Patents V, p. 72, transcribed in Hasbrouck, History of Dutchess County, pp. 35–37.','https://flexpub.com/epubs/history/epub/chap_0001_split_000');
-  h('1685-10-27',null,'Rombout Patent (Rumbout) • eastern Hudson bank','claim','New York letters patent confirmed the Fishkill tract to Francis Rombout, Jacobus Kip and Stephanus Van Cortlandt after the separate 1683 Wappinger deed. A Dutchess County historical reconstruction puts the tract at about 85,000 acres. The creek mouths and inland limit lack secure control points on the sheet. Holwell’s 1689 survey still showed Native fields and dwellings. Columbia, Philipse–Gouverneur family papers, item 131, certified copy dated 17 October 1685 Old Style.','https://www.dutchessny.gov/Graphics/Transformations_of_an_American_County_1683-1983_ocr.pdf');
+  h('1683-08-18','1685-10-27','Wappinger agreement • Fishkill to Wappingers Creek','claim','Megriesken and other Wappinger signatories conveyed a tract on the east bank of the Hudson to Francis Rombout and Gulian Verplanck. The creek mouths identify its river setting on the extended base map. The time spent traveling inland does not establish a surveyed inland perimeter. The Crown issued the related patent in 1685. Deed of 8 August 1683 Old Style, Book of Patents V, p. 72, transcribed in Hasbrouck, History of Dutchess County, pp. 35–37.','https://flexpub.com/epubs/history/epub/chap_0001_split_000');
+  h('1685-10-27',null,'Rombout Patent (Rumbout) • eastern Hudson bank','claim',
+    'New York letters patent confirmed the Fishkill tract to Francis Rombout, Jacobus Kip and Stephanus Van Cortlandt after the separate 1683 Wappinger deed. A Dutchess County historical reconstruction puts the tract at about 85,000 acres. The east-bank line extends from the Fishkill vicinity to Wappinger Creek and resumes north of the creek. Its endpoint approximates the patent’s 500 rods along the generalized modern bank from the north side of the mouth. Holwell’s 1689 survey depicts Native fields and dwellings. The sixteen-mile inland reach remains open. The 1753 dispute map and later Plum Point ruling document competing or later southern lines. Columbia, Philipse–Gouverneur family papers, item 131, certified copy dated 17 October 1685 Old Style.',
+    'https://genealogytrails.com/ny/putnam/history/pellatreau/introductorychapter.html',null,
+    {boundary: [
+      [[403,5064],[408,5044],[417,5041],[412,5014],[403,5010],[412,5004],
+        [412,4993],[420,4924],[431,4913],[451,4857],[489,4820],[509,4788],[510,4777]],
+      [[511,4772],[509,4763],[506,4761],[502,4763],[501,4757],[502,4751],
+        [509,4745],[512,4737],[517,4728],[517,4718]],
+    ]});
   h('1500','1626','Lenape communities of Manhattan and the estuary','indigenous','Lenape accounts identify this estuary as homeland. Seasonal gathering at Pagganck and travel on both rivers connect distinct local communities. The sources give no perimeter for an individual 1500 sachemship.',lenape);
   h('1500','1626','Lenape communities on Manahatta','indigenous','Lenape communities lived and tended fields on the island before contact. Other communities traveled here to trade and harvest. The shoreline locates that part of their homeland. Individual village territories and leadership in 1500 remain unresolved.','https://americanindian.si.edu/nk360/manhattan/native-people/native-people.cshtml',manhattan);
   h('1626','1643','Lenape communities in northern Manhattan','indigenous','Dutch accounts continue to place Indigenous communities on the north end after the reported purchase. Their village bounds and the extent of shared use across the rest of the island are unknown.','https://history.nycourts.gov/about_period/dutch-charters/',[570,6908]);
@@ -108,6 +282,25 @@ const pagganckShore = [[421,7229],[428,7225],[432,7226],[435,7229],[435,7234],
   h('1683-11-11',null,'Richmond County • Staten Island','english','The November 1 Old Style county act assigned all Staten Island to Richmond County. The fill follows the visible mainland of the island, clipped at the southwest artwork edge. The act also names several small offshore islands whose individual positions are unresolved here. The 1670 conveyance by Lenape leaders remains a distinct event.',countyAct,statenIslandGrantRing);
   h('1600',null,'Hackensack and Tappan communities','indigenous','The Hackensack and lower Passaic valleys, and the corridor between Hackensack and Hudson, appear in seventeenth-century records. Leaders from several communities later joined in the Staten Island conveyance. Their separate territorial limits remain unresolved.','https://www.nps.gov/pagr/learn/historyculture/upload/Paterson-Great-Falls-Historic-Resource-Study-2020-Final508-2.pdf');
   h('1643','1646','Lenape communities and New Netherland during Kieft’s War','contested','Massacres at Pavonia and Corlear’s Hook and attacks on outlying farms disrupted colonial settlement throughout the lower estuary. The 1645 peace did not establish a single new boundary.','https://www.nps.gov/sapa/planyourvisit/new-netherland-the-dutch-commercial-colony.htm');
+  // Budke's outline, fitted to eight places on both sides of the later
+  // provincial boundary. See grants-west.md for the disputed western reach.
+  const tappanPatent = [[383,6582],[433,6577],[472,6556],[498,6538],[518,6514],
+    [530,6493],[530,6482],[560,6446],[569,6420],[591,6405],[578,6397],[563,6368],
+    [554,6332],[553,6270],[550,6259],[541,6256],[459,6272],[442,6282],[441,6297],
+    [431,6306],[425,6320],[401,6331],[411,6345],[414,6366],[402,6386],[387,6393],
+    [381,6414],[372,6424],[368,6441],[361,6461],[334,6475],[325,6488],[308,6493],
+    [299,6504],[309,6507],[298,6522],[322,6525],[330,6532],[356,6536],[345,6557],
+    [323,6574],[322,6589],[339,6596],[342,6604]];
+  const oldTappan = 'https://www.oldtappan.net/media/attachments/2025/08/05/the-early-years-of-old-tappan.pdf';
+  h('1682',null,'Tappan • Memsche and fellow Lenape grantors','claim',
+    'Memsche and other Tappan Lenape grantors negotiated with Jan Pietersen Haring, Huybert Gerritsen Blauvelt and Adrian Lambertsen Smidt for the association. New Jersey authorized the purchase and New York later demanded proof of title. The point locates Tappan. The separate patent outline cannot establish the deed’s precise limits. Old Tappan, The Early Years, p. 1, gives March 17, 1682 without a calendar convention.',
+    oldTappan+'#page=1',[506,6453]);
+  h('1687-04-03','1691','Tappan patent • Town of Orange','deed-extent',
+    'Governor Dongan chartered the township for sixteen proprietors including three free Black men. The borough history reports about 16,000 acres. Budke’s outline runs from Sparkill Creek and the meadow along the ridge, north to the Greenbush vicinity and back by the Hackensack and Dwars Kill. The western reach and New York–New Jersey jurisdiction were disputed. March 24, 1686/7 Old Style. Old Tappan, The Early Years, pp. 1–2.',
+    oldTappan+'#page=2',tappanPatent);
+  h('1691',null,'Tappan • Orange township and county court','english',
+    'The first Orange County courthouse at Tappan documents local government under English New York. Dutch-speaking settlers and free Black proprietors held the township lands, and some households enslaved workers. The outline shows the approximate township described in the patent, not the county or continuous occupation. The Hackensack margin and provincial line remained uncertain. Historic Courthouses of New York State, Rockland County.',
+    'https://history.nycourts.gov/wp-content/uploads/2019/02/Books_Historic-Courthouses.pdf#page=188',tappanPatent);
   const kingstonRecords = 'https://upload.wikimedia.org/wikipedia/commons/a/a7/Historical_account_and_inventory_of_records_of_the_city_of_Kingston_%28IA_historicalaccoun00univ%29.pdf';
   h('1659-09-21','1660-07-15','First Esopus War','contested','Violence centered on the Dutch settlement above Esopus Creek. Effective control beyond the stockade varied.',kingstonRecords);
   h('1660-07-15','1663-06-07','First Esopus peace with New Netherland','indigenous','The peace articles identify Esopus parties who negotiated with the Dutch authorities. The stockade and the places used by the signatories do not supply a closed jurisdiction.','https://encyclopedia.nahc-mapping.org/document/articles-peace-concluded-esopus-indians');
@@ -144,6 +337,19 @@ const pagganckShore = [[421,7229],[428,7225],[432,7226],[435,7229],[435,7234],
   h('1624','1625','West India Company settlers on Nutten Island','dutch',
     'Walloon settlers wintered on the island called Pagganck by the Lenape before moving to Manhattan in 1625. The outline locates the small island on the historical artwork. The settlers’ individual structures and the earlier Lenape gathering places are unlocated.',
     nuttenHistory,pagganckShore);
+  const nuttenTransfer = 'https://npshistory.com/publications/gois/hsr-fort-jay-2005.pdf#page=34';
+  h('1664-09-08','1673-08-09','Nutten Island • English governors’ estate','english',
+    'New York’s English governors continued the Dutch directors’ use of Pagganck for private benefit after the 1664 transfer. The outline follows the original island on the artwork, excluding later landfill. NYC Landmarks Preservation Commission, Governors Island Historic District, PDF p. 12.',
+    'https://s-media.nyc.gov/agencies/lpc/lp/1946.pdf#page=12',pagganckShore);
+  h('1673-08-09','1674-11-10','Nutten Island • New Orange interlude','dutch',
+    'The island passed with New York Harbor under the restored Dutch government. The dates follow the harbor handovers. No separate settlement or change of tenants is inferred. National Park Service, Fort Jay Historic Structure Report, PDF p. 34.',
+    nuttenTransfer,pagganckShore);
+  h('1674-11-10','1699','Nutten Island • restored English provincial estate','english',
+    'The island returned to English provincial administration with the harbor in 1674. Its later statutory reservation for the governors was separate. The outline uses the same historical island shore.',
+    nuttenTransfer,pagganckShore);
+  h('1699',null,'Governors Island • Nutten Island reserved for the governors','english',
+    'The provincial legislature included Nutten Island among the lands reserved for the governors and commanders in chief. The outline omits the other properties named in the act. The 1699 act was repealed in 1702, beyond this timeline.',
+    'https://upload.wikimedia.org/wikipedia/commons/d/da/Treatise_upon_the_estate_and_rights_of_the_corporation_of_the_city_of_New_York%2C_as_proprietors_%28IA_cu31924070686765%29.pdf#page=128',pagganckShore);
   h('1639','1664-09-08','Noten Eylandt • Dutch mill and farm island','dutch',
     'The 1639 Manatus map depicts the windmill and identifies the island with Wouter van Twiller. Company and private title accounts differ after the recorded 1637 Lenape conveyance. The outline follows the small historical island and excludes the modern landfill addition. The fields and mill occupied part of the island.',
     nuttenHistory,pagganckShore);
@@ -196,12 +402,67 @@ const pagganckShore = [[421,7229],[428,7225],[432,7226],[435,7229],[435,7234],
   h('1673-08-28','1673-12-27','Haarlem • recorded oaths of allegiance','dutch','The surviving August 28 roll names those who took the oath at Haarlem. It establishes local allegiance months before Colve’s December letter. New York State Archives A1881, volume 23, folio 276.','https://upload.wikimedia.org/wikipedia/commons/c/cb/Calendar_of_historical_manuscripts_in_the_office_of_the_secretary_of_state%2C_Albany%2C_N.Y._%28IA_cu31924092229446%29.pdf#page=40',haarlemLots);
   const fordhamStreet = [[625,6833],[628,6834],[626,6841],[624,6846],[622,6847],[624,6841],[625,6838]];
   const threeFarms = [[632,6793],[638,6792],[643,6793],[643,6796],[637,6797],[632,6796]];
+  const lowerMillSite = [651,6713];
   h('1645',null,'Saeghkil • Van der Donck’s original mill grant','claim',
-    'Van der Donck’s petition of May 26, 1653 recites his 1645 grant at the Saw Mill River and separately seeks protection of his lands at Paperinemin (Spuyten Duyvil). This record identifies the Yonkers river mouth geographically. The stream and original parcel corners cannot be identified reliably on the artwork. NYSA A1810, 11:80a.',
-    archive+'petition-adriaen-van-der-donck-concerning-land-granted-him-saeghkil-1645',[660,6580]);
+    'Van der Donck’s petition of May 26, 1653 recites his 1645 grant at the Saw Mill River and separately seeks protection of his lands at Paperinemin (Spuyten Duyvil). The point locates the later mill district near the mouth in Yonkers. The original parcel corners remain unknown. NYSA A1810, 11:80a.',
+    archive+'petition-adriaen-van-der-donck-concerning-land-granted-him-saeghkil-1645',lowerMillSite);
   h('1646',null,'Nepperhaem / Colen Donck • patroonship claim','claim',
     'Adriaen van der Donck’s estate reached inland toward the Bronx River from the east bank of the Hudson. The 1666 English confirmation recites limits at Mackassin, Nepperhaem, Spuyten Duyvil and Paperinemen. The archaeological reconstruction and confirmed deed identify the region but differ in the precision of the north reach. The point identifies the lower estate locality near Kingsbridge. The missing tributary controls leave the full perimeter unresolved.',
     'https://s-media.nyc.gov/agencies/lpc/arch_reports/54.pdf#page=53',[632,6822]);
+  const manorCharter = 'https://upload.wikimedia.org/wikipedia/commons/f/f6/Origin_and_history_of_manors_in_the_province_of_New_York_and_in_the_county_of_Westchester_%28microform%29_%28IA_cihm_04219%29.pdf#page=';
+  const hallHistory = 'https://archive.org/download/philipsemanorhal04hall/philipsemanorhal04hall.pdf#page=';
+  const lowerMills = [[644,6717],[649,6709],[654,6708],[658,6714],
+    [658,6721],[651,6724],[645,6722]];
+  const upperMills = [[722,6251],[728,6248],[734,6248],[737,6254],
+    [731,6259],[724,6259]];
+  // Partial Pocantico mill grant. Offset the lower reach 400 twelve-foot
+  // rods to north and south. Stop where the stream turns north above the mill.
+  const pocanticoMillGrant = [[710,6206],[716,6204],[718,6211],[724,6211],
+    [725,6215],[730,6216],[737,6208],[737,6288],[730,6296],[725,6295],
+    [724,6291],[718,6291],[716,6284],[711,6286],[713,6278],[697,6267],
+    [701,6255],[709,6248],[707,6235]];
+  h('1666-10-18',null,'Nepperhaem • Nicolls confirmation to the O’Neales','claim',
+    'Governor Nicolls patented the former Van der Donck lands to Hugh O’Neale and Mary, Van der Donck’s widow. The recital names Meccackassin, Nepperhan, Shorackkapock, Paparinnomo and the Bronx River. The point marks the mill locality. Later excepted purchases prevent using the whole tract as a single estate. October 8 Old Style. De Lancey, p. 160a.',
+    manorCharter+156,lowerMillSite);
+  h('1666-11-09',null,'Yonkers • O’Neale assignment to Elias Doughty','claim',
+    'Hugh and Mary O’Neale assigned their interest in the confirmed tract to Elias Doughty of Flushing. The mill point identifies the estate vicinity. The transfer preceded Doughty’s separate sales of portions of the land. October 30 Old Style. De Lancey, p. 160a.',
+    manorCharter+156,lowerMillSite);
+  h('1672-12-09','1673-08-09','Yonkers • working mill under Delaval, Lewis and Philipse','english',
+    'Elias Doughty assigned the remaining Yonkers plantation to Thomas Delaval, Thomas Lewis and Frederick Philipse on November 29 Old Style. A subsequent wage suit documents the working watermill. The small outline locates the riverside mill precinct at Nappeckamack, not the entire estate. Hall, pp. 62–64.',
+    hallHistory+100,lowerMills);
+  h('1674-08-21','1674-11-10','Yonkers • mill employment before the New Orange court','dutch',
+    'Miller Martin Hardwyn sued Philipse and Lewis over his discharge. The New Orange court proceedings show jurisdiction over this mill during the Dutch restoration. The date is the hearing, with the earlier local transition uncertain. Hall, pp. 63–64.',
+    hallHistory+101,lowerMills);
+  h('1674-11-10','1685-03-01','Yonkers • Lower Mills under restored New York','english',
+    'The English provincial handover returned the working mill district to New York. The outline uses the Yonkers river mouth and Manor Hall site. Later reconstruction of the mills and changes to the channel prevent a building-level plan. Hall, pp. 62–66.',
+    hallHistory+102,lowerMills);
+  h('1680-04-11',null,'Pocanteco / Wackandeco • Andros mill grant','deed-extent',
+    'Andros granted Frederick Philipse mill rights and land on either side of the Pocantico, reciting an earlier Indigenous conveyance. The lower reach shows 400 rods of twelve feet north and south of the creek. It stops above the mill, where the channel turns north. The patent extends upstream, limiting the south side at Nippiorha if reached. April 1 Old Style. De Lancey, p. 160b.',
+    manorCharter+157,pocanticoMillGrant);
+  h('1680-11-04',null,'Wigquaskeek • lands toward Sepackena Creek','claim',
+    'Dongan’s confirmation recites a separate October 25 Old Style purchase by Philipse from Goharius, brother of Weskora. It refers to Sepackena Creek and the possible northeast course of the Pocantico. The point marks the latter river’s mill area. The alternative course and creek identification remain open. De Lancey, p. 160b.',
+    manorCharter+157,[730,6255]);
+  h('1681',null,'Bissightick • agreement northward to Philipse’s earlier lands','claim',
+    'Goharius, Cobus and Togquanduck conveyed land to Frederick Philipse. The inland call depends on whether the line meets the Saw Mill River or runs to the head of the Pocantico. The point locates the Irvington vicinity. The manor recital and Hall give different days in 1681. De Lancey, p. 160c.',
+    manorCharter+158,[722,6374]);
+  h('1682',null,'Lawrence’s plantation • Wickers Creek and Bissightick','claim',
+    'Philipse’s deed refers to a line east from the mouth of Weghquegsik to Nippiorha and then along its west side. The point locates the Wickers Creek mouth at Dobbs Ferry. The Bissightick limit remains unregistered. The charter recital gives April 8 and the state museum cites April 13. New York State Museum Record 5, Wickers Creek.',
+    'https://nysm.nysed.gov/sites/default/files/nysmrecord-vol5-1.pdf#page=44',[697,6467]);
+  h('1682-05-21','1693-06-22','Pocantico • Upper Mills recorded in Connecticut’s protest','english',
+    'Connecticut’s General Assembly complained that Philipse was building mills and other improvements under New York authority within land Connecticut claimed for Rye. New York rejected that interpretation. The small outline locates the works near the millpond. Both governments were English. May 11 Old Style, Hall, pp. 67–69.',
+    hallHistory+105,upperMills);
+  h('1682-09-16',null,'Wegquaskeek • tract south toward the Yonkers rock','claim',
+    'Warramanhack, Esparamogh, Anhock and others conveyed land to Philipse between the great stone at the old Yonkers limit, Nipperha and Wegquaskeek. The point locates Wickers Creek. The deed recital alternates between the east and west banks, and the rock is unregistered. September 6 Old Style. De Lancey, p. 160c.',
+    manorCharter+158,[697,6467]);
+  h('1684-05-17',null,'Nippiorha to the Bronx River • eastern addition','claim',
+    'Sapham, Goharius and Kakingsigo conveyed land east of the Saw Mill River to Frederick Philipse. The northeast course to the Bronx and the return toward the Yonkers line lack a verified turning point. The point marks the Saw Mill valley near the older purchases. May 7 Old Style. De Lancey, p. 160c.',
+    manorCharter+158,[782,6467]);
+  h('1684',null,'Dongan confirmation • lands around Wigquaskeek','claim',
+    'Dongan confirmed several earlier conveyances to Frederick Philipse, including the lands around the operating Pocantico mills. The manor recital gives both September and December 23 for this confirmation. The point marks the mill locality, leaving the inland parcel divisions open. De Lancey, pp. 160b–c.',
+    manorCharter+157,[730,6255]);
+  h('1685-03-01','1693-06-22','Yonkers • Dongan confirmation of Upper Yonkers','english',
+    'Dongan confirmed the 7,708-acre estate for the Delaval, Philipse and Lewis interests. The description excludes Francis French and associates’ Mile Square and runs along the Betts, Tippett and Heddy purchases. Only the Lower Mills precinct in Upper Yonkers is drawn. Other farms had separate titles. February 19, 1684/5 Old Style. De Lancey, p. 160a.',
+    manorCharter+156,lowerMills);
   const fordhamMap = 'https://s-media.nyc.gov/agencies/lpc/arch_reports/43.pdf#page=18';
   h('1669-08-10','1671-11-23','Fordham • tenant village at the wading place','english','The contemporary Draught of Fordham and the Meadow shows tenant houses in a row on the east bank of the Harlem River near the wading place. On May 3 Old Style Lovelace gave Archer leave to settle sixteen families. The outline approximates the shoreward part of the village street, on the mainland opposite the eastern entrance of Spuyten Duyvil Creek. Law Papers I, p. 12; NYC archaeological report 43, figure 6.',fordhamMap,fordhamStreet);
   h('1671-11-23','1673-08-09','Fordham • village under Archer’s manor','english','Lovelace’s November 13 Old Style patent identifies an existing village and establishes Archer’s manor. The outline follows the inhabited street documented in the earlier survey. The patent claimed a much wider tract toward the Bronx River. New York Patents IV, pp. 83–85.','https://hpsbg.weebly.com/uploads/2/3/6/6/2366012/1848_history_of_county_-_bolton.pdf#page=359',fordhamStreet);
@@ -220,7 +481,9 @@ const pagganckShore = [[421,7229],[428,7225],[432,7226],[435,7229],[435,7234],
   h('1674-11-10','1677','Kingston under New York','english','The town returned to English government in the existing enclosure. The county archaeological reconstruction identifies a southward extension by 1670. Only the approximate town seat is located.','https://clerk.ulstercountyny.gov/node/56148',kingston);
   h('1677','1695','Kingston • final southern stockade extension','english','The county dates the last enlargement of the palisade to 1677. The Esopus and Rondout creek locations on this artwork do not register its street corners reliably.','https://clerk.ulstercountyny.gov/node/56148',kingston);
   h('1695',null,'Kingston • Miller’s stockade plan','english','John Miller located the gates, the blockhouse and a separately fortified portion inside the town. Ulster County’s excavation report overlays the earlier construction phases on the plan. The printed town seat locates this defended district at regional scale.','https://clerk.ulstercountyny.gov/sites/default/files/resources/Persen%20House%20Archaeological%20Excavations%20Vol.1%2C%202004_compressed.pdf',kingston);
-  h('1677',null,'New Paltz • English patent','claim','Governor Andros granted the patent following negotiations with Esopus owners. The grant extended inland from the Hudson. The point locates the later settlement on the Wallkill. Survey corners remain unregistered.','https://dos.ny.gov/system/files/documents/2020/06/lloydappb.pdf',[228,4537]);
+  h('1677-06-05',null,'New Paltz • preliminary Esopus land agreement','claim','Twelve Huguenot purchasers led by Louis DuBois presented a written agreement offering goods for the right to settle on approximately 40,000 acres. Governor Andros conditioned the patent on payment before him or the Esopus magistrates. The Wallkill locality point does not delineate the original tract. New Paltz Town Records, land agreement of May 26 Old Style.','https://www.huguenotstreet.org/historical-markers-new-paltz',[228,4537]);
+  h('1677-09-25',null,'New Paltz • Hurley conveyance and acknowledgment of payment','claim','Matsayay, Asserwvaka and the other Esopus owners signed or marked the acknowledgment at Hurley, recording compensation and conveying land and free passage to Louis DuBois and his associates. The document includes marks by women and men. The point locates the related Wallkill settlement. The bounds remain unregistered. New Paltz Town Records, land agreement, folio 3, September 15 Old Style.','https://nyheritage.contentdm.oclc.org/digital/collection/nptr/id/55/',[228,4537]);
+  h('1677-10-09',null,'New Paltz • English patent','claim','Governor Edmund Andros patented the township to Louis DuBois and eleven associates after the Esopus agreement. It extended inland from the Hudson and authorized a highway to Rondout Creek. The point locates the later settlement on the Wallkill. Survey corners remain unregistered. September 29 Old Style. New Paltz Town Records, original 1677 patent.','https://www.huguenotstreet.org/new-paltz-town-records',[228,4537]);
   h('1661','1662','Mohawk grant at Schenectady','claim','Mohawk representatives granted land at the Great Flats. Van Curler sought Dutch permission to settle it. The deed is distinct from the later town and grant of individual lots.','https://schenectadyhistory.org/resources/mvgw/history/021.html',[683,2285]);
   h('1662','1664-09-24','Schenectady • Dutch settlement','dutch','Settlers laid out a community on the Mohawk flats. The point is extrapolated in the part of the artwork lacking the Mohawk River.','https://schenectadyhistory.org/resources/mvgw/history/021.html',[683,2285]);
   h('1664-10-05','1673-08-09','Schenectady under Albany court','english','English officials extended Albany’s court to Schenectady and Rensselaerswijck.',fortCourt,[683,2285]);
@@ -273,6 +536,116 @@ const pagganckShore = [[421,7229],[428,7225],[432,7226],[435,7229],[435,7234],
   const westchester = [738,6901];
   // West bank of the tidal creek at the landing and village green.
   const westchesterVillage = [[735,6898],[738,6896],[741,6898],[741,6904],[738,6906],[735,6903]];
+  // Jenkins's historical holdings plate (PDF p. 127) registered to the
+  // Harlem and Bronx mouths, Westchester landing and the islands in the Sound.
+  // Match shared edges. Leave the disputed Sackwrahung strip open.
+  const jenkins = 'https://tile.loc.gov/storage-services/public/gdcmassbookdig/storyofbronxfrom00jenk/storyofbronxfrom00jenk_bw.pdf#page=';
+  const bolton = 'https://hpsbg.weebly.com/uploads/2/3/6/6/2366012/1848_history_of_county_-_bolton.pdf#page=';
+  const westFarms = [[651,6902],[666,6900],[665,6924],[666,6946],[670,6951],[687,6957],
+    [675,6975],[660,6974],[650,6951],[640,6942],[643,6928]];
+  const morrisania = [[579,6927],[595,6923],[604,6898],[651,6902],[643,6928],[640,6942],
+    [628,6970],[621,6980],[600,6981],[588,6969],[582,6958]];
+  const fordhamManor = [[625,6830],[686,6830],[677,6866],[680,6875],[666,6900],
+    [651,6902],[604,6898],[586,6898],[595,6877],[613,6854]];
+  const westchesterDistrict = [[686,6830],[725,6820],[750,6826],[775,6840],[782,6881],
+    [766,6895],[744,6909],[732,6921],[705,6914],[688,6924],[665,6924],[666,6900],[680,6875],[677,6866]];
+  const blackRock = [[688,6924],[705,6914],[715,6957],[723,6966],[723,6978],
+    [703,6965],[687,6957],[670,6951],[676,6945]];
+  const groveFarm = [[739,6926],[759,6931],[769,6942],[766,6954],[758,6955],
+    [749,6960],[756,6978],[748,6978],[741,6960]];
+  h('1663',null,'West Farms • Jessup and Richardson purchase','deed-extent',
+    'Nine Indigenous owners conveyed land to Edward Jessup and John Richardson. Jenkins dates the transaction March 12, 1663 and places the north line near the middle of the lower lake in Bronx Park. The outline follows the Bronx River and the south shore. Rival identifications of Sackwrahung leave a gap at the southwest. Jenkins, pp. 42–43 and historical holdings plate.',
+    jenkins+82,westFarms);
+  h('1666-05-05','1673-08-13','West Farms • Twelve Farms patent','english',
+    'Richard Nicolls confirmed the tract in two equal shares to Jessup and Richardson of Westchester. It became twelve farms, including the planting lands later called Hunt’s Point. The approximate district runs down the west bank of the Bronx to the East River. The proprietors and the Morrises disagreed over the southwestern corner. April 25 Old Style. Jenkins, pp. 42–43.',
+    jenkins+82,westFarms);
+  h('1666',null,'Sackwrahung • disputed corner of West Farms','contested',
+    'West Farms identified the boundary with Bungay Creek. The Morris family claimed it lay farther east at Wigwam Brook, also called Leggett’s Creek. The point locates the disputed strip between the readings. Jenkins traces the dispute through 1740. The surrounding polygons omit that strip. Jenkins, p. 43.',
+    jenkins+83,[641,6959]);
+  h('1668-06-30',null,'Planting Neck • Hunt’s Point conveyance','claim',
+    'Robert Beachem and Elizabeth, formerly Edward Jessup’s wife, transferred Jessup’s planting lands and associated rights to Thomas and Elizabeth Hunt. The point places the neck within West Farms. The deed did not transfer the entire patent. June 20 Old Style. Jenkins, pp. 42–43.',
+    jenkins+82,[666,6959]);
+  h('1673-08-22','1674-11-10','West Farms • farms under the Westchester magistrates','dutch',
+    'The Dutch council received Westchester’s submission and authorized local magistrates. The Twelve Farms formed part of that community. The outline keeps the same approximate holdings and leaves out the disputed southwest corner. NYC archaeological report 992, PDF p. 34.',
+    'https://s-media.nyc.gov/agencies/lpc/arch_reports/992.pdf#page=34',westFarms);
+  h('1674-11-10',null,'West Farms • restored provincial jurisdiction','english',
+    'The handover returned the Westchester farms to English administration. The outline follows the earlier farm district west of the Bronx River. The dispute with the Morrises over the south shore continued. Jenkins, pp. 42–43 and historical holdings plate.',
+    jenkins+127,westFarms);
+  h('1670-08-20','1676-04-04','Broncksland • Edsall conveyance to the Morrises','claim',
+    'Samuel Edsall conveyed the estate opposite Harlem to Richard and Lewis Morris. Richard and Sarah Morris lived here. During the Dutch restoration Governor Colve questioned Lewis’s interest as a Barbados resident before allowing his claim. The point places the old estate before its enlargement. August 10 Old Style. Jenkins, pp. 63–64.',
+    jenkins+105,[598,6965]);
+  h('1676-04-04','1697-05-18','Broncksland • Andros confirmation and enlargement','english',
+    'Edmund Andros confirmed Colonel Lewis Morris’s improved estate and added a surveyed 1,420 acres according to the later charter. The approximate district runs from Harlem River by Daniel Turner’s land to Archer’s line and the Richardson and Hunt holdings, then to the Sound. The disputed lower creek strip is omitted. March 25 Old Style. De Lancey, p. 158.',
+    manorCharter+149,morrisania);
+  h('1697-05-18',null,'Morrisania • manor and mill','english',
+    'Benjamin Fletcher established the manor for Lewis Morris, the colonel’s nephew. The charter gives 1,920 acres in all, inconsistent with adding its individual figures. The mapped district retains the earlier occupied estate between Harlem River and West Farms, excluding the disputed stream frontage. May 8 Old Style. New York Patents VII, transcribed in De Lancey, pp. 158–159.',
+    manorCharter+149,morrisania);
+  h('1671-11-23','1673-08-09','Fordham • manorial farm district','english',
+    'Francis Lovelace granted John Archer a manor around the existing tenant village. The approximate farm district runs east from the Harlem River near the wading place to the Bronx River and returns by the Hunt and Turner lands. The disputed meadow west of the village is excluded. November 13 Old Style. De Lancey, pp. 159–160. Jenkins, pp. 61–62.',
+    manorCharter+151,fordhamManor);
+  h('1673-10-04','1674-11-10','Fordham • farms under elected local officers','dutch',
+    'The Dutch council accepted Fordham’s right to nominate magistrates after complaints about Archer. He relinquished governmental authority and kept his property. The occupied district follows the earlier farm bounds approximately. No new survey accompanied the decision.',
+    archive+'complaint-inhabitants-fordham-against-john-archer',fordhamManor);
+  h('1674-11-10',null,'Fordham • restored provincial farm district','english',
+    'English provincial government resumed over the tenant farms between the Harlem and Bronx rivers. The perimeter follows the approximate earlier district. Foreclosure and the subsequent bequest to the Dutch Reformed congregation changed its ownership. Jenkins, pp. 61–62 and historical holdings plate.',
+    jenkins+127,fordhamManor);
+  h('1684-11-30',null,'Fordham • Steenwyck bequest','claim',
+    'After foreclosure on John Archer, Cornelius and Margaretta Steenwyck left Fordham to the Nether Reformed Dutch congregation in New York. The point locates the tenant village. Jenkins reports uncertainty about 300 acres said to have remained with Archer’s family. Will of November 20 Old Style. Jenkins, p. 62.',
+    jenkins+104,[625,6840]);
+  h('1667-02-25','1673-08-13','Westchester • Nicolls township patent','english',
+    'Nicolls confirmed town rights to John Quimby, John Ferris, Nicholas Baily, William Betts and Edward Waters for the freeholders. The cultivated district around the landing is shown approximately from the Bronx River toward Hutchinson River. The patent reached from Broncksland to Pell’s purchase. Its indefinite northern range, separately granted necks and Eastchester are omitted. February 15 Old Style. Bolton II, pp. 171–174.',
+    bolton+191,westchesterDistrict);
+  h('1673-08-22','1674-11-10','Oostdorp • district of the Westchester magistrates','dutch',
+    'The Dutch council authorized Westchester to nominate two magistrates. They sat with the Eastchester representative to hear larger cases. The outline approximates the existing district around the village, excluding separately granted shore necks and the northern range.',
+    oaths,westchesterDistrict);
+  h('1674-11-10','1687-01-16','Westchester • restored English township district','english',
+    'The provincial handover restored English administration to Westchester’s farms. The township retained its earlier limits subject to separate grants. The outline places the settled district near the village west of Pell’s land. Bolton II, pp. 173–174.',
+    bolton+193,westchesterDistrict);
+  h('1687-01-16','1696-04-26','Westchester • Dongan confirmation to twelve trustees','english',
+    'Dongan vested the common estate in twelve freeholders, preserving earlier quit-rents. His northern bounds referred to the O’Neal and Pell patents. In October 1687 trustees ordered the line checked with Indigenous residents. The map retains the settled portion because the full lines are uncertain. January 6, 1686 read as Old Style. Bolton II, pp. 173–174, 185–187.',
+    bolton+194,westchesterDistrict);
+  h('1692-06-06',null,'Maminepoe and Wampage • whitewood reservation','claim',
+    'Maminepoe and Wampage, also called Ann-hook, conveyed their interests east of the Bronx River to Westchester’s trustees, expressly retaining use of whitewood trees for themselves. The deed names pines, the head of Rattlesnake Brook and Pell’s marked trees. The point locates the receiving town because those corners remain uncertain. May 27 Old Style. Bolton II, pp. 175–176.',
+    bolton+195,westchester);
+  h('1696-04-26',null,'Westchester • borough charter and mayor’s court','english',
+    'Benjamin Fletcher incorporated the mayor, aldermen and commonalty. Caleb Heathcote organized the borough government on June 6 Old Style. The outline follows the earlier settled township near the landing. The wider patent claims and separately patented properties remain distinct. Charter of April 16 Old Style. Jenkins, p. 71. Bolton II, pp. 184–187.',
+    jenkins+115,westchesterDistrict);
+  h('1646','1665-10-09','Coornel • original Dutch ground brief','claim',
+    'Willem Kieft granted Thomas Coornel land extending east-southeast from the Bronx River along the East River to a creek behind the marsh. The point places the later Black Rock farm. June 26 in the transcription conflicts with July 26 in the catalogue. New York State Archives A1880, GG 150.',
+    archive+'patent-thomas-coornel-land-east-river',[700,6952]);
+  h('1665-10-09','1667-04-25','Cornell’s Neck • possession awarded against Pell','english',
+    'Thomas Cornell’s daughter Sarah Bridges and her husband successfully defended the Dutch grant against Thomas Pell. The court ordered the sheriff to put them in possession. The outline approximates the later confirmed neck between Barrett’s and Pugsley’s creeks, now Clason Point. Verdict of September 29 Old Style. Jenkins, pp. 49–50, 402.',
+    jenkins+91,blackRock);
+  h('1667-04-25','1673-08-13','Black Rock • Willett confirmation','english',
+    'Nicolls confirmed the tract to William Willett, Thomas Cornell’s grandson. Barrett’s Creek ran to Black Rock at the Bronx River. Wilkins’s or Pugsley’s Creek closed the other side. Their heads formed the north line. Those streams are generalized in the artwork, so the approximate outline follows the intervening peninsula. April 15 Old Style. Jenkins, p. 402.',
+    jenkins+520,blackRock);
+  h('1674-11-10',null,'Black Rock • restored English jurisdiction','english',
+    'English jurisdiction returned over the Willett farm. The outline follows the creek-bounded neck in the earlier patent. The Dutch takeover interrupted English government, but local administration of this separately granted farm in 1673–74 remains uncertain. Jenkins, pp. 402–403.',
+    jenkins+520,blackRock);
+  h('1643-07-06',null,'Throg’s Neck • Trockmorton grant in Vrelant','claim',
+    'Willem Kieft granted Jan Trockmorton land along half a mile of East River between two waterways meeting at high tide. The referenced survey has not been matched. The point places the neck. Later litigation limited successor interests. New York State Archives A1880, GG 78.',
+    archive+'patent-john-trockmorton-land-along-east-river',[778,6936]);
+  h('1657-07-09',null,'Oostdorp • proposed town bounds and reserved farms','claim',
+    'Westchester produced a Dutch order for a town four English miles square and farm reservations at Throckmorton’s and Cornell’s necks. The town later lost its claim to Throckmorton’s Neck. The order supplies no registered corners for the proposed square. Albany Court of Assizes, quoted by Bolton II, pp. 148–149.',
+    bolton+168,westchester);
+  h('1666-09','1667-12-14','Throckmorton’s Neck • Hunt possession recognized','english',
+    'In September the Court of Assizes rejected the town’s title and limited Augustine Hermans’s claim to fifty morgens with meadow. It recognized Thomas Hunt Senior in possession of thirty-four morgens within that total, saving Spicer’s rights. The point places the farm because the earlier subdivision is uncertain. Bolton II, pp. 148–149.',
+    bolton+168,[752,6941]);
+  h('1667',null,'New Found Passage and Horseneck • Townsend grant','claim',
+    'Richard Nicolls granted Roger Townsend fifteen acres at the southeast end of Throckmorton’s Neck and about as much on adjoining Horseneck, which the record calls unoccupied. January 7 as printed, calendar year uncertain. The point places the southeast end only. Bolton II, p. 149.',
+    bolton+169,[818,6965]);
+  h('1667-12-14','1673-08-13','Grove Farm • Nicolls patent to Thomas Hunt','english',
+    'Thomas Hunt Senior’s 1694 will dates his patent to December 4 Old Style. The earlier assize record confirms his possession. The later Dongan patent locates this holding on Spicer’s and Brockett’s necks between Westchester Creek and a cove on the Sound. The approximate footprint leaves the wider Throgs Neck claims separate. Bolton II, pp. 148–151.',
+    bolton+171,groveFarm);
+  h('1669',null,'Throckmorton’s Neck • Spicer’s thirty acres','claim',
+    'Bolton reports thirty acres granted to Mrs. Micah Spicer and cites her November 5 suit for the land. The point places the general vicinity of Spicer’s Neck. Its relation to the Hunt holding remains unresolved. Albany Assize Records, p. 225, cited in Bolton II, p. 149.',
+    bolton+169,[751,6948]);
+  h('1674-11-10','1687-01-22','Grove Farm • restored provincial jurisdiction','english',
+    'Provincial jurisdiction returned to the English over the Hunt farm by Westchester harbor. The outline follows the two necks identified in the later confirmation. The local government of the farm under Dutch rule in 1673–74 remains uncertain. Bolton II, pp. 149–151.',
+    bolton+169,groveFarm);
+  h('1687-01-22',null,'Grove Farm • Spicer’s and Brockett’s necks confirmed','english',
+    'Dongan confirmed the house, land and meadow to Thomas Hunt, including rights to graze and cut wood in Westchester’s commons. The outline approximates the two necks from Westchester Creek to the eastern cove. The northern swamp is generalized. Jenkins records a Siwanoy burial place here. January 12, 1686/7 Old Style, James II’s second year. Bolton II, pp. 149–151. Jenkins, p. 410.',
+    bolton+170,groveFarm);
   const mamaroneckDocuments = 'https://upload.wikimedia.org/wikipedia/commons/c/cb/History_of_the_town_of_Mamaroneck_in_the_county_of_Westchester_and_state_of_New_York_%28microform%29_%28IA_cihm_04218%29.pdf';
   const mamaroneckHarbor = [941,6675];
   const mamaroneckLots = [[904,6687],[916,6679],[929,6670],[941,6659],
@@ -295,6 +668,50 @@ const pagganckShore = [[421,7229],[428,7225],[432,7226],[435,7229],[435,7234],
   h('1697-01-29','1700-10-21','Rye • Connecticut resumes local protection','english','On January 19 Old Style residents sought and received protection from Connecticut. Connecticut appointed a local justice while New York continued to assert its jurisdiction. Both provinces claimed the same settled neck.',ryeRecords,peningoSettlement);
   h('1700-10-21',null,'Rye • local jurisdiction returned to New York','english','After the Crown confirmed the boundary, Connecticut formally released Rye on October 10 Old Style. The Gregorian equivalent is October 21 in 1700. New York resumed administration of the established mainland town.',ryeRecords,peningoSettlement);
   const tenFarms = [770,6786];
+  const pellNeck = [[773,6831],[786,6825],[798,6832],[810,6836],[819,6845],
+    [815,6855],[812,6869],[805,6869],[802,6851],[795,6854],[783,6845]];
+  const pelhamShore = [[779,6777],[802,6767],[820,6784],[840,6784],[844,6805],
+    [809,6812],[800,6828],[798,6832],...pellNeck.slice(3),[771,6832],[779,6824],
+    [778,6812],[777,6793]];
+  const greatMinneford = [[825,6847],[826,6856],[832,6861],[839,6873],[837,6880],
+    [844,6883],[837,6891],[834,6890],[829,6880],[822,6875],[823,6864],[820,6854]];
+  const pellHistory = 'https://historicpelham.blogspot.com/';
+  h('1654-07-07',null,'Pell • agreement with Shawanarockqúot and four other proprietors','claim',
+    'Shawanarockqúot, Poquorum, Anhooke, Wawhamkus and Mehumow agreed with Thomas Pell to have both parties mark the bounds each spring. The agreement allowed grazing and timber cutting beyond them. The point places the later farm on Pelham Neck. The coastal names and inland bounds differ from the later patent and Pell’s claims overlapped Westchester. Pell’s copy, June 27 Old Style.',
+    pellHistory+'2018/06/what-do-we-know-about-cockho-native.html',[798,6840]);
+  h('1664-07-04','1667-03-19','Hutchinson’s • Pell grant to the Ten Farms settlers','claim',
+    'Thomas Pell authorized James Eustis, Philip Pinckney, Samuel Drake and their associates to plant ten families near the old house site, uplands and meadows at Hutchinson’s. The point locates the settlement. June 24 Old Style. Jenkins, p. 50.',
+    jenkins+92,tenFarms);
+  h('1666',null,'Eastchester • Gramatan and fellow proprietors','claim',
+    'Jenkins reports a further purchase by the Ten Farms settlers and confirmation of Pell’s earlier transaction by Gramatan, Woariatapus, Annhooke and Porrige. The point locates the settlement because the additional acreage and perimeter remain uncertain. Jenkins, p. 51.',
+    jenkins+93,tenFarms);
+  h('1666-10-16','1687-11-04','Pell • independent township patent','claim',
+    'Richard Nicolls granted Thomas Pell local government independent of Westchester between the Hutchinson River and Cedar Tree or Gravelly Brook. The patent included ungranted islands and ran about eight miles inland. The point marks the later farm. Those wider bounds overlap other grants and do not establish occupation. October 6 Old Style. De Lancey, pp. 156–157.',
+    manorCharter+147,[798,6840]);
+  h('1669-10-23','1673-08-09','Ann Hook’s Neck • Pell’s working farm','english',
+    'The New York Court of Assizes ordered Thomas Pell’s estate inventoried on October 13 Old Style. The inventory records housing, barns, farm implements and livestock. The outline places the farm approximately on Pelham or Rodman’s Neck, its traditional location. The exact site and field boundaries are uncertain. Pell lived in Fairfield.',
+    pellHistory+'2014/03/inventory-of-estate-of-pelham-founder.html',pellNeck);
+  h('1674-11-10','1687-11-04','Ann Hook’s Neck • John Pell’s estate','english',
+    'Restored New York authority extended to the farm inherited by John Pell. His 1685 island deed identifies him with Ann Hook’s Neck. The approximate footprint retains the farm peninsula, leaving his larger inland claims separate. Local administration under Dutch rule in 1673–74 remains uncertain. Westchester Deedbook A, p. 67.',
+    pellHistory+'2018/09/record-of-john-pells-sale-of-city.html',pellNeck);
+  h('1685-04-27',null,'Pell and Philipse • Bronx River agreement','claim',
+    'John Pell and Frederick Philipse agreed to use the Bronx River as their division in case Pell’s eight-mile claim crossed it. Either could anchor a mill dam on the opposite bank. No endpoints are specified. The point places Pell’s estate, outside the uncertain upriver line. Agreement of April 17 Old Style.',
+    pellHistory+'2018/09/17th-century-agreement-to-settle-land.html',[798,6840]);
+  h('1685-12-21','1699-09-19','Great Minneford • City Island farm and Smith sale','english',
+    'John Pell sold Mulberry Island to John Smith of Brooklyn for £100. The deed identifies William Pate and Robert Godfrey as recent occupants. The outline follows the illustrated island facing Ann Hook’s Neck. Its exact farm divisions remain unknown. Westchester Deedbook A, p. 67, December 11 Old Style.',
+    pellHistory+'2018/09/record-of-john-pells-sale-of-city.html',greatMinneford);
+  h('1699-09-19',null,'City Island • Smith sale annulled','english',
+    'After Smith’s death, John Pell arranged to recover the island from Smith’s widow Ann and her husband Robert Everden. The abstract dates annulment to September 9 Old Style and payment of £50 to September 11. The same shoreline remains within English jurisdiction. Westchester Land Records C, p. 83.',
+    pellHistory+'2006/10/john-pell-second-lord-of-manor-of.html',greatMinneford);
+  h('1687-11-04',null,'Pelham • manor on the Hutchinson shore','english',
+    'Thomas Dongan’s charter confirms John Pell’s possession and manorial government. The outline follows the western estate from Hutchinson River to Ann Hook’s Neck and the nearby mainland opposite Hunter Island. The inland cutoff is approximate. It excludes the disputed eight-mile reach, offshore holdings and the later New Rochelle conveyance. October 25 Old Style. De Lancey, pp. 156–157.',
+    manorCharter+147,pelhamShore);
+  h('1687-07-12','1689-09-30','New Rochelle • preliminary articles of sale','claim',
+    'The later Pell deed dates the articles of sale for the French settlement to July 2 Old Style. The point places the settlement because the marked trees in the final deed have not been registered. Recital in the September 1689 deed to Jacob Leisler.',
+    pellHistory+'2007/04/deed-reflecting-john-pells-sale-of.html',[851,6752]);
+  h('1689-09-30',null,'New Rochelle • Pell conveyance and church grant','claim',
+    'John and Rachel Pell conveyed 6,000 acres to Jacob Leisler and 100 more for the French church. The west line ran from a marked white oak at Hog Neck through meadow to the Bronx River. The eastern call used a marked black oak. John and Olive Jefferd held a lot within the tract. The point places the settlement. Deed of September 20 Old Style, Thomas Paine Cottage collection.',
+    pellHistory+'2007/04/deed-reflecting-john-pells-sale-of.html',[851,6752]);
   const eastchesterCore = [[764,6788],[765,6780],[772,6779],[775,6785],[773,6790]];
   const hutchinsonMeadows = [[760,6775],[770,6772],[779,6777],[777,6793],
     [774,6805],[778,6812],[779,6824],[774,6830],[767,6821],[762,6802],[761,6793]];
@@ -302,7 +719,10 @@ const pagganckShore = [[421,7229],[428,7225],[432,7226],[435,7229],[435,7234],
   const tenFarmsOrder = 'https://upload.wikimedia.org/wikipedia/commons/5/5d/Documents_relative_to_the_colonial_history_of_the_state_of_New-York_%28IA_documentsrelati01legigoog%29.pdf';
   h('1664-09-08','1665','Ten Farms • Eastchester settlement','english','Families had acquired land from Thomas Pell in 1664. New York assumed provincial government in September. The village green at the present St. Paul’s site locates their settlement. Pell’s sale alone leaves the occupied perimeter unknown.',shute,tenFarms, {timelineEvent: true});
   h('1665','1666-07-24','Eastchester • covenant and village common','english','The settlers’ covenant regulated their town. The common, the road past it and Richard Shute’s ten-acre home lot west of that road locate the original inhabited core. The outline approximates those sites.',shute,eastchesterCore);
-  h('1666-07-24','1673-08-13','Eastchester • Ten Farms and Hutchinson’s meadows','english','On July 14 Old Style the provincial government ordered Westchester to leave the Ten Farms settlers in possession of their lands and meadows at Hutchinson’s. The ring follows the home lots and nearby meadow reach of the Hutchinson River. Their disputed outer line and the later northern township extension are excluded.',tenFarmsOrder,hutchinsonMeadows);
+  h('1666-07-24','1667-03-19','Eastchester • Ten Farms and Hutchinson’s meadows','english','On July 14 Old Style the provincial government ordered Westchester to leave the Ten Farms settlers in possession of their lands and meadows at Hutchinson’s. The ring follows the home lots and nearby meadow reach of the Hutchinson River. Their disputed outer line and the later northern township extension are excluded.',tenFarmsOrder,hutchinsonMeadows);
+  h('1667-03-19','1673-08-13','Ten Farms • Eastchester plantation patent','english',
+    'Nicolls confirmed the occupied plantation to Philip Pinckney, James Eustis and William Hayden for the inhabitants. They could elect a deputy constable and remained subject to Westchester’s court. The outline shows Hutchinson’s meadows and the nearby upland. Shared grazing rights toward the Bronx River extended about eight miles beyond the farms. March 9 Old Style. Jenkins, pp. 51–52.',
+    jenkins+93,hutchinsonMeadows);
   h('1673-08-13','1673-08-22','Eastchester • change of magistracy pending','contested','The new Dutch government summoned the English mainland towns. Its subsequent minute establishes Eastchester’s own magistrate and the Westchester board’s appellate jurisdiction.',summons,hutchinsonMeadows, {territoryLabel: 'Eastchester • change of magistracy pending'});
   h('1673-08-22','1674-11-10','Eastchester • Dutch local magistracy','dutch','The Dutch council qualified a magistrate for Eastchester. He could hear small suits, with larger matters heard at Westchester. The existing farm and meadow district locates that local jurisdiction.',oaths,hutchinsonMeadows);
   h('1674-11-10',null,'Eastchester • restored English farm district','english','English provincial administration resumed. The 1683 county act identifies Eastchester separately from Westchester. The ring retains the documented early farm and meadow district.',countyAct,hutchinsonMeadows);
@@ -336,6 +756,9 @@ const pagganckShore = [[421,7229],[428,7225],[432,7226],[435,7229],[435,7234],
   li('1662','1686','Quashawam’s Shinnecock–Montaukett land complaint','contested','The Shinnecock Nation recalls Quashawam’s complaint concerning unpaid occupation by English and Dutch settlers. Tribal history dates its resolution to 1686. The parcels named in the complaint have not been located on the artwork.',shNation);
   li('1655',null,'Montaukett community at Montauk','indigenous','Families kept fields, negotiated grazing rights and sought redress for damage. Late-century agreements recognize their continuing residence. The point indicates Montauk generally. Their fields and seasonal sites changed through time.',montauk,[4228,6406]);
   li('1639','1665-10-15','Gardiner’s acquisition • Manchonack','deed-extent','Lion Gardiner acquired an island from Montaukett owners and established an estate. The shoreline identifies the property. The initial conveyance and subsequent English confirmation do not specify the bounds of retained Indigenous use.','https://dos.ny.gov/system/files/documents/2019/04/completelwrp.pdf',gardinersIsland);
+  li('1640-03-20','1665-10-15','Gardiners Island • Farrett’s grant of local government','english',
+    'James Farrett, deputy of the Earl of Stirling, authorized Lion Gardiner and his successors to plant and govern Manchonack (Isle of Wight) under their own civil and church laws. Gardiner’s household farmed and raised livestock here. The island shoreline approximates the jurisdiction. The separate Montaukett conveyance does not establish an end to Indigenous use. March 10, 1639/40 Old Style. The Papers and Biography of Lion Gardiner, PDF p. 88, note 1.',
+    'https://archive.org/download/papersbiographyo00gardrich/papersbiographyo00gardrich.pdf#page=88',gardinersIsland);
   li('1665-10-15','1673-08-09','Gardiners Island • separate local jurisdiction','english','Nicolls made Gardiner answerable directly to the governor. The island estate lay outside the neighboring towns’ administrations.',gardiner,gardinersIsland);
   li('1673-08-09','1674-11-10','Gardiners Island • superior authority unresolved','unresolved','The Gardiners held the estate during the changes of provincial government. The local evidence reviewed does not establish a Dutch magistracy on this island.',gardiner,gardinersIsland);
   li('1674-11-10','1686-09-21','Gardiners Island under New York','english','English administration resumed. The estate’s separate local jurisdiction preceded its later manorial charter.',gardiner,gardinersIsland);
@@ -358,6 +781,38 @@ const pagganckShore = [[421,7229],[428,7225],[432,7226],[435,7229],[435,7234],
   const huntingtonBounds = [...coldSpringLine,[1690,7235],[1702,7065],
     ...huntingtonEast.slice().reverse(),...huntingtonCoast];
   const huntingtonHistory = 'https://huntingtonny.gov/content/13747/99540/16487/16489/default.aspx';
+  // The two narrow beach connections meet the Huntington outline above.
+  // The water mask supplies the harbor edges, including the creek on Horse Neck.
+  const horseNeck = [[1383,6748],[1373,6748],[1352,6720],[1362,6682],
+    [1378,6669],[1417,6686],[1466,6692],[1488,6714],[1459,6736],[1395,6746]];
+  const eatonsNeck = [[1579,6704],[1559,6684],[1568,6712],[1531,6728],
+    [1528,6741],[1513,6741],[1518,6659],[1543,6648],[1556,6656],[1586,6700]];
+  const neckHistory = 'https://www.huntingtonny.gov/filestorage/13753/13757/17478/17526/TOH_Legal_History.pdf#page=22';
+  const baldwinPatent = 'https://longislandgenealogy.com/EatonsNeck.pdf#page=5';
+  li('1646','1667-07-02','Eaton’s Neck • Resorokon and Theophilus Eaton','deed-extent',
+    'Resorokon (Asharoken) conveyed the neck to Theophilus Eaton of New Haven. A 1663 certificate later supported Robert Seeley’s case against Huntington, whose Eastern Purchase overlapped the neck. The shoreline places the disputed peninsula without settling beach rights.',
+    'https://www.northporthistorical.org/resurrecting_asharoken',eatonsNeck);
+  li('1654','1667-11-30','Caumsett • Matinecock conveyance of Horse Neck','deed-extent',
+    'Samuel Mayo, Daniel Whitehead and Peter Wright acquired interests in Caumsett from Matinecock people. Huntington farmers grazed horses here. Competing purchases and litigation followed. The outline uses the later patent’s neck and beach, without assuming exclusive English possession in 1654.',
+    'https://www.lloydharbor.org/history/',horseNeck);
+  li('1667-07-02','1673-08-13','Eaton’s Neck • Baldwin patent','english',
+    'Governor Nicolls confirmed George Baldwin’s holding on June 22 Old Style after the Court of Assizes upheld Seeley’s title against Huntington in 1666. Baldwin had already established a homestead. The outline shows the peninsula east of Huntington Bay, stopping at the beach connection. The disputed length of East Beach is omitted. Faded Laurels, pp. 2–4.',
+    baldwinPatent,eatonsNeck);
+  li('1667-11-30','1673-08-13','Horse Neck • Sylvester and associates','english',
+    'Nicolls granted Nathaniel Sylvester and others the grazing neck between Oyster Bay, Cow Harbor and the Sound on November 20 Old Style. A beach and creek divided it from Huntington. Their junction is approximate. The Court of Assizes had reversed an earlier verdict favoring Huntington. Tiffany v. Town of Oyster Bay, 209 NY 1, p. 10, quotes the patent.',
+    'https://law.justia.com/cases/new-york/court-of-appeals/1913/209-ny-1.html',horseNeck);
+  li('1674-11-10','1686-09-02','Eaton’s Neck • Bryan estate under restored New York','english',
+    'The Bryan family held the neck from 1668 through 1711. Restored English government covered this estate despite its separate title and the continuing dispute with Huntington over East Beach. The outline retains the earlier patent’s peninsula and excludes the disputed beach extension. Faded Laurels, p. 4.',
+    'https://longislandgenealogy.com/EatonsNeck.pdf#page=6',eatonsNeck);
+  li('1686-09-02',null,'Eaton’s Neck • Bryan manor patent','english',
+    'Dongan granted the 1,500-acre Manor of Eaton to Richard Bryan and his son Alexander of Milford on August 23 Old Style. The map retains the earlier peninsula and its uncertain beach limit. This charter alone cannot establish that the Bryans ran a separate court or removed the neck from Huntington. NY Land Patents V, pp. 508–513, Huntington Town Records I, pp. 451–456.',
+    'https://www.newyorkfamilyhistory.org/knowledgebase/manors-new-york-part-one',eatonsNeck);
+  li('1674-11-10','1686','Horse Neck • estate under restored New York','english',
+    'The change of provincial government returned the patented neck to English jurisdiction. The outline retains the 1667 beach and creek division, with the connection to Huntington approximate. Ownership subsequently passed to James Lloyd of Boston.',
+    neckHistory,horseNeck);
+  li('1686',null,'Queens Village • Lloyd Neck boundary agreement','english',
+    'Huntington and James Lloyd agreed on the boundary at Horse Neck in 1686. Governor Dongan’s manor patent and Lloyd’s tenant farms distinguished this estate from Huntington. The map uses the agreement year because published patent dates differ. The outline retains the approximate creek and beach division. It excludes any separate south-shore lands. Huntington, The Lloyd Neck controversy, p. 22.',
+    neckHistory,horseNeck);
   const huntingtonFirstDeed = 'https://www.huntingtonny.gov/filestorage/13747/99540/16499/First_Purchase.pdf';
   const huntingtonRecords = 'https://ldsgenealogy.com/NY/Huntington-Town-records-including-Babylon-Long-Island-NY-Volume-I-1653-1688.htm';
   const huntingtonGreen = [[1488,6821],[1492,6819],[1496,6822],[1495,6829],[1491,6830],[1490,6825]];
@@ -421,8 +876,13 @@ const pagganckShore = [[421,7229],[428,7225],[432,7226],[435,7229],[435,7234],
   li('1686-12-19',null,'East Hampton • Dongan trustees','english','The Dongan patent established elected trustees and restated the limits from Southampton to Montauk Point. The municipality overlapped Montaukett communities, including residence east of Fort Pond.',ehDongan,eastHampton);
   li('1653','1655','Montaukett and East Hampton pasture agreement','indigenous','Proprietors obtained grazing access at Montauk from the Montauketts. Settlement remained concentrated farther west.',montauk,[4228,6406]);
   li('1655','1687','Montaukett fields and English pasture east of Fort Pond','contested','The 1655 agreement required fencing and compensation for damage in return for grazing rights. The boundary follows the Fort Pond vicinity across the South Fork and the illustrated shores eastward.',montauk,eastOfFortPond);
-  li('1662','1670','Hither Woods transaction','claim','Figure 4.2 locates the 1662 purchase west of Fort Pond. Its inland corners have not been registered to the artwork. Montaukett occupation continued farther east.',montauk);
-  li('1670',null,'Nine-score-acre purchase','claim','The mapped 1670 transaction added a smaller tract near the Montauk ponds. The acreage alone does not locate its corners on this artwork.',montauk);
+  li('1662-02-21','1670','Hither Woods transaction','claim','The Montaukett proprietors conveyed the Hither Woods to East Hampton associates on February 11, 1661/62 Old Style. The deed names Fort Pond and the old and new forts. The outline follows the peninsula between the previously mapped eastern Napeague limit and Fort Pond. The map shoreline clips the two seaward sides. Both cross-peninsula limits approximate the deed locality. The 1670 display transition does not establish expiration of the grant.', 'https://www.gutenberg.org/cache/epub/24046/pg24046-images.html',[[3984,6487],[4097,6375],[4116,6446],[4121,6490],[4015,6540]]);
+  li('1670-12-11',null,'Nine-score-acre purchase','claim',
+    'On December 1, 1670 Old Style, Mousup, Chekanoo, the Sunk Squa and other Montaukett signers conveyed the Land Between the Ponds to John Mulford, Thomas James and Jeremiah Conkling following a forfeited corn bond. The deed calls for a valley by Fort Pond, inland landmarks, Great Pond (Lake Montauk), and the ocean at Ditch Plain. The outline uses the illustrated pond and ocean shores. Its northern line approximates the later stone-wall alignment described by Hedges, and the valley, swamp corners and line to the ocean remain approximate. Nine score acres refers to the purchasers’ later reimbursement in Amagansett. Montaukett planting rights continued and were later disputed. Hedges, An Address, appendix, p. 85.',
+    'https://upload.wikimedia.org/wikipedia/commons/6/6a/An_address%2C_delivered_on_the_26th_of_December%2C_1849_%28IA_addressdelivered00hedg%29.pdf#page=102',
+    [[4122,6453],[4135,6438],[4152,6423],[4160,6426],[4165,6423],[4172,6424],
+     [4176,6431],[4187,6432],[4197,6428],[4194,6444],[4186,6449],[4177,6450],
+     [4166,6448],[4157,6450],[4142,6456],[4121,6463]]);
   li('1687',null,'Montaukett residence and East Hampton title east of Fort Pond','contested','The 1687 agreement reserved residence in perpetuity. Disputes over livestock and payment led to a rival sale. The shore-bounded tract extends east of Fort Pond. The 1703 allocation of specific fields falls outside the timeline.',montauk,eastOfFortPond);
   li('1640-12-23','1659-05-22','Southampton • first Shinnecock conveyance','claim','The December 13 Old Style deed starts at Canoe Place and uses bays, an old planting ground and a creek on Shinnecock Plain. It reserves Indigenous cultivation west of the creek and calls for defense by the settlers. The eastern creek has not been located securely on this artwork.','https://southamptontownny.gov/DocumentCenter/View/228',[3215,6790]);
   li('1659-05-22','1662-04-20','Quogue purchase • John Ogden','claim','On May 12 Old Style, Wyandanch and his son conveyed an interest west of Canoe Place to Ogden, subject to prior meadow use and annual payment. The deed names Accobaucke, Peheconnacke and Potunck, whose corners remain uncertain here. The tract was then outside Southampton jurisdiction.','https://ldsgenealogy.com/NY/books/Records-of-the-town-of-Southhampton-with-other-ancient-documents-of-historic-value-Vol-II-part-28.htm');
@@ -436,7 +896,7 @@ const pagganckShore = [[421,7229],[428,7225],[432,7226],[435,7229],[435,7234],
   li('1666-10-13','1676-11-11','Southampton • Nicolls determination west of Canoe Place','deed-extent',
     'On October 3 Old Style, Nicolls awarded Topping’s interest to Southampton and ordered payment to the Shinnecock claimants. An acknowledgment and assignment followed in 1667. The 1676 patent established the larger mapped township. The shape approximates the property dispute’s mainland extent.',
     shRecords,toppingPurchase);
-  li('1700',null,'Unkechaug • Poospatuck Creek','indigenous','A recorded deed reserved planting lands at four localities for Unkechaug families and descendants. The point marks the Poospatuck Creek locality. It does not apply the later reservation boundary.','https://www.govinfo.gov/content/pkg/GOVPUB-I29-PURL-gpo186500/pdf/GOVPUB-I29-PURL-gpo186500.pdf',[2435,7043]);
+  li('1700-07-13',null,'Unkechaug • Poospatuck Creek','indigenous','William Smith’s deed recognized hereditary planting and underwood-burning rights for named Unkechaug families and their descendants. It specified 100 acres on Mastic Neck, 50 at Poospatuck, 15 on Constables Neck and 10 at Qualican. It restricted transfer, reserved herbage to Smith after harvest and required an acknowledgment of two ears of corn. The point marks Poospatuck, one of the four localities. Brookhaven Town Records, pp. 91–92, July 2, 1700 Old Style.',brookhavenBookOne+'#page=111',[2435,7043]);
   li('1650','1664','Hartford agreement • Oyster Bay division','claim','Dutch and English negotiators used Oyster Bay as the division on Long Island. Local governments and Indigenous communities held overlapping interests on both sides. Colonial claims to Oyster Bay itself differed.','https://encyclopedia.nahc-mapping.org/place/oyster-bay-ny',[1295,6830]);
   li('1676-11-11','1686-12-16','Southampton • Andros patent','english','Andros confirmed the town between Seatuck and Wainscott. The patent provided for buying remaining Indigenous lands. The map approximates the northern reach at the Peconic River and Bay, and the Sag Harbor–ocean division in the east.',shRecords,southamptonTown);
   li('1686-12-16',null,'Southampton • incorporated trustees','english','Dongan confirmed the Seatuck–Wainscott limits and incorporated the town’s trustees. The Shinnecock remained a community within the patent. Exact survey stakes cannot be placed on this sheet.',shRecords,southamptonTown);
@@ -699,6 +1159,104 @@ const pagganckShore = [[421,7229],[428,7225],[432,7226],[435,7229],[435,7234],
     archive+'report-commissioners-bounds-between-town-gravesend-and-lands-anthony-jansen-van-salee',[506,7388],{timelineEvent:true});
   const gravesendEast = [[499,7387],[507,7352],[562,7320],[570,7316],[592,7360],
     [605,7370],[599,7387],[569,7405],[553,7428],[504,7431],[497,7405]];
+  // Working districts on the western end of Long Island. Keep the older
+  // residential plans above. The surveyed corners are not all recoverable.
+  // Maspeth Kill uses the same schematic course as the Newtown district.
+  const bushwickFarms = [[525,7111],[540,7116],[566,7128],[582,7144],
+    [610,7150],[625,7181],[612,7191],[579,7180],[562,7168],
+    [540,7163],[522,7154],[507,7151],[515,7134]];
+  const easternDistrict = 'https://tile.loc.gov/storage-services/public/gdcmassbookdig/easterndistricto00armb/easterndistricto00armb_bw.pdf';
+  const brooklynFarms = [[509,7183],[531,7196],[563,7198],[586,7205],
+    [566,7226],[549,7247],[519,7255],[493,7258],[473,7274],[432,7299],
+    [414,7285],[417,7273],[421,7258],[442,7236],[457,7220],[462,7201],
+    [474,7191],[492,7186],[502,7195]];
+  const brooklynPatents = 'https://www.gutenberg.org/cache/epub/56078/pg56078-images.html';
+  li('1667-10-28','1673-08-09','Breuckelen • Nicolls township and plantations','english',
+    'Richard Nicolls granted Jan Everts, Jan Damen and six associates the township for Brooklyn’s freeholders and inhabitants. The outline joins the occupied plantations at Gowanus, the ferry, Wallabout and Bedford. It approximates the hill and swamp limits, leaving out the uncertain outer farms, common grazing beyond the bounds and a separate one-third share of Seller’s Neck at Jamaica. October 18 Old Style. Furman, Notes on Brooklyn, pp. 12–14.',
+    brooklynPatents,brooklynFarms);
+  li('1667-11-04','1673-08-09','Bushwick • Nicolls grant along Maspeth Kill','english',
+    'Nicolls’s October 25 Old Style patent followed Maspeth Kill (Newtown Creek) from the East River. Woodpoint landing, village farms and the meadows toward Norman’s Kill locate the settled part. The masked shore and creek are approximate. The outline leaves out the later Williamsburg village tract and the unresolved 600-rod extension into the woods. Armbruster, Eastern District of Brooklyn, pp. 123–124 and appendix II.',
+    easternDistrict+'#page=142',bushwickFarms);
+  li('1674-11-10','1686-05-23','Brooklyn • restored farm and ferry district','english',
+    'The provincial handover restored English authority over the ferry, Wallabout, Bedford and Gowanus plantations. The district retains the approximate Nicolls footprint. Brooklyn and Flatbush disputed the hills until Cortelyou and Stillwell reported their marked lines to the court in 1683.',
+    brooklynPatents,brooklynFarms);
+  li('1686-05-23',null,'Brooklyn • Dongan confirmation of the settled district','english',
+    'Dongan’s May 13 Old Style confirmation to Teunis Gysberts and fellow patentees repeated the earlier bounds and covered existing improvements. The outline retains the four plantation districts. It does not decide disputed waterfront rights against New York City. Furman, Notes on Brooklyn, pp. 18–21.',
+    brooklynPatents,brooklynFarms);
+  li('1674-11-10','1687','Bushwick • town farms under restored New York','english',
+    'The province resumed authority over the town’s farms and creek landings. The local constable and overseers governed a farming community extending beyond the village lots. The outline uses the earlier patent sector around Woodpoint. Armbruster, pp. 123–124.',
+    easternDistrict+'#page=135',bushwickFarms);
+  li('1687',null,'Bushwick • Dongan confirmation along Newtown Creek','english',
+    'Dongan retained the Maspeth Kill and Norman’s Kill calls and referred to the former Loedecker lands. The outline shows the same farms. The inland woodland courses and the unpatented Williamsburg gap remain open. Armbruster, appendix III, dates the bounds February 1687 without a day.',
+    easternDistrict+'#page=143',bushwickFarms);
+  // Hubbard's plan distinguishes the cultivated flats from the separate
+  // Canarsie planting field. Connect the former to the Gravesend road.
+  const flatlandsFarms = [[525,7298],[534,7288],[557,7284],[588,7296],
+    [601,7328],[592,7360],[570,7316],[562,7320],[535,7305]];
+  const vanWyckFlatlands = 'https://longislandgenealogy.com/LIpatents.pdf';
+  li('1667-10-14','1673-08-09','Flatlands • Nicolls grant of Amesford','english',
+    'Governor Nicolls chartered the town for Elbert Elberts, Govert Lockermans and six associates representing the freeholders. The outline follows the farms around the village and Gravesend road toward the Strom Kill and Little Flats fence. It excludes the outer meadows, the separate Canarsie planting field and future purchases. October 4 Old Style. NY Land Patents IV, p. 44, Van Wyck, pp. 131–135.',
+    vanWyckFlatlands+'#page=151',flatlandsFarms);
+  li('1667-11-11',null,'Kaskuteusuhane • Elbert Elbertsen’s western flat','claim',
+    'Nicolls confirmed Elbert Elbertsen’s interest in the western plain through Hudde and Gerritsen’s earlier title. The outline locates only the old Achtervelt farm within the larger disputed parcel. The woodland limit and the division of the meadow remain unregistered. November 1 Old Style. NY Land Patents I, p. 91, Van Wyck, pp. 135–138.',
+    vanWyckFlatlands+'#page=155',achterveltFarm);
+  li('1669-02-15',null,'Canarite • Lovelace confirmation to Flatlands','claim',
+    'Francis Lovelace confirmed additional lands to Elbert Elberts, Govert Lockermans and their fellow Flatlands patentees. The description runs from Muskytehole past marked trees to the Great Plains path and Fresh Creek. The point locates the Canarsie vicinity. Neither tree positions nor an end to Indigenous use is established. February 5, 1668/9 Old Style. NY Land Patents IV, p. 168, Van Wyck, pp. 138–139.',
+    vanWyckFlatlands+'#page=158',[649,7286]);
+  li('1674-11-10','1686-03-21','Flatlands • farms under restored New York','english',
+    'The English province resumed authority over these farm lots. The 1676 assessment lists 34 household heads, including Albert Albertse with 29 morgens. The outline retains the occupied sector of the earlier grant. NYC archaeological report 260, p. 11.',
+    'https://s-media.nyc.gov/agencies/lpc/arch_reports/260.pdf#page=14',flatlandsFarms);
+  li('1686-03-21',null,'Flatlands • Dongan confirmation of New Amersfort','english',
+    'Dongan confirmed Elbert Elberts and the other town patentees. His description traces the Storm Kill valley, Gravesend Path, fences and the division with Flatbush, then passes toward Fresh Creek. The outline retains the farm district. The marked trees and the outer Canarsie meadow division remain unresolved. March 11, 1685/6 Old Style. NY Land Patents V, p. 300, Van Wyck, pp. 140–144.',
+    vanWyckFlatlands+'#page=160',flatlandsFarms);
+  const flatbushHistory = 'https://archive.org/download/historyoftownoff00strong/historyoftownoff00strong.pdf';
+  const flatbushFarms = [[493,7258],[519,7255],[549,7247],[566,7226],[586,7205],
+    [604,7211],[620,7225],[622,7265],[588,7296],[557,7284],[534,7288],
+    [525,7298],[510,7283]];
+  const eastWoods = [[620,7225],[625,7181],[679,7174],[693,7236],[697,7307],
+    [676,7315],[657,7293],[622,7265]];
+  li('1667-10-21','1673-08-09','Midwout • Nicolls patent for Flatbush','english',
+    'Nicolls confirmed Johannes Megapolensis and seven fellow patentees for Midwout’s inhabitants. The farms lay between the hills and the fence on the Little Flats and included Corler’s and Twiller’s flats. The outline uses those approximate limits and the older village plan. Separate Canarsee meadows and the eastern New Lots are omitted. October 11 Old Style. Strong, History of Flatbush, pp. 23–24.',
+    flatbushHistory+'#page=25',flatbushFarms);
+  li('1670-04-30',null,'Midwout • Rockaway claim and conveyance','claim',
+    'Eskemoppas, Kinnarimas and Ahawaham asserted ownership despite earlier Canarsee transactions. They conveyed remaining interests to Adrian Hegeman, Jacob Stryker, Hendrick Jorise and Jan Hansen for Flatbush. Earlier purchases, patent lands and designated meadow were excepted. A point locates the town because those exceptions cannot be separated. April 20 Old Style. Strong, pp. 30–32.',
+    flatbushHistory+'#page=32',[552,7274]);
+  li('1674-11-10','1685-11-22','Flatbush • farms under restored New York','english',
+    'English authority returned to the Midwout district. The court referred the contested hill boundary with Brooklyn to Jacques Cortelyou and Richard Stillwell in 1678. They reported marking the line in 1683. The shared hill edge is approximate throughout.',
+    flatbushHistory+'#page=40',flatbushFarms);
+  li('1677-04-04','1685-11-22','Ostwout • New Lots patent','english',
+    'Strong reports that Andros patented New Lots to Arian Lamberse and fellow proprietors on March 25 Old Style. Farmers from Flatbush divided the eastern lots and their meadows. Court orders addressed the constable’s collection of quit rent. The outline uses the hills, Jamaica border and bay approach described in the town history. Strong lacked the original patent. The western division remains approximate. Strong, pp. 27 and 34.',
+    flatbushHistory+'#page=36',eastWoods);
+  li('1685-11-22',null,'Flatbush • Dongan confirmation including New Lots','english',
+    'Dongan confirmed the township, including New Lots, Keuters Hook and the Canarsee meadows. It ran from Fresh Kill and the Flatlands fence to the hill line and the Jamaica boundary. This outline connects the two farm districts. The precise Fresh Kill meadow and ditch divisions remain open. November 12 Old Style. Strong, pp. 41–45.',
+    flatbushHistory+'#page=43',[...flatbushFarms.slice(0,6),...eastWoods,...flatbushFarms.slice(8)]);
+  // The Narrows shore, Bennet's Lane and the 16th Avenue approach bracket
+  // the Najack estate. Its inner fences and the maize field remain untraced.
+  const najackDistrict = [[376,7365],[416,7347],[450,7336],[457,7346],
+    [483,7429],[442,7416],[412,7414],[386,7394]];
+  const utrechtRecords = 'https://www.nyc.gov/assets/records/pdf/KingsCountyOldTownMicrofilmInventory.pdf#page=76';
+  const utrechtHistory = 'https://archive.org/download/reminiscencesofo00bangiala/reminiscencesofo00bangiala.pdf';
+  li('1668-08-25',null,'New Utrecht • Nicolls’s Najack patent','claim',
+    'Nicolls granted Jacques Cortelyou, Nicasius de Sille, Francis Browne, Jacob Swartout and Robert Jacobson a patent for New Utrecht. The village lots locate the administration. The 130 morgens also cited for the earlier marsh cannot safely define this town patent. August 15 Old Style. NYC Municipal Archives, Old Town microfilm 164, envelope 3.',
+    utrechtRecords,westernVillagePlans['New Utrecht'].ring);
+  li('1672-02-13','1673-08-09','New Utrecht • Najack farm and commons settlement','english',
+    'Lovelace approved the February 2 agreement on February 3, 1671/2 Old Style. Cortelyou relinquished common woodland claims for 1,750 guilders, retaining a double lot and conditional fence rights at Najack with a cattle passage. The outline approximates the farm district between Bennet’s Lane, the village approach and the Narrows. It cannot locate the passage, double lot or Najack planting grounds. Reminiscences of Old New Utrecht, pp. 26–27.',
+    utrechtHistory+'#page=30',najackDistrict);
+  li('1674-11-10','1686-05-23','New Utrecht • Najack under restored New York','english',
+    'The governor assisted Cortelyou after his house burned in 1675. The district includes the coastal farmland south of Bennet’s Lane near the Narrows. Najack people continued living and planting within the estate. The outline approximates local administration and does not assert exclusive possession. Reminiscences of Old New Utrecht, p. 32.',
+    utrechtHistory+'#page=36',najackDistrict);
+  li('1679-09-30',null,'Najack • maize fields and households on the Narrows','indigenous',
+    'Jasper Danckaerts visited inhabited Najack planting grounds and reported that residents paid Cortelyou twenty bushels of maize each year. The point marks the vicinity of the Fort Hamilton bluff. The boundaries of the retained land and the duration of the arrangement are unknown. Journal of Jasper Danckaerts, September 30, 1679, pp. 53–57.',
+    'https://www.gutenberg.org/files/23258/23258-h/23258-h.htm',[400,7365],{timelineEvent:true});
+  li('1686-05-23',null,'New Utrecht • Dongan confirmation and Najack farms','english',
+    'Dongan confirmed the town to Cortelyou and fellow freeholders on May 13 Old Style. The mapped estate sector extends from the Narrows to the approach to the village near Sixteenth Avenue. It omits the unresolved northern commons and Gravesend marsh boundaries. The confirmation did not establish that Najack people left. NYC Municipal Archives, Old Town microfilm 164, envelope 4.',
+    utrechtRecords,najackDistrict);
+  for (const [place,ring] of [['Breuckelen',brooklynFarms],['Boswyck',bushwickFarms],
+    ['Midwout',flatbushFarms],['Amesfort',flatlandsFarms],['Utreght',najackDistrict]]) {
+    li('1673-08-21','1674-11-10',place+' • farm district under the restored Dutch magistrates','dutch',
+      'The local officers appeared before the council at Fort Willem Hendrik to take the oath in August 1673. The outline retains the previously documented farms associated with this town. The change in government supplied no new land survey and did not resolve competing ownership claims.',
+      oaths,ring);
+  }
   const gravesendDivision = 'https://www.newyorkfamilyhistory.org/sites/default/files/741_1.pdf#page=29';
   const gravesendPatents = 'https://www.nyc.gov/assets/records/pdf/KingsCountyOldTownMicrofilmInventory.pdf#page=21';
   li('1664-06','1664-09-08','Gravesande • district along the Strom Kill','dutch',
@@ -828,8 +1386,61 @@ const pagganckShore = [[421,7229],[428,7225],[432,7226],[435,7229],[435,7234],
   h('1691-07-25','1697-06-26','Hudson Highlands • Dorlandt and Seberinge deed','claim','Anguikenagg, Raentagg, Wassawrawigh, Mannakahorint, Moakenap, Weaweinoww and Awanganugh signed the conveyance to Lambert Dorlandt and Jan Seberinge (Sebring). The tract reached inland from the Hudson to a marked tree on the Rombout line. The original is Columbia, Philipse–Gouverneur papers, box 2, folder 59, dated 15 July 1691 Old Style. No registered corner fixes that tree.',highlands);
   h('1697-06-26',null,'Hudson Highlands • release to Adolph Philipse','claim','Dorlandt and Seberinge released the land covered by their 1691 deed to Adolph Philipse. The provincial patent issued the next day claimed a larger tract. Columbia, Philipse–Gouverneur papers, box 2, folder 58, original release of 16 June 1697 Old Style. The marked inland boundary remains unregistered.',highlands);
   h('1686-08-01',null,'Livingston Manor patent','claim','Robert Livingston received a manorial grant in the eastern Hudson Valley. Dongan united his holdings into a manor. Land Patents V, pp. 491–498, 22 July 1686 Old Style. The riverbank and eastern interior claims lack registered survey corners.','https://www.newyorkfamilyhistory.org/knowledgebase/manors-new-york-part-one');
-  h('1693-06-22',null,'Philipsburg Manor patent','claim','Governor Fletcher created the manor of Phillipsborrough for Frederick Philipse in Westchester. The grant survey remains unregistered on this artwork. Land Patents VI, pp. 409–429, 12 June 1693 Old Style.','https://www.newyorkfamilyhistory.org/knowledgebase/manors-new-york-part-two');
-  h('1697-06-27',null,'Cortlandt Manor patent','claim','Stephanus Van Cortlandt received a manorial patent in the lower Hudson Valley. Governor Fletcher issued the patent on 17 June 1697 Old Style. Its survey is unregistered. Land Patents VII, pp. 165–170.','https://www.newyorkfamilyhistory.org/knowledgebase/manors-new-york-part-one');
+  // The manor charter incorporates several grants reaching the Saw Mill
+  // River. Use that inner limit and leave the outer Bronx River lands open.
+  // The Croton course and the diagonal follow the registration in grants-west.
+  const crotonTwoMiles = [[693,5963],[702,5953],[705,5909],[709,5903],[709,5890],[716,5882]];
+  const nepperhanWest = [[941,6010],[937,6027],[953,6027],[959,6045],[917,6092],
+    [903,6118],[915,6143],[934,6143],[939,6152],[930,6165],[905,6179],[896,6194],
+    [867,6204],[866,6235],[845,6240],[834,6273],[815,6288],[813,6302],[835,6307],
+    [851,6324],[850,6332],[839,6343],[840,6355],[825,6382],[806,6383],[781,6426],
+    [788,6479],[783,6491],[774,6491],[779,6512],[761,6544],[757,6574],[750,6579],
+    [754,6601],[746,6621],[752,6625],[752,6652],[732,6666],[711,6699],[713,6705],
+    [701,6712],[680,6706],[666,6722]];
+  const hudsonManorBank = [[630,6721],[640,6698],[639,6677],[648,6672],[652,6650],
+    [673,6629],[688,6564],[680,6532],[691,6491],[694,6412],[707,6380],[719,6307],
+    [715,6303],[720,6293],[711,6292],[713,6278],[697,6268],[709,6248],[719,6106],
+    [710,6085],[713,6075],[705,6071],[710,6054],[704,6045],[710,6036],[692,5987],
+    [697,5981]];
+  h('1685-09-03',null,'Sinck Sinck • purchase toward Kitchawan','claim',
+    'Hall dates Frederick Philipse’s purchase between the earlier Pocantico holdings and Kitchawan (Croton River) to August 24 Old Style. The point locates the Ossining vicinity. The later patent ran to his son. The earlier interior division remains uncertain. Hall, p. 65.',
+    hallHistory+103,[725,6090]);
+  h('1685-09-06',null,'Upper Yonkers • Delaval’s third interest','claim',
+    'The Delaval share passed to Frederick Philipse with one-third interests in the mills, dams, buildings and land. Hall identifies John as the transferor after Thomas’s death. The later patent recital names Thomas. The point marks the mills, without inventing a physical subdivision. August 27 Old Style. De Lancey, pp. 160a–b, Hall, p. 65.',
+    manorCharter+156,lowerMillSite);
+  h('1686-06-22',null,'Upper Yonkers • Lewis family’s third interest','claim',
+    'Geertje Lewis and the children of Thomas Lewis conveyed their undivided third share to Frederick Philipse. The point marks the operating mill precinct. No separate parcel was described for this share. June 12 Old Style. De Lancey, p. 160b.',
+    manorCharter+157,lowerMillSite);
+  h('1686-11-21','1693-06-22','Sinck Sinck • Dongan patent to Philip Philipse','claim',
+    'Dongan granted Philip Philipse land along the Hudson to Kichtawan, then two English miles up that river and east toward Nippiorha. The line shows the approximate two-mile Croton course only. A due-east projection misses the mapped Saw Mill headwaters. The son’s subsequent transfer to Frederick is undated in the charter recital. November 11 Old Style. De Lancey, pp. 160c–d.',
+    manorCharter+159,null,{boundary:[crotonTwoMiles]});
+  h('1687-07-07',null,'Tappan Creek • Lockhart meadow confirmation','claim',
+    'Dongan confirmed Frederick Philipse’s half of a salt meadow on the Hudson south of Tappan Creek. George and Janet Lockhart’s earlier conveyance reserved a cart or wagon way. The point marks the Piermont marsh vicinity without drawing the half-share line. June 27 Old Style. De Lancey, p. 160d.',
+    manorCharter+159,[599,6422]);
+  h('1692-04-29',null,'Tappan Creek • Graham’s northern salt meadow survey','claim',
+    'Surveyor General Augustine Graham returned a survey of six acres, three roods and eight perches for Frederick Philipse north of Tappan Creek. The point places the shore near Piermont. The starting stake and adjoining Claeter meadow have not been registered. April 19 Old Style. De Lancey, pp. 160d–e.',
+    manorCharter+159,[597,6398]);
+  h('1693-06-22',null,'Philipsburg Manor patent','claim',
+    'Fletcher’s grant to Frederick Philipse of Phillipsborrough recites the east-bank titles, Paparinemo and two Tappan meadows. It authorizes the Kingsbridge toll crossing with free Crown passage. The line shows the Hudson and Croton frontage only. The due-east course to the Bronx River conflicts with the geography. Land Patents VI, pp. 409–429, June 12 Old Style.',
+    'https://www.newyorkfamilyhistory.org/knowledgebase/manors-new-york-part-two',null,
+    {boundary:[[...hudsonManorBank,...crotonTwoMiles]]});
+  h('1693-06-22',null,'Philipsburg • western manor and working mills','english',
+    'The charter empowered Philipse to hold courts over a working estate of tenant farms and mills operated by enslaved people. This partial outline follows the Hudson, Croton and Saw Mill rivers between the two mill districts and the north of the manor. The approximate northern diagonal follows Pelletreau’s interpretation. It omits the lands east of the Saw Mill, Lower Yonkers and the Tappan meadows. Indigenous use continued within the grant. De Lancey, pp. 160a–f.',
+    manorCharter+160,[...crotonTwoMiles,...nepperhanWest,...hudsonManorBank]);
+  h('1683-07-23',null,'Sakaghkemeck deed • Salisbury Island and the west Highlands','claim',
+    'Sakaghkemeck, sachem of Haverstraw, and the other signing proprietors conveyed a west-bank Highlands tract to Stephanus Van Cortlandt on 13 July 1683 Old Style. The deed names Sankapogh (Snake Hole Creek), Assinipink (the outlet of Hessian Lake), the intervening high hills and Wanakawaghkin (Salisbury or Iona Island) with neighboring meadow. The point places the island. The inland ridge and meadow limits remain uncertain. The provincial manor patent incorporates this tract in 1697. Smithsonian NMAI.AC.378.',
+    'https://sirismm.si.edu/EADpdfs/NMAI.AC.378.pdf#page=5',[428,5618]);
+  h('1697-06-27',null,'Cortlandt Manor patent','claim',
+    'Governor Fletcher granted Stephanus Van Cortlandt a manor on 17 June 1697 Old Style. The east-bank calls start at the Philipsburg line south of Kightawank (Croton River), follow the Hudson to a marked red cedar north of Anthony’s Nose, and specify a twenty-mile eastward reach. Across the river the charter repeats the 1683 deed’s Sinkapogh and Assinipink calls and includes Salisbury Island and adjoining meadow. The two lines show generalized riverfront portions on opposite banks. The cedar, inland high-hills course, meadow perimeter and original provincial line remain uncertain. Land Patents VII, pp. 165–170; De Lancey transcription, pp. 116–118.',
+    'https://ldsgenealogy.com/NY/books/History-of-Westchester-county-New-York-including-Morrisania-Kings-Bridge-and-West-Farms-which-have-been-annexed-to-New-York-City-Vol-I-part-27.htm',null,
+    {boundary: [
+      [[660,5943],[664,5927],[656,5911],[635,5895],[610,5879],[588,5855],
+        [560,5831],[555,5823],[520,5815],[501,5807],[496,5791],[499,5783],
+        [469,5775],[462,5759],[465,5743],[473,5727],[491,5711],[522,5687],
+        [543,5671],[553,5655],[550,5647],[533,5639],[505,5631],[491,5623],
+        [480,5615],[464,5607],[457,5599],[450,5591],[441,5583],[434,5575]],
+      [[412,5583],[412,5591],[411,5599],[412,5604],[410,5607],[413,5610],[415,5615]],
+    ]});
   h('1697-06-27',null,'Philipse Highland Patent','claim','Governor Fletcher patented the Highland tract to Adolph Philipse. The letters patent extended to Connecticut, beyond the marked tree in the earlier Indigenous deed. A further deed followed in 1702. Columbia, Philipse–Gouverneur papers, box 2, folder 61, certified copy. The grant of 17 June 1697 Old Style is distinct from Frederick Philipse’s Philipsburg Manor.',highlands);
   h('1697',null,'Beekman Patent','claim','Henry Beekman received a patent in the eastern Hudson Valley. The tract east of Rombout extended to the Connecticut line. A replacement patent followed on 25 June 1703 Old Style. The survey remains unregistered. Hasbrouck, History of Dutchess County, chapter IV.','https://flexpub.com/epubs/history/epub/chap_0001_split_000');
   h('1697-06-06',null,'Great Nine Partners Patent','claim','Governor Fletcher patented the Great or Lower Nine Partners tract to Caleb Heathcote, Augustus Graham, James Emott, Henry Filkins, David Jamison, Hendryck Ten Eyck, John Aaretson, William Creed and Jarvis Marshall. Its calls include Fish Creek on the Hudson, Harmensen’s land, a marked oak and the Connecticut line. Later subdivisions created the individual lots. Hasbrouck, History of Dutchess County, pp. 39–40, patent of 27 May 1697 Old Style.','https://flexpub.com/epubs/history/epub/chap_0001_split_000');

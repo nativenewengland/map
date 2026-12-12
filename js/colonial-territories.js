@@ -36,6 +36,35 @@
       return {record, polygon};
     });
 
+  const grantBoundaries = L.layerGroup();
+  geographyControl.addOverlay(grantBoundaries, 'Land deeds and claims');
+  const grantStatuses = new Set(['claim', 'deed-extent', 'territorial-claim']);
+  const grants = window.authorityRecords
+    .filter(record => (record.ring || record.boundary) && grantStatuses.has(record.status))
+    .map(record => ({
+      record,
+      layer: (record.boundary ? L.polyline : L.polygon)(
+        record.boundary
+          ? record.boundary.map(segment => segment.map(point => map.unproject(point, 5)))
+          : record.ring.map(point => map.unproject(point, 5)), {
+        renderer: record.ring ? territoryRenderer : undefined, color: '#885a23', weight: 2,
+        dashArray: '5 4', fillOpacity: 0.08, bubblingMouseEvents: false,
+      }).bindPopup(() => {
+        const popup = document.createElement('div');
+        const title = document.createElement('strong');
+        title.textContent = record.name;
+        const detail = document.createElement('p');
+        detail.textContent = record.detail;
+        const source = document.createElement('a');
+        source.textContent = 'Source';
+        source.href = record.url;
+        source.target = '_blank';
+        source.rel = 'noopener';
+        popup.append(title, detail, source);
+        return popup;
+      }),
+    }));
+
   // Draw a single footprint per authority. The original polygons still receive
   // clicks so the dated records keep their individual popups.
   const footprints = Object.entries(controls).map(([status, {color}]) => ({
@@ -60,6 +89,11 @@
       const visible = isActive(record);
       if (visible && !territoryMarkersLayer.hasLayer(polygon)) territoryMarkersLayer.addLayer(polygon);
       if (!visible && territoryMarkersLayer.hasLayer(polygon)) territoryMarkersLayer.removeLayer(polygon);
+    }
+    for (const {record, layer} of grants) {
+      const visible = isActive(record);
+      if (visible && !grantBoundaries.hasLayer(layer)) grantBoundaries.addLayer(layer);
+      if (!visible && grantBoundaries.hasLayer(layer)) grantBoundaries.removeLayer(layer);
     }
   }
 

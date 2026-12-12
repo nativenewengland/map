@@ -1,5 +1,73 @@
 // Master-artwork pixels at zoom 5. Shoreline envelopes are clipped by the land mask.
 {
+  const norwalk = [1535,6310], block = [4750,6180], rock = [4946,5528];
+  const hall = 'https://upload.wikimedia.org/wikipedia/commons/2/24/The_Ancient_Historical_Records_of_Norwalk%2C_Connecticut-_With_a_Plan_of_the_Ancient_Settlement_..._%28IA_ancienthistoric00hallgoog%29.pdf';
+  const evidence = 'https://ldsgenealogy.com/RI/Rhode-Island-land-evidences-vol-I-1648-1696-abstracts.htm';
+  const islandDeeds = 'https://ldsgenealogy.com/RI/books/Rhode-Island-land-evidences-vol-I-1648-1696-abstracts-part-5.htm';
+  const conanicutLocality = [5100,5300];
+  const norwichLocality = [3800,5283];
+  const norwichBook = 'https://www.ctgenweb.org/county/conewlondon/deeds/NorwichRecords.html';
+  const townPatents = [
+    ["1685-06-04", "Milford town confirmation patent", [2070,5925], "Connecticut confirmed Robert Treat, Richard Bryan, Samuel Eells, John Beard, George and Thomas Clark, Samuel Burwell and the rest of the Milford inhabitants in the township. Dated May 25 Old Style. Subsequent purchases prompted a replacement after 1700. The point locates Milford. Lambert, History of the Colony of New Haven, Milford chapter, town-patent passage.", "https://www.cga.ct.gov/hco/books/History_of_the_Colony_of_New_Haven.pdf"],
+    ["1685-06-05", "Hartford confirmation patent to the proprietors", [2867,4650], "Connecticut confirmed John Talcott, Samuel Wyllys, John Allyn, Richard Lord, John Haynes, Thomas Richards, Cyprian Nichols, Joseph Wadsworth, Nathaniel Stanley, Stephen Hosmer and fellow proprietors in the lands within Hartford bounds. May 26 Old Style. The point locates Hartford. Love, Colonial History of Hartford, Proprietors chapter, quoting the issued patent.", "https://occgs.com/projects/rescue/compiled/Richard%20Porter%20Research/Connecticut_1.pdf"],
+    ["1687-02-18", "Waterbury (Mattatuck) proprietors’ patent", [2279,5131], "Connecticut confirmed Thomas Judd, John Stanley, Robert Porter, Edmund Scott, Isaac Brunson, John Wilton and fellow proprietors in agreed shares of the township. The patent names Farmington and common lands as neighbors. It follows town naming in 1686. Feb. 8, 1686/87 Old Style. The point locates the town. Bronson, History of Waterbury, pp. 67–69, patent transcription.", "https://webbgenealogy.com/wc_src/sm10/s10_148a.pdf"],
+    ["1686-02-27", "Wethersfield town confirmation patent", [2845,4840], "Connecticut Governor and Secretary confirmed Wethersfield’s proprietors in the enlarged township, including the five-mile addition east of the river. Welles prints the instrument date as February 17, 1685 Old Style. The point locates Wethersfield. Welles, Newington Centennial, discussion of township bounds.", "https://upload.wikimedia.org/wikipedia/commons/8/81/Centennial_celebration_-_historical_address_by_Roger_Welles%2C_Esq._and_poem_by_Miss_Mary_K._Atwood%2C_delivered_in_the_Congregational_Church%2C_Newington%2C_Conn.%2C_July_4%2C_1876_%28IA_centennialcelebr00well%29.pdf"],
+    ["1685", "Windsor proprietors’ confirmation patent", [2914,4465], "Connecticut Governor and Company confirmed Captain Benjamin Newberry and the other Windsor proprietors in the land they claimed through purchases and earlier grants. The point locates Windsor on the Connecticut. The later Massachusetts line survey affected its northern limit. Stiles, History and Genealogies of Ancient Windsor I, text of the patent after the town vote of June 23, 1685.", "https://ldsgenealogy.com/CT/books/The-history-and-genealogies-of-ancient-Windsor-Connecticut-Vol-I-part-29.htm"],
+  ];
+  for (const [from,name,point,detail,url] of townPatents) {
+    window.authorityRecords.push({region:'Connecticut and the Sound',from,until:null,status:'claim',name,point,detail,url});
+  }
+  const derby = [2073,5682];
+  const seymour = 'https://upload.wikimedia.org/wikipedia/commons/b/b7/Vital_statistics_of_Seymour,_Conn._(IA_cu31924092204076).pdf#page=';
+  const transactions = [
+    // Derby-area points locate the river district. Individual parcels cannot be traced at this scale.
+    ['1671-04-15','Ebenezer Johnson’s conditional grant at Devil’s Jump',derby,'The Paugassett proprietors allotted Johnson land between the Great River to the west, Devil’s Jump to the south and common land north and east. He had two years to build, fence and occupy it or it reverted. He also owed a road between his fence and the hill. April 5 Old Style. Derby meeting, Seymour and Vicinity, p. 6.',seymour+'12'],
+    ['1685-06-27','Scucurra tract to the Milford agents',derby,'Conquepotana and Ahuntaway conveyed land for themselves and fellow Paugussett to Robert Treat, Samuel Eells, Benjamin Fenn, Thomas Clark and Sylvanus Baldwin. They retained hunting rights. The New Haven–Derby path and Bladen’s Brook bounded the strip south and north. Milford’s lines with New Haven and Derby formed its sides. Width was one mile and 120 rods. June 17 Old Style. Seymour and Vicinity, p. 6, quoting Lambert.',seymour+'12'],
+    ['1692-04-11','Long Plain on the Rimmon road to David Wooster',derby,'Huntawah and Conchupatany of Paguasuck conveyed a tract beside the road to Rimmon. The Naugatuck bordered it south and east, and a rock formation bounded it north and west. April 1 Old Style. Seymour and Vicinity, p. 6.',seymour+'12'],
+    ['1693-08-25','Acesquantook and Rockhouse Hill to the Tomlinsons and associates',derby,'Eleven Weeseantook proprietors including Mawquash and Cockapatouch acted with their sagamores’ consent. William Tomlinson Sr. and Jr., Hannah Tomlinson, James Hard, Jonathan Lum and Timothy Wooster paid £20. Four Mile and Five Mile brooks formed the southern and northern bounds, the Woodbury road the east and the Housatonic the west. The road’s 1693 course remains unresolved. August 15 Old Style. Seymour and Vicinity, p. 7.',seymour+'13'],
+    ['1700-03-11','Two Bit Purchase between Bladen’s and Lebanon brooks',derby,'Conquepotana, Ahantaway and seven fellow signers conveyed a strip one mile and 120 rods wide to Robert Treat, Thomas Clark, Samuel Buckingham, Sylvanus Baldwin and George Clark for Milford. The brooks marked the south and north ends, New Haven land the east and the Derby–Milford line the west. Recorded February 29, 1700 in the Julian calendar. Milford Records XI, reproduced in Seymour and Vicinity, p. 6.',seymour+'12'],
+    ['1700-04-27','Little River tract to Ebenezer Johnson and Samuel Riggs',derby,'Cockupatain and Runsaway of Derby conveyed this tract for £4 10s. Little River lay to the south. Calls on other sides named David Wooster, the grantees, the Naugatuck and an earlier Indigenous purchase whose name is missing from the published extract. April 16 Old Style. Seymour and Vicinity, p. 7.',seymour+'13'],
+    ['1700-04-27','Chestnut Tree Hill meadow and upland to Johnson and Riggs',derby,'Cockupatain and Huntaway of Derby separately conveyed about twenty acres of meadow and upland above Chestnut Tree Hill to Ebenezer Johnson and Samuel Riggs. The extract supplies no perimeter. April 16 Old Style. Seymour and Vicinity, p. 7.',seymour+'13'],
+    ['1659-07-28','Caskottape and Wequaquaniutt’s Conanicut and Dutch Island deed',conanicutLocality,'Caskottape and Wequaquaniutt conveyed interests in Qinoniquocke and Aquidnesicke to Randall Holden, William Coddington, Benedict Arnold and William Brenton for £155 in peage. Quisaquance signed a separate deed a week later. The point identifies Conanicut. English civil date July 18, 1659. Rhode Island Land Evidences I, printed p. 68.',islandDeeds],
+    ['1684-10-16','Rockwell house lot and Shetucket east-bank parcels',norwichLocality,'Nathaniel and Sarah Parke transferred to Nathaniel Leffingwell the former Rockwell house lot, a four-acre meadow, fifteen-acre upland, six acres near the river mouth and the unmeasured town grant to Parke, all east of the Shetucket. The house and orchard occupied about five acres. The point locates Norwich. English civil date October 6, 1684. Norwich deed book 2A, p. 431, entered June 11, 1696 by Richard Bushnell.',norwichBook],
+    ['1688-09-12','Potapaug parcels of the Griswold children',norwichLocality,'Thomas Adgate and John Post, administrators for the children of Francis Griswold, conveyed four Potapaug upland and meadow parcels totaling about 150 acres to James Alline of Martha’s Vineyard. The point locates the Norwich recording district. English civil date September 2, 1688. Norwich deed book 2A, p. 22.',norwichBook],
+    ['1688-09-14','Tracy’s eight-acre lot on the Norwich highway',norwichLocality,'Daniel Tracy conveyed eight acres southeast of the highway on the eastern side of Norwich to Israel Lothrop. The abstract does not trace the circuit. English civil date September 4, 1688. Norwich deed book 2A, pp. 38–39.',norwichBook],
+    ['1692-03-26','Howard inheritance above and below Cross’s hill',norwichLocality,'Joseph and Sarah Geers conveyed to Nathaniel Rudd the two parcels Sarah had inherited from Thomas Howard. One contained 49 acres on the hill above Peter Cross and the other six acres below. English civil date March 16, 1691/92. Norwich deed book 2A, p. 93.',norwichBook],
+    ['1693-01-19','Tracy estate division at Wequanuck and the mill dam',norwichLocality,'Administrator John Tracy assigned Daniel, Samuel and Solomon their shares. Named tracts include the home lot, little plain, little fort, Wequanuck, great pasture, upper mill swamp, Potapauge and a parcel by an Indigenous burial place. The common rights followed the respective parcels. English civil date January 9, 1692/93. Norwich deed book 2A, p. 91.',norwichBook],
+    ['1694-09-20','Waterman’s Quinebaug and Shetucket exchange',norwichLocality,'Thomas Waterman conveyed 93 acres near Pabaqomsque west of the Quinebaug and seven acres by the sawmill east of the Shetucket to Jonathan Tracy in exchange for the sixteenth Pond Town lot in Windham. The point locates the Norwich recording district. English civil date September 10, 1694. Norwich deed book 2A, p. 176.',norwichBook],
+    ['1698-04-10','Sluman’s fifty-acre Shetucket tract',norwichLocality,'Solomon Tracy conveyed to Samuel Bliss the fifty-acre former Thomas Sluman estate parcel at Shoutuckitt adjoining Bliss’s land. The deed explains the family dower payments. The point locates Norwich. English civil date March 31, 1698. Norwich deed book 2A, p. 63.',norwichBook],
+    ['1665-01-29','Knight and Hall tract adjoining Pettaquamscutt',rock,'Cogamaquoant conveyed an estimated two miles square to Richard Knight and Henry Hall. The circuit named Qumatumpick, Chippachuat, Quowachauck and Winatompick. The deed required removal of Indigenous inhabitants before March and barred future Indigenous residence and planting. The point marks the adjoining purchase district. English civil date January 19, 1664/65. Rhode Island Land Evidences I, manuscript p. 3.',evidence],
+    ['1658-07-16','Manchester’s one-three-hundredth shares in Conanicut and Dutch Island',conanicutLocality,'Thomas Manchester conveyed Richard Sisson a 1/300 interest in each island. No particular parcel was set apart. The point marks Conanicut. English civil date July 6, 1658. Rhode Island Land Evidences I, manuscript p. 91.',islandDeeds],
+    ['1658-07-16','Hall’s one-three-hundredth shares in Conanicut and Dutch Island',conanicutLocality,'William Hall conveyed Richard Sisson his 1/300 interest in each island. This was a separate deed signed the same day as Manchester’s sale. The point marks Conanicut. English civil date July 6, 1658. Rhode Island Land Evidences I, manuscript p. 92.',islandDeeds],
+    ['1659-08-04','Quisaquance’s two-island conveyance at Warwick',conanicutLocality,'Quisaquance conveyed interests in Quononoqutt and Aquednessett to William Brenton, William Coddington, Benedict Arnold, Richard Smith Sr. and Caleb Carr for £60. The point locates Conanicut, one of the two islands named. The purchase chain also includes Cachanaquoant’s 1657 and 1658 writings. English civil date July 25, 1659. Rhode Island Land Evidences I, manuscript p. 87.',islandDeeds],
+    ['1660-10-04','Sisson’s island shares assigned to Peleg Sanford',conanicutLocality,'Richard Sisson sold Peleg Sanford his own share in Conanicut and Dutch Island plus the separate 1/300 interests acquired from Hall and Manchester. The deed gives no individual lot boundaries. The point locates Conanicut. English civil date September 24, 1660. Rhode Island Land Evidences I, manuscript p. 91.',islandDeeds],
+    ['1661-02-03','Towasibbam’s confirmation of the Conanicut purchase',conanicutLocality,'Towasibbam, a Conanicut sachem, approved possession under the purchases by Brenton, Coddington, Arnold and associates after receiving £5 from Brenton and Arnold. This ratification names both Conanicut and Dutch Island. The point locates Conanicut. English civil date January 24, 1660/61. Rhode Island Land Evidences I, manuscript p. 88.',islandDeeds],
+    ['1668-03-25','Mumford’s thousand-acre Pettaquamscutt tract',rock,'Thomas and Sarah Mumford conveyed Peleg Sanford one thousand acres of upland and meadow in the purchase for £25. The abstract gives the purchase district without individual survey lines. English civil date March 15, 1667/68. Rhode Island Land Evidences I, manuscript p. 92, printed p. 72.',islandDeeds],
+    ['1670-04-04','Brenton’s three-rod Newport waterfront gift',[5210,5410],'William Brenton gave his son-in-law Peleg Sanford a three-rod frontage on Strand Street by John Cranston’s land, projecting into Newport harbor only as far as Brenton’s rights reached. The point locates the town. English civil date March 25, 1670. Rhode Island Land Evidences I, manuscript p. 94.',islandDeeds],
+    ['1645-02-15','Nicholas Easton • remaining Newport town land',[5210,5410],'Newport’s old freemen agreed that Easton could have the remaining parcel, estimated at no more than sixty acres, for two shillings per acre. The same town record recites his earlier farm and cow-pasture rights. The point locates Newport. English civil date February 5, 1644/45. Rhode Island Land Evidences I, manuscript p. 12, printed pp. 15–16.',evidence],
+    ['1662-12-15','Easton farm and Sachuest allotments • Newport town return',[5210,5410],'Town clerk Joseph Terry recorded Easton’s land account as 369 acres with 20 allowed for the mill. The farm bounds followed the mill pond, marked trees at Stony River, the falls, hillside and shore. The separate parcels include pasture near Aquidneck Point and ground at Sachuest. The point locates Newport. English civil date December 5, 1662. Rhode Island Land Evidences I, manuscript p. 12, printed pp. 15–16.',evidence],
+    ['1666-04-26','Tristram Dodge’s Block Island tract • George, Dering and Williams',block,'Dodge conveyed the thirty-acre tract he had acquired from Thomas Terry, with its housing and goods, to Peter George, Samuel Dering and John Williams. The abstract identifies the island and predecessor. English civil date April 16, 1666. Rhode Island Land Evidences I, manuscript p. 11, printed p. 15.',evidence],
+    ['1668-11-25','Peter George’s assignment of the Dodge tract',block,'George assigned his interest in the preceding thirty-acre Block Island conveyance to John Williams. Dering and Williams were the other original purchasers. English civil date November 15, 1668. Rhode Island Land Evidences I, manuscript p. 12, printed p. 15.',evidence],
+    ['1671-12-04','George Brownell’s third share at Pettaquamscutt',rock,'Robert Hassard sold Brownell an undivided third of 310 acres, comprising the 250 acres from John Sanford and 60 adjoining acres from the seven proprietors. The point identifies the purchase district. English civil date November 24, 1671. The June 1698 acknowledgment is later. Rhode Island Land Evidences I, manuscript pp. 9–10, printed pp. 13–14.',evidence],
+    ['1671-12-04','Gideon Freeborne’s two thirds at Pettaquamscutt',rock,'Hassard conveyed the remaining two undivided thirds of the same 310-acre tract to Freeborne in a separate deed. It expressly recognizes Brownell’s third. The point marks the purchase district. English civil date November 24, 1671. Rhode Island Land Evidences I, manuscript p. 10, printed p. 14.',evidence],
+    ['1640-04-30','Sacunyte Napucke, Meanworth and Asumsowis • Patrick purchase',norwalk,'Mahackem, Naramake and fellow signatories conveyed interests to Daniel Patrick west of the Norwalk River, extending to Noewanton, with two adjoining islands and a day’s journey inland. The point locates the river district. English civil date April 20, 1640. Hall, Ancient Historical Records of Norwalk, pp. 31–32.',hall],
+    ['1641-03-08','Norwalk–Soakatuck east-bank deed to Roger Ludlow',norwalk,'Mahachemo and other signers conveyed interests between the middle of the Norwalk and Saugatuck rivers, from the sea a day’s walk inland. The grantee was Roger Ludlow of Fairfield. The walking-distance call leaves the inland limit uncertain. English civil date February 26, 1640/41. Hall pp. 30–31.',hall],
+    ['1650-06-29','Norwalk planting articles with Nathaniel Eli and Richard Olmsted',norwalk,'Roger Ludlow agreed to surrender his Norwalk purchase to Eli and Olmsted for the prospective planters upon repayment and provision of a lot for his sons. The articles required work toward settlement. The point marks Norwalk. English civil date June 19, 1650. Hall pp. 32–33.',hall],
+    ['1650-07-11','West Norwalk deed confirmed to Stephen Goodier',norwalk,'Annanupp, also called Parrott, acted on instructions from Aashowshack and Chachoamer. He acknowledged two coats and four fathoms of wampum still owing on Patrick’s purchase and confirmed it to Goodier. The point locates the district described in the earlier deed. English civil date July 1, 1650. Hall pp. 33–34.',hall],
+    ['1652-02-25','Runckinheage or Rooaton • westward deed to the Norwalk planters',norwalk,'Runckinheage, Piamikin, Cockenoe of Long Island and fellow signatories granted interests to Richard Webb and associates. The deed names the Patrick purchase to the east, Pampaskeshanke Brook and marked trees west, the sea south and Moehakes country north. The inland limit followed the grantors’ rights. English civil date February 15, 1651/52. Hall pp. 35–37.',hall],
+    ['1654-04-23','Ludlow’s assignment to the Norwalk inhabitants',norwalk,'Ludlow acknowledged satisfaction and assigned his Norwalk purchase to Nathaniel Eli and the other inhabitants under their earlier planting articles. The point locates the plantation. English civil date April 13, 1654. Hall pp. 34–35.',hall],
+    ['1671-10-02','Robert Hassard’s Saugatucket and adjoining parcels',rock,'The seven Pettaquamscutt proprietors conveyed 500 acres on the Saugatucket River and a separate 60 acres beside land Hassard had bought of John Sanford. Roads and Sherman lands bounded the larger parcel. The sellers reserved seven eighths of any minerals. The point marks the purchase district. English civil date September 22, 1671. Rhode Island Land Evidences I, manuscript p. 9, printed pp. 12–13.',evidence],
+    ['1671-10-21','Rathbone’s Mill River allotment on Block Island',block,'John Williams, acting through John Greene for the Alcock estate, laid out 60 acres for John Rathbone to make up a deficiency in his joint lot with Edward Vose. The land lay east of Mill River, against Dering’s land on the south and the sea on the east. The October 18 endorsement calls the shortage 60 or 65 acres. The point locates Block Island. English civil date October 11, 1671. Rhode Island Land Evidences I, printed pp. 11–12.',evidence],
+    ['1671-10-28','Samuel Dering’s release of the Rathbone allotment',block,'Samuel Dering released his interest in Rathbone’s replacement ground to the heirs of John Alcock and the Block Island company. The endorsement calls it recompense for 65 missing acres. The point locates the island. English civil date October 18, 1671. Rhode Island Land Evidences I, printed pp. 11–12.',evidence],
+    ['1669-04-11','Block Island lease to the Dodge family',block,'Samuel Dering leased his Block Island land to Tristram Dodge Sr., Tristram Dodge Jr. and William Dodge. The 1671 sale to James Sands recites the April 1, 1669 English civil lease and expressly preserves its remaining term. The point marks the island. Rhode Island Land Evidences I, manuscript p. 8, printed p. 12.',evidence],
+    ['1671-11-21','Dering’s leased Block Island tract to James Sands',block,'Mary Dering conveyed to James Sands the Block Island tract Samuel Dering had acquired from John Alcock. She reserved the existing Dodge lease through its term. The point identifies the island. English civil date November 11, 1671. Rhode Island Land Evidences I, manuscript p. 8, printed p. 12.',evidence]
+  ];
+  for (const [from,name,point,detail,url] of transactions) {
+    const region = point === norwalk || point === norwichLocality || point === derby ? 'Connecticut and the Sound' : 'Rhode Island and Narragansett Bay';
+    window.authorityRecords.push({region,from,until:null,status:'claim',name,point,detail,url});
+  }
+}
+{
   const ct = 'Connecticut and the Sound';
   const ri = 'Rhode Island and Narragansett Bay';
   const ply = 'Plymouth and Wampanoag country';
@@ -157,9 +225,6 @@
   add(ct,'1672',null,'claim','Horseneck • first division among twenty-seven proprietors',[1135,6462],
     'The town had examined Horseneck in 1669. In 1672 its proprietors began drawing lots in present central Greenwich. The point locates the vicinity west of the Mianus. The published town orders distinguish this from a 1675 survey commission for land south of the Westchester Path.',
     'https://greenwichhistory.org/greenwich-historic-communities/');
-  add(ct,'1686',null,'claim','Mianus–Byram conveyance and Mead Point planting reservation',[1181,6488],
-    'Four Indigenous proprietors conveyed an interest to seven Greenwich proprietors between the Mianus and Byram, inland to the New York line. They received thirty acres of fenced planting ground near present Indian Field Road. The locality marks the Mead Point vicinity. The boundary of the reserved field has not been registered. Greenwich Historical Society, Putnam scrapbook, copy of the 1686 instrument.',
-    'https://greenwichhistory.org/serious-business-of-yesteryear/');
   add(ct,'1639',null,'english','Stratford at Cupheag town settlement',
     [[2017,6133],[2023,6132],[2025,6139],[2028,6147],[2025,6150],[2021,6147],[2019,6141]],
     'At Sandy Hollow on the west bank of the Housatonic, settlers built near the tidal inlet later called Mac’s Harbor. Home lots followed Front and Main streets north toward Watch House Hill. The outline follows that short occupied reach using the river mouth and the shore opposite Nells Island. The inlet has silted in. Its former edge and individual two-acre lots are approximate. Cupheag was already an Indigenous settlement.',
@@ -178,15 +243,214 @@
     [[1827,6190],[1837,6185],[1843,6196],[1833,6202]],
     'The 1639 English settlement at Unquowa laid out four connected blocks of approximately 25 to 30 acres each around the old Meeting House Green and what became Old Post and Beach roads. The geometry approximates this documented core west of Ash Creek. The larger Paugussett purchases and later town patent covered a different area.',
     'https://ldsgenealogy.com/CT/books/Fairfield-Connecticut-tercentenary-1639-1939-part-5.htm');
-  add(ct,'1685-06-05',null,'claim','Fairfield town confirmation patent',[1835,6193],
-    'The May 26 Old Style patent confirmed Fairfield proprietors within a tract about five miles wide and twelve miles inland, with a qualified strip by the Saugatuck. An earlier town deed used a different width for the prior coastal purchases. The point locates the town center. A registered perimeter for the patent is unresolved.',
-    'https://upload.wikimedia.org/wikipedia/commons/c/cd/A_general_history_of_the_Burr_family_%28IA_generalhistoryof00todd%29.pdf');
+  // At the Sound, west to east: Compo, Sasco, Southport, Ash Creek,
+  // Division Street and the Pequonnock. The western half of the sheet
+  // omits most watercourses inland. Project only named reaches and offsets.
+  const fairfieldBook = 'https://ldsgenealogy.com/CT/books/This-is-Fairfield-1639-1940-part-';
+  const norwalkHistory = 'https://ldsgenealogy.com/CT/books/Norwalk-history-from-1896-part-4.htm';
+  const stratfordBook = 'https://upload.wikimedia.org/wikipedia/commons/1/17/A_history_of_the_old_town_of_Stratford_and_the_city_of_Bridgeport%2C_Connecticut_%28IA_historyofoldtown01orcu%29.pdf';
+  const soundCourt = 'https://www.cga.ct.gov/hco/books/The_Public_Records_of_the_Colony_of_Connecticut_1678-1689.pdf';
+  const fairfieldLots = 'https://www.franklinmason.com/PDFs%20-%20Ancesters/Fairfield%20-%20The%20Long%20Lots%20of%20Fairfield%20Connecticut.pdf';
+  const greenwichPatent = 'https://ldsgenealogy.com/CT/books/Ye-historie-of-ye-town-of-Greenwich-county-of-Fairfield-and-State-of-Connecticut-with-genealogical-notes-on-the-Adams-part-5.htm';
+  const stamfordPapers = 'https://ldsgenealogy.com/CT/books/History-of-Fairfield-County-Connecticut-with-illustrations-and-biographical-sketches-of-its-prominent-men-and-pioneers-part-173.htm';
+  // 1684 commissioners: from the Byram wading place NNW 6½ miles
+  // to the three oaks, then ENE. Stop on the colonial line even where
+  // a township instrument names a longer reach. Local scale ~35 px/mile.
+  const byram = [1106,6542], ford = [1111,6487], threeOaks = [1024,6277];
+  const tomac = [1265,6468], stamfordWest = [1126,6235];
+  const greenwichLine = [tomac,[1242,6420],[1242,6385],stamfordWest];
+  const fiveMile = [1433,6398], stamfordEast = [1266,6177];
+  const meadMargin = [[1162,6547],[1167,6467],[1194,6458],[1207,6461]];
+  const mianus = [[1224,6405],[1176,6328],[1122,6237]];
+  const horseNeck = [byram,...meadMargin,mianus[0],[1156,6449],ford];
+  const greenwich = [byram,...meadMargin,[1211,6541],[1261,6523],...greenwichLine,threeOaks,ford];
+  const stamford = [...greenwichLine,stamfordEast,fiveMile,[1425,6458],[1314,6501]];
+  const norwalkBanks = [fiveMile,stamfordEast,[1482,6088],[1564,6090],[1607,6188],
+    [1602,6248],[1598,6290],[1580,6361],[1499,6410]];
+  add(ct,'1671-05-21',null,'claim','Greenwich • General Court inland grant',[1245,6478],
+    'Connecticut set a twelve-mile northern depth for Greenwich on May 11 Old Style. The point locates Old Town. Side calls followed in 1673. The subsequent agreement with New York limited the area Connecticut could administer. Mead, Greenwich, pp. 45–46.',grimesBook);
+  add(ct,'1673-05-18',null,'claim','Greenwich • Byram and Tatomok boundary order',[1265,6450],
+    'Connecticut defined the town from Byram River to Tatomok Brook. The east line refers to a mile west of the falls of Stamford Mill River, a north course to the Rye road and then the Norwalk–Stamford bearing. The point locates the brook district. The crossing stone and pre-1684 inland corners remain uncertain. May 8 Old Style. Mead, Greenwich, pp. 45–46.',grimesBook);
+  add(ct,'1675-05-07','1688-05-31','english','Horseneck • lots below the Westchester Path',horseNeck,
+    'On April 27 Old Style Greenwich empowered Jonathan Lockwood and six others to lay out the lands south of the Westchester Path between the Mianus and Byram. Angell Husted was to draw shares in May. The sketch joins the river crossings along the approximate road corridor. A generous gap near Mead Point keeps later documented Indigenous planting land clear. The division preceded the surviving deed. Mead, Greenwich, ch. V.',grimesBook);
+  add(ct,'1686',null,'deed-extent','Mianus–Byram conveyance and Mead Point planting reservation',
+    [byram,...meadMargin,...mianus,threeOaks,ford],
+    'Four Indigenous proprietors conveyed an interest to seven Greenwich proprietors between the Mianus and Byram, inland to the New York line. They received thirty acres of fenced planting ground near present Indian Field Road. The sketch uses both river mouths and the commissioners’ eight-mile reach. The Mianus above its estuary is generalized and the Mead Point gap exceeds the unregistered field. Greenwich Historical Society, Putnam scrapbook, copy of the 1686 instrument.',
+    'https://greenwichhistory.org/serious-business-of-yesteryear/');
+  add(ct,'1688-05-31',null,'english','Greenwich • Old Town and Horseneck jurisdiction',greenwich,
+    'The May 21 Old Style roll lists fifty-two landowners. The bridge built at Dumpling Pond in 1688 links the two sides of the Mianus. This shows the town’s administrative reach between the 1673 side calls and the intercolonial survey, including woodland. The inland bearings, road crossings and Mead Point exclusion are approximate. Mead, Greenwich, pp. 45–47.',grimesBook);
+  add(ct,'1696-05-24',null,'claim','Greenwich • Assembly reconfirmation of bounds',oldGreenwich,
+    'The General Court confirmed the earlier Greenwich bounds on May 14 Old Style. The point marks the original settlement. This boundary decision precedes the separate patent under seal in 1697. Mead, Greenwich, p. 46.',grimesBook);
+  add(ct,'1697-05-30',null,'deed-extent','Greenwich • proprietors’ patent',greenwich,
+    'On May 20 Old Style the Governor and Company confirmed Angell Huisted, John Mead, John Hobbie, John Reynolds and fellow proprietors in the township from Byram to Tototnock Brook. The wording continues twelve miles inland. The drawing stops at the earlier New York agreement and estimates the road, Mill River offset and inland lines. It omits offshore rights and leaves a margin for the Mead Point planting reservation. Mead, Greenwich, pp. 49–51, certified copy compared May 21.',greenwichPatent);
+  add(ct,'1640-07-11',null,'claim','Toquams and Shippan • acknowledgment to Turner',[1302,6418],
+    'Ponus and Wascussue acknowledged an agreement with Nathaniel Turner of Quinnipiac on July 1 Old Style for lands under their authority, with planting ground reserved for Ponus and others. The point marks the harbor. A full perimeter is absent. Huntington, Stamford, ch. VI, no. 1.',stamfordPapers);
+  add(ct,'1646-04-03',null,'claim','Roatan • Pine Brook to Five Mile River',[1415,6381],
+    'Piamikin’s March 24, 1645 Old Style deed to Andrew Ward and Richard Law for Stamford concerned the tract west of Five Mile River. Testimony recorded June 9, 1654 stressed protection of planting land, restrictions on building and herding obligations. The Norwalk planters later claimed overlapping rights. Pine Brook is unregistered. Huntington, Stamford, ch. VI, nos. 2–3.',stamfordPapers);
+  add(ct,'1655-08-25',null,'claim','Ponus and Onax • Stamford renewal',[1273,6433],
+    'The August 15 Old Style renewal refers to two marked white oaks, four miles to each side and two miles farther for grazing, preserving planting liberty. The 1667 agreement puts the trees two miles short of a sixteen-mile extent. The texts differ on the oak distance. Only the town-plot origin is placed. Huntington, Stamford, ch. VI, nos. 4–5.',stamfordPapers);
+  add(ct,'1668-01-17',null,'claim','Shehauge and Hoquetch • Stamford confirmation',[1302,6418],
+    'Taphance and Powahay confirmed prior sales on January 7, 1667 Old Style, including former planting grounds between Tatomock and the Piamikin lands. The town granted twenty acres of planting land with restrictive fencing, residence, inheritance, alienation and reversion conditions. Neither the new field nor the earlier reserved tracts can be isolated. Huntington, Stamford, ch. VI, no. 5.',stamfordPapers);
+  add(ct,'1700',null,'claim','Catoona and Coee • confirmation toward Bedford',null,
+    'Huntington places this undated acknowledgment around 1700 from its position in the records. It recites earlier conveyances to English purchasers toward Bedford, including a lost Hawatonaman deed. The year is approximate and no specific parcel can be placed. Stamford, ch. VI, no. 6.',stamfordPapers);
+  add(ct,'1685-06-05',null,'deed-extent','Stamford town confirmation patent',stamford,
+    'Connecticut Governor and Company confirmed John Bishop, Jonathan Law, Jonathan Selleck, Francis and Jonathan Bell, John Bates, Abraham Ambler, Peter Ferrys and Joshua Hoyte. The grant ran twelve miles inland between Tulomah Brook and Greenwich on the west and Norwalk on the east. This partial drawing uses the later approved side lines and stops on the 1684 colonial survey. Mill River, road offsets and inland limits are approximate. The twenty-acre planting right is unresolved. May 26 Old Style. Lambert p. 178.',
+    'https://www.cga.ct.gov/hco/books/History_of_the_Colony_of_New_Haven.pdf');
+  add(ct,'1686-10',null,'english','Stamford • surveyed township south of the York line',stamford,
+    'Connecticut approved the Greenwich and Norwalk survey return in the October session only within the New York boundary. The outline runs from the Tomac district and Five Mile harbor to the approximate eight-mile colonial line. It includes common woods and ongoing planting rights. Distributions accelerated in 1687 and the northern long lots were divided in 1697–99. Connecticut Public Records III, pp. 173, 217, 337–338.',soundCourt+'#page=230');
+  add(ct,'1697',null,'claim','Stamford • northern Long Lots distributions',[1189,6235],
+    'From 1697 through 1699 the town distributed northern long lots to sixty-nine qualifying families using the 1687 grand list. The point indicates the northern district only. Individual strips and dates need the proprietors’ book. Stamford Historical Society, Grand Lists, introduction.',
+    'https://stamfordhistory.org/grandlist-intro.htm');
+  add(ct,'1674-06-14',null,'claim','Norwalk • East Saugatuck allotment vote',[1611,6254],
+    'On June 4 Old Style Norwalk voted lots fronting the east bank of the Saugatuck and extending across the plain to the disputed Fairfield bounds. Connecticut later ordered compensation proceedings. This point marks the river frontage. Selleck, Norwalk, p. 30.',norwalkHistory);
+  add(ct,'1686-07-18',null,'deed-extent','Norwalk town confirmation patent',norwalkBanks,
+    'Connecticut Governor and Company granted the proprietors, including Thomas Seamore, their agreed shares. The patent extended twelve miles inland between Stamford and Fairfield and included adjoining islands. This conservative sketch uses the Five Mile River perambulation bearing and the later Fairfield line above the path, stopping near the eight-mile colonial survey. Islands, disputed East Saugatuck lots and the inland remainder are omitted. Sealed July 8 Old Style, after the May 1685 application. Hall, Ancient Historical Records of Norwalk, pp. 38–40.',
+    'https://static1.squarespace.com/static/590be125ff7c502a07752a5b/t/5b80c9c0575d1f3286bee5f5/1535166924652/Hall%2C%2BSr.%2C%2BEdwin%2C%2BThe%2BAncient%2BHistorical%2BRecords%2Bof%2BNorwalk%2C%2BConnecticut.pdf');
+  add(ct,'1687-05',null,'english','Norwalk • district between Five Mile and Saugatuck',norwalkBanks,
+    'Connecticut approved the western survey in October 1686 and settled the Fairfield side in May 1687. The sketch follows the Perambulation Line approximately 37½ degrees west of north from Five Mile harbor toward the colonial survey, then the estimated parallel to the Stratford division above the path. The disputed eastern shore and the unsurveyed remainder toward the Oblong are omitted. This is town jurisdiction over farms and commons. Connecticut Public Records III, pp. 217, 232–233.',soundCourt+'#page=245');
+  add(ct,'1687-05',null,'english','East Saugatuck • contested Fairfield jurisdiction',
+    [[1607,6188],[1650,6304],[1598,6316],[1598,6290],[1602,6248]],
+    'The May session awarded Fairfield land east of the Saugatuck south of the Stamford path line. Norwalk had voted allotments there and its inhabitants continued to occupy land. The court directed settlement of compensation for Norwalk’s purchases. The tidewater strip toward Compo is approximate. The exact path, Frost oak and settlement of private interests remain open. Connecticut Public Records III, pp. 224, 232–233, Deeds II, 198.',soundCourt+'#page=245');
+  const division = [1910,6190], commonEast = [1870,6095], commonWest = [1607,6188];
+  const upperDivision = [1744,5796], twelveWest = [1571,5861];
+  const longLots = [commonWest,commonEast,[1687,5658],[1424,5751]];
+  // Give the Indian Field a wide margin on the landward side of Ash Creek.
+  const ashCreekMargin = [[1877,6225],[1874,6159],[1849,6159],[1849,6235]];
+  const bankside = [[1691,6244],[1730,6236],[1735,6274],[1696,6294]];
+  add(ct,'1648','1666-07-09','english','Maxumux • Bankside farms',bankside,
+    'Five English farming households settled the higher shore between New Creek and Sasco Creek near Frost Point. The outline approximates their mile of coastal ground near the head of Sherwood Island, leaving the island out. Their Maxumux acquisition and status relative to Fairfield were disputed.',
+    'https://www.westportct.gov/government/appointed-boards-a-z/historic-district-commission/additional-information/westport-history');
+  add(ct,'1649-02-12',null,'claim','Uncoway Creek • Henry Jackson’s mill privilege',[1863,6175],
+    'Fairfield authorized Jackson’s gristmill on February 2, 1648/49 Old Style. Schenck places the creek mouth near the west side of the Uncoway River at Black Rock bridge. The point marks that general reach. Fairfield Town Votes B, 1648.',
+    'https://upload.wikimedia.org/wikipedia/commons/c/cb/The_history_of_Fairfield%2C_Fairfield_County%2C_Connecticut%2C_from_the_settlement_of_the_town_in_1639_to_1818_%28IA_historyoffairfie01sche%29.pdf#page=95');
+  add(ct,'1650-05-31',null,'claim','Fairfield • conditional enlargement toward Sagatuck',[1738,6235],
+    'On May 21 Old Style Connecticut granted Fairfield additional ground toward the Saugatuck subject to a two-mile condition. The committee had been appointed in 1649. Norwalk also claimed land east of the river. The point marks the district west of Mill River. Selleck, Norwalk, pp. 29–30.',norwalkHistory);
+  add(ct,'1656',null,'deed-extent','Pequonnock and Uncoway • Fairfield deed',
+    [division,[1814,5962],[1769,5979],[1874,6159],[1877,6225]],
+    'Umpeter Nosset, Nimrod or Pocunnoe, Matamuck and others acknowledged a prior Sasqua purchase and conveyed Uncoway to the inhabitants. The sketch uses seven of the stated seven or eight miles inland, the tide-mill creek near Black Rock and the later agreed Stratford line. The small neck called Indian Field was excepted. Deer hunting continued without traps. The town promised transport for building a fort. The printed deed gives March 20, 1656 and the account places it in spring 1656. Year only pending calendar verification. This Is Fairfield, pp. 27–29.',fairfieldBook+'4.htm');
+  add(ct,'1661-03-30',null,'deed-extent','Sasqua • Maxumux to Uncoway',
+    [[1735,6274],[1653,6054],[1766,6015],[1849,6159],[1849,6235]],
+    'Musquot and the other signers conveyed Sasqua to the Fairfield inhabitants on March 20, 1660/61 Old Style. This shows approximately the first six miles inland beside the Bankside farms toward Uncoway, leaving the field by the creek out. The deed allowed hunting without traps, future planting land for Sasqua families and common use by Fairfield farther inland. It recites an earlier eight-acre gift to James Beers. The April agreement addresses competing interests westward. Fairfield Town Deeds A, p. 439. This Is Fairfield, pp. 30–32.',fairfieldBook+'4.htm');
+  add(ct,'1661-04-21',null,'claim','Werappamaucke • Sasqua and Norwalk agreement',[1653,6265],
+    'Sasqua and Norwalk proprietors acknowledged Fairfield’s claim west to Muddy Creek near Compo and inland toward the Aspetuck. Receipt for thirteen coats and the balance in wampum accompanied the agreement. The point identifies the creek district. April 11 Old Style. Fairfield Town Deeds A, pp. 672–673.',fairfieldBook+'5.htm');
+  add(ct,'1662-12-02',null,'claim','Pequonnock • Fairfield–Stratford line',[1910,6176],
+    'A commission reported agreement on November 22 Old Style after repeated boundary disputes. The division ran inland twelve miles north by northwest from the Sound. Mutton Lane, later Division Street and Park Avenue, follows the southern reach marked here. The line divided the Pequonnock settlement. Hubbell Annual, 2023, map 2 and discussion.',
+    'https://www.hubbell.org/wp-content/uploads/2024/01/2023-Annual-Final-for-Web.pdf#page=11');
+  add(ct,'1666-07-09',null,'deed-extent','Bankside • agreement with Fairfield',bankside,
+    'The June 29 Old Style agreement joined the farmers’ mile to Fairfield with town rights and charges. Farmers retained fenced lands and mowable marsh east of Compo Creek. Fifteen-acre rights were limited to five original farmers. The text also addresses five acres for Green subject to approval, Beacham’s two acres, bridge obligations and surrender of deeds. The outline identifies the coastal farms only. This Is Fairfield, p. 33.',fairfieldBook+'5.htm');
+  add(ct,'1666-07-09','1671-02-05','english','Bankside • subject to Fairfield town orders',bankside,
+    'The farmers came under Fairfield’s fencing rules and town charges through the June agreement. The outline approximates the original coastal farms before their inclusion in the wider town district shown from 1671. This Is Fairfield, pp. 32–33.',fairfieldBook+'5.htm');
+  add(ct,'1671-01-29',null,'deed-extent','Fairfield • inland purchase above the coastal tracts',
+    [[1577,6078],[1827,5993],upperDivision,[1494,5881]],
+    'The January 19, 1670 Old Style deed, placed immediately before the 1670/71 woodland vote, describes earlier purchases six miles inland and extends to at least twelve miles over a stated seven-mile breadth. Crecro and James consented. Previously reserved livelihood lands and Nathaniel Seeley’s Aspetuck Neck tract were excluded. The sketch projects the six-to-twelve-mile band from the coast using the Stratford direction. It cannot locate those exceptions or resolve the later patent’s different width. This Is Fairfield, pp. 35–36.',fairfieldBook+'5.htm');
+  add(ct,'1671-02-05',null,'deed-extent','Fairfield • Long Lots and common lands',longLots,
+    'On January 26, 1670/71 Old Style the town voted to apportion northern woodland. The recorded list of interests dates to December 1681. This approximate division district extends from the Half Mile Common toward Cross Highway, parallel to the Stratford line, including a central Mile Common. Individual widths, roads and disputed internal boundaries are omitted. Notes and Documents on the Long Lots, pp. 1, 5–6.',fairfieldLots);
+  add(ct,'1671-02-05',null,'english','Fairfield • shore farms to the Half Mile Common',
+    [commonWest,commonEast,division,...ashCreekMargin,[1756,6270],[1735,6274],[1696,6294],[1650,6304]],
+    'The common laid out across the town about two miles above the King’s Highway bounds this coastal farming district. The drawing runs from the vicinity of Compo Creek and the Bankside farms to the agreed Stratford division, with a margin for the Indian Field by Uncoway. It approximates local administration and includes woodland. Hunting and planting rights under the earlier deeds continued. Fairfield Museum, English Settlement, p. 2.',
+    'https://www.fairfieldhistory.org/wp-content/uploads/2022/09/EnglishSettlement.pdf#page=2');
+  add(ct,'1682',null,'english','Fairfield • surveyed Long Lots district',longLots,
+    'The town formally laid out its woodland divisions in 1682. This shows proprietors’ management, including the central common and road corridors, across approximately thirteen and a half miles of strips above the Half Mile Common toward Cross Highway. Many owners lived elsewhere and boundaries remained disputed. The outline estimates the road termini and excludes any further projection beyond the recorded division. Notes and Documents on the Long Lots, p. 1.',fairfieldLots);
+  add(ct,'1685-06-05',null,'deed-extent','Fairfield town confirmation patent',
+    [upperDivision,division,...ashCreekMargin,[1735,6274],twelveWest],
+    'The Connecticut Governor and Company confirmed Fairfield proprietors on May 26 Old Style. This maps the narrower five-mile reading in Todd, Burr Family, and twelve-mile depth approximately from the Stratford division toward Southport, leaving a margin for the field by Uncoway. History of Fairfield County, p. 280, instead prints seven miles, consistent with the 1687 court order. The disputed difference and the conditional strip toward the Saugatuck are omitted.',
+    'https://upload.wikimedia.org/wikipedia/commons/c/cd/A_general_history_of_the_Burr_family_%28IA_generalhistoryof00todd%29.pdf#page=192');
+  // The upper river is missing on the base. Above the tidal mouth use
+  // the Coram, Derby and Halfway reaches, without adding modern reservoirs.
+  const tidalHousatonic = [[2078,6000],[2061,6030],[2055,6060],[2059,6085],
+    [2048,6110],[2038,6137],[2049,6159],[2080,6190],[2084,6225]];
+  const stratfordShore = [[1992,6230],[1948,6195],[1948,6102],[1909,6102],[1909,6141],division];
+  const stratfordLower = [[2113,5933],...tidalHousatonic,...stratfordShore,commonEast];
+  const stratfordRiverEdge = [[2093,5805],[2127,5873],[2084,5873],[2084,5933],...stratfordLower];
+  const whiteHills = [upperDivision,[1848,5730],[1896,5678],[1933,5667],[1950,5688],
+    [1999,5750],...stratfordRiverEdge];
+  add(ct,'1661-12-14',null,'claim','Paugassett • between the Mill Rivers',[2001,5880],
+    'Towtanamy and his mother, wife of Ansantaway, conveyed land to Samuel Sherman, John Hurd and Caleb Nichols for Stratford. The deed of December 4 Old Style names the nearer and farther Mill Rivers, Stratford River, Makoron swamp and the mouth of Black Brook. The point indicates the western river district only. Orcutt, Stratford, deed note before the April 1662 gift.',stratfordBook+'#page=40');
+  add(ct,'1662-05-02',null,'claim','Okenonge • western Paugassett gift',null,
+    'Okenonge or Okenuck conveyed to Joseph Judson, Joseph Hawley and John Minor the interest he and other Paugassett people held west of Stratford’s prior purchase. The April 22 Old Style deed does not resolve the western reach. Orcutt, Stratford, note 7.',stratfordBook+'#page=41');
+  add(ct,'1664','1685-10','english','Stratford • Cupheag and Pequannock fields',
+    [[2057,6081],...tidalHousatonic.slice(3),...stratfordShore,commonEast],
+    'By the 1664 division vote the town had fenced ground toward Fairfield, assigned land in the field south of Golden Hill and managed pasture and planting ground beyond Cupheag. The outline follows the approximate country highway corridor to the tidal Stratford River and leaves a generous opening west of the Pequonnock for the eighty-acre reservation. Orcutt, Stratford, pp. 167–168.',stratfordBook+'#page=186');
+  add(ct,'1671-06-04',null,'deed-extent','White Hills purchase • Stratford confirmation',whiteHills,
+    'The May 25 Old Style agreement confirmed earlier sales to Stratford and provided payment to Musquatt or his assigns. It excepted court reservations. The description runs twelve miles up the Fairfield division, then toward a pine swamp and down Halfway River to Stratford River. The sketch uses the river mouths and Derby reach but the swamp and connecting line are uncertain. The gaps near Golden Hill and Coram protect retained interests and do not survey the later Coram layout. Orcutt, Stratford, note 13.',stratfordBook+'#page=46');
+  add(ct,'1680-08-26',null,'indigenous','Coram Hill • Stratford reservation layout',[2101,5906],
+    'Stratford accepted the hundred acres laid out by Captain Fowler and Jehu Burr for Paugussett use at Coram Hill. The August 16 Old Style writing names the river, Samuel Judson’s land and marked trees, restricts sale, requires fencing and allows roads and fishing access. The point marks the west-bank hill. Connecticut Public Records III, p. 68, item 18.',soundCourt+'#page=81',{timelineEvent:true});
+  add(ct,'1680-08-27',null,'indigenous','Turkey Hill • Milford reservation layout',[2137,5883],
+    'Jehu Burr and Joseph Hawley returned a hundred-acre layout for Indigenous use on the east side, with Robert Treat and William Fowler consenting for Milford. The August 17 Old Style survey names Two Mile Brook, Turkey Hill Brook and a white oak 160 rods inland, allowing highways. The point marks the district south of the Derby line. Connecticut Public Records III, p. 68, item 18.',soundCourt+'#page=81',{timelineEvent:true});
+  add(ct,'1685-10',null,'english','Stratford • town and first six miles of divisions',stratfordLower,
+    'In the October session Connecticut ordered the town to implement the April arbitration, beginning two miles out and assigning the petitioners shares within six miles of town. The sketch joins the earlier fields to that approximate inland limit between the Fairfield line and the river, below Coram. The gap near the river mouth accommodates Golden Hill. This records administration of divided and common lands, including unsettled woodland. Towns and Lands I, 218, 219, 221. Connecticut Public Records III, p. 186.',soundCourt+'#page=199');
+  add(ct,'1686-05-24',null,'deed-extent','Stratford town confirmation patent',
+    [upperDivision,...stratfordRiverEdge],
+    'Connecticut Governor and Company confirmed William Curtiss, Joseph Hawley and ten other named proprietors with their fellow inhabitants. Sealed May 14 Old Style and registered May 19. The reconstruction follows the twelve-mile Fairfield division, then runs easterly to the middle of Stratford River. The river above the estuary is approximate. The Golden Hill and Coram gaps are precautionary. The five islands in the postscript are unresolved. Colonial public records P:158–159, Stratford 2:489, Fairfield County Historical Society pp. 95–97.',
+    'https://ldsgenealogy.com/CT/books/Reports-and-papers-Fairfield-County-Historical-Society-Bridgeport-Conn-1882-1896-97-part-24.htm');
+  // Rights and later instruments in the same districts are kept separate
+  // from the town layers, including cases where no secure point survives.
+  for (const [from,status,name,place,detail,page] of [
+    ['1659-04-22','claim','Nayump • Potatuck tract to Moses Wheeler',null,
+      'Wampeag, Sequachana and Sewatam conveyed river land to Wheeler on April 12 Old Style. The deed names Nayump, a great rock, two and a half miles of upland and associated meadow. Stratford absorbed the tract in its enlargement and laid out lots, prompting Wheeler’s petition. The former rock and stream identification need checking. Colonial Records of Lands I, 429. Towns and Lands I, 213–214.',177],
+    ['1678-05','indigenous','Golden Hill • protection against Stratford allotments',[1926,6121],
+      'Following attempts to lay out lots on Golden Hill, Connecticut confirmed the earlier reservation and required public relinquishment recorded before the court for any surrender. The court ordered Stratford to provide two coats. The point marks the hill. Connecticut Public Records III, p. 7.',20],
+    ['1680-05','indigenous','Ackenach • planting grants and hunting rights',[2112,5900],
+      'Ackenach of Milford and Paugassett complained that Stratford settlers had used reserved land without leave. Connecticut ordered a hundred acres on Corum Hill and another hundred on the Milford side. It protected hunting, fowling and fishing across Stratford, Milford and Derby subject to avoiding damage. The point marks the river district. The actual August layouts follow separately. Connecticut Public Records III, p. 55, Indians I, 39.',68],
+    ['1680-10','indigenous','Connecticut River and Mohegan hunting agreement confirmed',null,
+      'After a complaint over hunting, Connecticut upheld the May 17, 1666 agreement dividing hunting rights between Uncas to the east and the Windsor, Podunk and Hartford communities to the west. The court recites Ashowat, Wongushock and Washiack. The August 1666 written agreement remains a separate record. Connecticut Public Records III, pp. 69–70.',82],
+    ['1685-05','claim','Stratford • order settling the Wheeler purchase',null,
+      'Connecticut ordered Moses Wheeler to transfer the tract to Stratford. The town owed him half by quantity and quality or equivalent land elsewhere, to be judged by Captains Eales and Bird. The eventual allotment and the full location of the 1659 purchase remain uncertain. Connecticut Public Records III, p. 176.',189],
+    ['1687-02-05','claim','Hartford and Windsor • western lands grant',[2020,4670],
+      'On January 26, 1686/87 Old Style Connecticut assigned the two plantations land north of Woodbury and Mattatuck, west of Farmington and Simsbury, east of the Housatonic and south of the Massachusetts line. Prior grants were excepted. This defensive colonial title was disputed in 1722–26. The point marks the district only. The upper river and adjoining grants cannot be traced reliably here. Connecticut Public Records III, p. 225, including the editor’s note.',238],
+    ['1687-02-05','claim','Wethersfield, Middletown and Farmington • village grant',[2650,5106],
+      'The same special General Court granted the three towns land it called vacant between their bounds and Wallingford for a village. The point indicates the intervening district. Unresolved prior rights and town limits preclude a perimeter. January 26, 1686/87 Old Style. Connecticut Public Records III, p. 225.',238],
+    ['1687-02-05','claim','Kenilworth • grant toward Coginchaug swamp',[2840,5340],
+      'Connecticut granted Kenilworth land north of its bounds and Guilford, west of Haddam and reaching to Cawgenchaug swamp in the Durham district. Prior town and private grants were excepted. The point indicates the northern district. January 26, 1686/87 Old Style. Connecticut Public Records III, p. 225.',238],
+    ['1687-05','claim','Bankside • order to complete proportional allotments',[1710,6250],
+      'Simon Couch, successor to Francis Andrews, petitioned over missing portions. The court ordered Fairfield’s selectmen and John Burr to set out the shares owed under the farmers’ agreement. The point locates the coastal farms. Connecticut Public Records III, p. 232.',245],
+    ['1687-05','claim','New Haven • Potter and Moulthrop purchase approved',null,
+      'The General Court approved John Potter and Mathew Moulthrop’s purchase from Indigenous proprietors of about a quarter acre for a special use and about six acres of swamp or pond. The court text does not name the pond. Connecticut Public Records III, p. 233.',246],
+    ['1687-05','claim','Robert Treat • grant north of Milford',[2190,5640],
+      'Connecticut granted its governor, as far as it had power, land north of the Milford patent to twelve miles from the sea or as far north as New Haven, parallel to those bounds. The point indicates the inland district only. Connecticut Public Records III, p. 233.',246],
+    ['1687-10-23','claim','Paquiag / Danbury • six-mile town grant',[1530,5600],
+      'Connecticut named the Paquiag settlement Danbury and granted six miles square, protecting prior individual grants. The petition’s proposed limits differed from the order. The point marks the Still River settlement. The later survey used different dimensions. October 13 Old Style. Connecticut Public Records III, p. 240 and petition note.',253]
+  ]) add(ct,from,null,status,name,place,detail,soundCourt+'#page='+page,{timelineEvent:true});
+  const meridenBook = 'https://archive.silentgroundscollective.com/collections/meriden-britannia-company/items/mbr-010';
+  const pilgrimHarbor = [2620,5204];
+  add(ct,'1680',null,'claim','Pilgrims Harbor • William Jones’s original farm',pilgrimHarbor,
+    'The Assembly’s 300-acre grant was laid out in 1680 from the old road crossing on Harbor Brook along Wallingford’s line one mile east to a marked walnut, then toward a white oak and back by the stream. The point locates the Meriden district. Neither the ford nor the pond edge can be matched here. Deeds and Patents II, p. 148, cited in A Century of Meriden, p. 77.',meridenBook);
+  add(ct,'1680',null,'claim','Pilgrims Harbor • Wallingford addition for Jones',pilgrimHarbor,
+    'The town added 150 acres immediately south of the first farm. The additional grant followed the first farm’s southern boundary near the present Liberty Street corridor. The locality is approximate. A Century of Meriden, p. 77.',meridenBook);
+  add(ct,'1687-05',null,'claim','Pilgrims Harbor • Jones farm extension to Street’s land',pilgrimHarbor,
+    'Connecticut added approximately a hundred acres between William Joanes’s farm and Samuel Street’s land. Thomas Yale was to lay it out. A Century of Meriden, p. 77, places this last addition east to the South Branch. The point identifies the district. Connecticut Public Records III, p. 235.',soundCourt+'#page=248');
+  for (const [recipient,description,page] of [
+    ['John Burr','Two hundred acres subject to previous grants. Laid out with other Burr interests in April 1693 in a two-square-mile purchase at Wenasheage or Wemesseage Brook. Deeds III, 229–233.',246],
+    ['Samuel Sherman Jr.','Two hundred acres out of his father’s square-mile purchase. The 1693 layout lay on both sides of Potatuck Brook west of the Bear Hills. Deeds II, 57.',247],
+    ['John Stanly','An addition to bring his earlier grant up to two hundred acres, to be taken with John Wadsworth from a prior purchase. Talcott and Wells were appointed to lay it out.',247],
+    ['John Minor','A hundred acres. Only in 1721 did the recorded layout to his heirs locate the interest on the west branch of the Aspetuck north of New Milford. Deeds III, 383–384.',247],
+    ['Jonathan Bell','A hundred acres. His sons later assigned the grant and the resulting patent of 1716 places it west of Captain Osborn’s ridge between Fairfield and Danbury. Deeds III, 201–204.',247]
+  ]) add(ct,'1687-05',null,'claim','Connecticut • May land grant to '+recipient,null,
+    description+' No parcel is placed from the award alone. Connecticut Public Records III, pp. 233–234 and notes.',soundCourt+'#page='+page);
+  add(ct,'1685',null,'claim','Pahquioque • Potatuck purchase on the Still River',[1530,5600],
+    'Eight households from the Sound towns settled on the plain along the Still River following a Potatuck purchase. The date uses the settlement year as an approximate marker. The specific purchase date and corners require further evidence. Connecticut Historical Preservation, Northwest Highlands, settlement history.',
+    'https://portal.ct.gov/-/media/decd/historic-preservation/03_technical_assistance_research/research/hpct-vi_northwesthighlands.pdf#page=30');
+  add(ct,'1693',null,'claim','Danbury • Platt and Hayes survey',[1530,5600],
+    'John Platt and Samuel Hayes returned an eight-mile north–south by six-mile east–west survey in February 1693 as reported by Bailey. Year precision reflects uncertain calendar usage. The later 1702 patent recites rocks and a white ash by a pond that cannot be placed here. The point locates the settlement. Bailey, History of Danbury, survey and patent passages.',
+    'https://irp.cdn-website.com/66d6cd3a/files/uploaded/history-of-danbury.pdf#page=62');
+  for (const [from,name,place,detail] of [
+    ['1655','Half-Mile Island • grant to Stephen Beckwith',null,
+      'Norwalk granted Beckwith the island immediately west of Canfield’s Island. The exact offshore component is unresolved.'],
+    ['1666-09-28','Judah’s Island • Norwalk grant to Judah Gregory',[1519,6350],
+      'The town voted the island west of Gregory’s Point to Judah Gregory on September 18 Old Style. Selleck identifies Peach Island as at least part of the grant. The point marks the harbor vicinity.'],
+    ['1669-04-11','Canfield’s Island • assignment to Samuel Canfield',null,
+      'Matthew Canfield assigned his Norwalk interests to his son Samuel on April 1 Old Style. The underlying town grant of the island is undated, Norwalk I, fol. 30. The island and any associated lots cannot be isolated here.'],
+    ['1670','Cockenoes Island • contested Gregory claim',null,
+      'Norwalk challenged John Gregory Sr.’s claim. Selleck cites later town action of February 20, 1672 but does not establish a final judgment or the historic shoreline.'],
+    ['1690-12-12','Rowerton • Winnipauk’s island gift to Thomas Hanford',[1442,6396],
+      'Winnipauk conveyed an island of approximately twenty acres between Rowerton Point and Mamachimins and Chachanenas on December 2 Old Style, asserting individual title. The point marks the vicinity of Rowayton. Norwalk Land Records VII, fol. 313.']
+  ]) add(ct,from,null,'claim',name,place,detail+' Selleck, Norwalk, p. 28.',norwalkHistory);
   add(ct,'1646','1647','english','Massachusetts-backed settlement at Nameaug',[3829,5813],
     'John Winthrop Jr. founded the settlement on the west side of the Pequot (Thames) River under Massachusetts auspices. Connecticut obtained jurisdiction in 1647.', 'https://www.cga.ct.gov/hco/books/History_of_Middlesex_County.pdf');
   add(ct,'1647',null,'english','Nameaug / New London under Connecticut',[3829,5813],
     'Connecticut obtained the English plantation at Pequot Harbor. The emerging town was later named New London. The transfer concerned settlers’ government at the harbor.', 'https://www.cga.ct.gov/hco/books/History_of_Middlesex_County.pdf');
-  add(ct,'1659',null,'indigenous','Paugussett / Pequanock at Golden Hill',[1778,5980],
-    'A reservation recorded in 1659 lay in the Fairfield–Stratford area. The historical tract differed from later Paugussett parcels. The symbol gives the Golden Hill locality.', 'https://www.bia.gov/sites/default/files/dup/assets/as-ia/ofa/petition/081_gldhlp_CT/081_pf.pdf');
+  add(ct,'1659-05',null,'indigenous','Paugussett / Pequanock at Golden Hill',[1926,6121],
+    'In May 1659 Connecticut formally reserved eighty acres at Golden Hill for the Pequannock. The historical tract differed from later Paugussett parcels. The symbol marks the hill west of the Pequonnock River in what became downtown Bridgeport. BIA, Golden Hill Paugussett petition, historical report.', 'https://www.bia.gov/sites/default/files/media_document/081_pf2.pdf#page=34',{timelineEvent:true});
   add(ct,'1670',null,'contested','Potatuck and Paugussett at the Derby neck',[2073,5682],
     'The 1670 deed records multiple signers and a sachem’s consent to sell land between the Naugatuck and Housatonic. The surviving account suggests intersecting claims. The survey and riverbanks have not been reconciled for a parcel fill.',pahquioque);
   add(ct,'1687','1689','english','Dominion of New England administration at Hartford',[2867,4650],
@@ -393,8 +657,8 @@
   const southeastSurvey = 'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/regional-reports/archives/SoutheasternMA.pdf';
   const bridgewaterRecords = 'https://plymouthcolony.net/magenweb/plymouthcounty/cdates.html';
   add(ply,'1630-01-23','1691-10-17','claim','Plymouth Colony land and trading patent',null,
-    'The Council for New England granted land and trading rights east of Narragansett Bay and south of a line from the Pawtucket River to the mouth of the Cohasset River. The patent records an English claim. Town governments and continuing Indigenous authority have their own records. January 13, 1629/30 Old Style corresponds to January 23, 1630 Gregorian.',
-    'https://publications.newberry.org/ahcb/documents/RI_Consolidated_Chronology.htm');
+    'The Council for New England confirmed William Bradford and his associates in a Plymouth tract between the Coahassett (Conahassett) and Narragansetts rivers and the Atlantic. Two lines were to run west from the river mouths to the furthest extent of Pokenacutt (Sowamsett). That extent is not fixed on this map. Half of each named river was included. A separate clause granted a trading tract on the Kennebec. January 13, 1629/30 Old Style. The polygon for any later town or provincial boundary would describe a different instrument.',
+    'https://avalon.law.yale.edu/17th_century/mass02.asp');
   add(ply,'1636','1643-03-17','english','Scituate town on the North River',[6222,3801],
     'Settlement spread north from Plymouth Bay. The historical survey dates Scituate as a town to 1636. The point marks the town vicinity.',southeastSurvey);
   add(ply,'1637','1641-03-11','english','Duxbury town on Plymouth Bay',[6297,4183],
@@ -609,9 +873,22 @@
     'The town chronology records that the bounds with Sandwich were established on June 7 Old Style. This marker locates Sandwich. The actual boundary requires the surviving court entry or survey.',
     'https://plymouthcolony.net/magenweb/plymouthcounty/cdates.html');
   const nemasketTown = 'https://ldsgenealogy.com/MA/books/Celebration-of-the-two-hundredth-anniversary-of-the-incorporation-of-Middleborough-Massachusetts-October-3-1869-part-4.htm';
-  add(ply,'1669-06-11',null,'english','Middleborough township at Namassakett',[5968,4531],
-    'The court bounded the new township by Plymouth, Taunton and Bridgewater. The southern call runs six miles from the Nemasket River wading place near later Star Mills. The shared town lines must be registered to close the polygon.',
+  // Shared vertices from the Bridgewater, Plymouth and Taunton reconstructions.
+  // The ford on the Plymouth path is near [5927,4485]. Six miles south at
+  // local scale (~35 px/mi) stops near the Rochester ponds. The southeast
+  // limit is cut short at the unresolved South Meadows / Agawam reach.
+  const middleboroughBounds = [[5661,4438],[5728,4438],[5832,4471],[5953,4400],
+    [5982,4234],[6060,4230],[6080,4395],[6200,4535],[6340,4654],
+    [6214,4686],[6131,4692],[5698,4692],[5698,4613]];
+  add(ply,'1669-06-11','1675-08-01','english','Middleborough township at Namassakett',middleboroughBounds,
+    'On June 1 Old Style Plymouth established Middleberry at Namassakett. The order names Bridgewater, Plymouth and Taunton, with a southern limit six miles from the Nemasket ford at later Star Mills and a north turn to Taunton. The town lines are approximate, especially near Titicut, the Rochester ponds and the unresolved Agawam extension. These are municipal bounds. Native communities, individual holdings and burial grounds continued within them. Middleborough bicentennial, pp. 49–50, quoting the court order.',
     nemasketTown);
+  add(ply,'1675-08-01','1679','contested','Middleborough • township during evacuation and early rebuilding',middleboroughBounds,
+    'English inhabitants withdrew to Plymouth in 1675. The town’s bounds locate the interrupted administration. Proprietors voted in 1677 to rebuild. The date of full resumption is uncertain, so the map uses the meetinghouse at the Green around 1679 as a visible milestone. Massachusetts Historical Commission, Middleborough survey, pp. 7–8.',
+    'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/mid.pdf#page=8');
+  add(ply,'1679',null,'english','Middleborough • township after resettlement',middleboroughBounds,
+    'By about 1679 the resettled community had a meetinghouse at the Green. The outline resumes the approximate 1669 jurisdiction between Bridgewater, Taunton and Plymouth. Houses occupied scattered neighborhoods. The court’s six-mile southern reach did not convey every tract within it. Titicut and Assawompsett rights and the Muttock burial reservation remain separate. Massachusetts Historical Commission, Middleborough survey, pp. 7–8.',
+    'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/mid.pdf#page=8');
   add(ply,'1677-07-07',null,'english','Middleborough vote to rebuild',[5968,4531],
     'The inhabitants and proprietors voted to reoccupy their holdings and rebuild after wartime destruction. The meeting took place in Plymouth on June 27 Old Style. The marker locates Middleborough, the town to be rebuilt.',nemasketTown);
   const tauntonRecords = 'https://highlanderjuan.com/wp-content/uploads/2019/02/Samuel-H-Emery-History-of-Taunton-Massachusetts.pdf';
@@ -926,6 +1203,36 @@
     window.authorityRecords.push({region, from, until, status, name, ring, detail, url});
   }
 
+  const windsorHistory = 'https://ldsgenealogy.com/CT/books/The-history-and-genealogies-of-ancient-Windsor-Connecticut-including-East-Windsor-South-Windsor-Bloomfield-Windsor-Locks-and-Ellington-1635-1891-part-';
+  const windsorSurvey = 'https://www.southwindsor-ct.gov/DocumentCenter/View/576/hrs_phase_i_pdf#page=15';
+  window.authorityRecords.push({
+    region, from:'1636-04-25', until:null, status:'claim', point:[2935,4465],
+    name:'Nowashe • Scantic–Podunk purchase by Dorchester plantation',
+    detail:'The April 15 Old Style record names Mohegan, Matianuck and Paquaanocke parties including Arramemet and Toquash. Dorchester’s planters promised twenty coats and fifteen fathoms of seawan, only part paid at signing. The tract ran from the Scantic opposite Stiles’s house to the Podunk near Hartford Meadow. The point marks the east bank. A day’s walk inland cannot fix an eastern line. Stiles, Ancient Windsor I, pp. 127–128.',
+    url:windsorHistory+'16.htm',
+  },{
+    region, from:'1637-05-25', until:null, status:'claim', point:[2914,4440],
+    name:'Plymouth Company • meadow and upland conveyance to Windsor',
+    detail:'On May 15 Old Style Thomas Prince for Plymouth transferred interests derived from Sequassen and Nattawanute to Windsor’s inhabitants. The marked tree above Stiles’s house and the swamp toward Hartford bounded the river frontage. Plymouth retained meadow, forty acres of upland and a strip seventy rods wide. The point locates the Windsor reach. The inland limit and reserved parcels cannot be closed. Windsor Land Records I, fol. 227, in Stiles, Ancient Windsor I, pp. 34–35.',
+    url:windsorHistory+'4.htm',
+  });
+  district('1637-05-25',null,'english','Windsor • Sandy Bank and Great Meadow',
+    [[2903,4402],[2919,4402],[2924,4420],[2925,4456],[2916,4456],[2914,4448],
+     [2909,4449],[2905,4425]],
+    'By the May 1637 agreement the Dorchester settlers had occupied the bank north of the Farmington and used the roughly 600-acre Great Meadow. The ridge from the Palisado toward Francis Stiles’s house and the Connecticut River frame this approximate meadow district. Its northern end stops near Stiles’s holding. The larger Plymouth conveyance and exceptions have their own entry. Stiles, Ancient Windsor I, pp. 32–35.',windsorHistory+'4.htm');
+  district('1639',null,'english','Windsor • Bowfield and the upland house lots',
+    [[2899,4463],[2917,4460],[2921,4470],[2920,4484],[2904,4488],[2899,4474]],
+    'After the 1639 flood families rebuilt uphill from Island Road. The house lots ran from Bowfield down toward the Farmington, south of the Palisado. The outline approximates the ridge and Broad Street green district. The Farmington bend is generalized and the separate Plymouth Meadow south of the lots is omitted.',
+    'https://www.windsorhistoricalsociety.org/early-main-roads-in-windsor/');
+  const windsorEastBank = [[2920,4402],[2924,4420],[2925,4456],[2928,4476],[2926,4501],[2928,4530]];
+  district('1642','1679','english','Windsor Farms • east-bank planting lots',
+    [...windsorEastBank,[2955,4530],[2952,4480],[2944,4446],[2945,4402]],
+    'Windsor assigned east-bank planting lots to west-bank households. By 1642 the court authorized a ferry for the crossing. The river and approximate meadow terrace bound the cultivated reach between the Scantic and Podunk mouths. The ferry date marks documented use, and individual lots and Podunk interests remain unresolved. South Windsor Historical Overview, pp. 11–12.',windsorSurvey);
+  district('1679',null,'english','Windsor Farms • three-mile lots along the highway',
+    [...windsorEastBank,[3036,4530],[3028,4402]],
+    'In 1679 Windsor laid out the six-rod road along the east-bank terrace through the long lots. The lots reached three miles inland from the Connecticut. This approximation runs from the Scantic opposite Stiles’s holding south to the Podunk at Hartford Meadow. The tributaries are generalized. Houses clustered along the road. The earlier purchase’s longer inland claim and continued Indigenous interests are distinct. South Windsor historic resources survey, phase III, settlement history.',
+    'https://www.southwindsor-ct.gov/DocumentCenter/View/447/tosw_historicresoucesurvey_phase_iii#page=24');
+
   const wethersfieldRiver = [[2872,4767],[2863,4770],[2845,4788],[2843,4801],
     [2852,4818],[2869,4836],[2878,4854],[2874,4872],[2864,4887],[2868,4900],
     [2881,4913],[2900,4911],[2920,4923],[2915,4934],[2897,4943],[2891,4951],
@@ -940,9 +1247,12 @@
     [[2814,4606],[2847,4599],[2869,4608],[2876,4632],[2865,4636],
      [2859,4652],[2858,4662],[2846,4659],[2849,4636],[2815,4633]],
     'The recorded upland divisions put the West Field immediately behind the west-bank house lots. Across the highway to the commons lay the Cow Pasture, west of the road toward Windsor and east of the Little Ox Pasture. Porter and Love give different acreage estimates for the grazing area. This drawing follows the part nearest the West Field and leaves the western fringe open.',hartfordFieldPlan);
-  district('1670-07-15',null,'deed-extent','Hartford • Massecup and fellow signatories confirm Sequassen’s grant',null,
-    'On July 5 Old Style Massecup, Seacutt, Keepequam and other successors to Sequassen confirmed an earlier conveyance to Hartford’s proprietors after the original writing went missing. They described a six-mile westward reach between Windsor and Wethersfield. This is evidence for the claimed tract. The dates of town farms, commons and meadow allotments come from their own records.',
-    'https://ldsgenealogy.com/CT/Historical-notices-of-Connecticut-1842.htm');
+  district('1670-07-15',null,'deed-extent','Hartford • Massecup and fellow signatories confirm Sequassen’s grant',
+    [[2704,4530],[2925,4530],[2926,4550],[2922,4570],[2917,4590],[2902,4610],
+     [2894,4630],[2885,4650],[2879,4670],[2873,4690],[2875,4710],[2875,4730],
+     [2868,4750],[2848,4767],[2627,4767]],
+    'On July 5 Old Style Massecup, Seacutt, Keepequam and other successors to Sequassen confirmed the prior conveyance after the original writing went missing. The deed runs from the N.F. boundary tree at Wethersfield to Windsor, and from the Connecticut River six miles west toward Farmington. The outline follows the artwork’s riverbank. The north and south limits use the early town divisions on this map, and the inland corners estimate the stated six miles. The tree and western bounds have not been surveyed against the artwork. The deed also recites an earlier enlargement without a measured outer line. That enlargement is omitted. Goodwin, Genealogical Notes, appendix, Renewal Deed.',
+    'https://www.cga.ct.gov/hco/books/Genealogical_Notes_1st_Settlers.pdf#page=444');
   district('1637-03-03',null,'english','Wethersfield • west-bank town district',
     [[2688,4767],...wethersfieldRiver,[2699,4991]],
     'On February 21, 1636/7 Old Style the General Court fixed the division with Hartford at the river and the six-mile reach downstream. The western edge is approximate. The 1645 Farmington order placed the river towns’ western bounds five miles from the river; George Hubbard recalled six miles west in 1665. This outline uses the lesser distance. The institution was a town government within Pyquag country. It did not farm every enclosed acre.',court);
@@ -982,6 +1292,126 @@
     'https://cdn.manchesterhistory.org/Reprints/bookhistoryofmanchesters%26b.1924.pdf');
 
   const middleRecords = 'https://cga.ct.gov/hco/books/History_of_Middlesex_County.pdf';
+  const county = 'https://www.cga.ct.gov/hco/books/History_of_Middlesex_County.pdf';
+  const haddam = county+'#page=421';
+  const killingworth = county+'#page=470';
+  const lyme = 'https://ldsgenealogy.com/CT/books/The-educational-history-of-Old-Lyme-Connecticut-1635-1935-part-3.htm';
+  const kenilworthActs = 'https://ecode360.com/12730666';
+  // The lower river is greatly simplified on this sheet. Follow its bends and
+  // keep both banks off the Wangunk island site. One mile is about 36 pixels.
+  const lowerWest = [[3034,5383],[3045,5407],[3093,5437],[3127,5464],
+    [3175,5495],[3186,5541],[3220,5578]];
+  const lowerEast = [[3034,5383],[3058,5400],[3107,5424],[3140,5451],
+    [3186,5484],[3198,5540],[3220,5578]];
+  const haddamWest = [[2818,5383],...lowerWest,[3004,5578]];
+  const haddamEast = [...lowerEast,[3436,5578],[3436,5383]];
+  function tractPoint(from,name,point,detail,url,until = null) {
+    window.authorityRecords.push({region,from,until,status:'claim',name,point,detail,url});
+  }
+  tractPoint('1652','Twenty Mile / Lord’s Island • Cullick confirmation',[3227,5560],
+    'About 1652 Connecticut confirmed Captain John Cullick’s interest in Twenty Mile Island and adjacent land on the east bank. The county account reports an earlier purchase and little evidence of cultivation. The point marks the reach above the later Saybrook line. Neither the island nor the mainland tract is separately delineated on this sheet. History of Middlesex County, Haddam, “First Settlement.”',haddam);
+  tractPoint('1662-05-30','Thirty Mile Island plantation • Wangunk deed to Allyn and Wyllys',[3097,5443],
+    'On May 20 Old Style Matthew Allyn and Samuel Wyllys obtained a deed for the Connecticut plantation from Turramuggus, Uncuas, Nabahuit, Chiamugg, Sepunnomoe and Towkishke for thirty coats. The description runs from Mattabesett Mill River to Pattaquonk Meadow, six miles inland on each bank. The signers reserved Thirty Mile Island, forty acres at Pattaquonk and hunting and fishing rights. The point marks the river reach. Unresolved reservations and overlapping Middletown, Saybrook and Lyme claims preclude a closed deed outline. History of Middlesex County, pp. 370–373, and Haddam Historical Society, Wangunks.',
+    'https://www.haddamhistory.org/haddam-history/wangunks/');
+  district('1666-11-18','1671-06-23','english','Thirty Mile Island plantation • west-bank home lots',
+    [[3072,5434],[3093,5437],[3127,5464],[3175,5495],[3180,5516],
+     [3166,5511],[3121,5475],[3090,5450],[3074,5446]],
+    'The November 8 Old Style Ackley agreement required a settler to complete his share of the home-lot fence. The sketch joins the Town Plot and Lower Plantation on the west-bank terrace along the road and Mill Creek landing. The river island remained Wangunk land. The individual lots and creek are below map resolution. History of Middlesex County, pp. 370–371 and plantation plan.',haddam);
+  district('1671-06-23',null,'english','Haddam • first general division west of the Connecticut',haddamWest,
+    'On June 13 Old Style the town apportioned its western commons at twenty acres per £100 of estate. The court allowed up to six miles west subject to earlier grants. The committees ran the southern line near the foot of Twenty Mile Island in April 1671. The sketch joins those limits to Middletown, approximating the outer reach between river bends. It shows the town’s allocation district including common woodland. The Wangunk island, Pattaquonk reserve and hunting and fishing rights were distinct. History of Middlesex County, pp. 372–373.',haddam);
+  district('1688',null,'english','Haddam • east-bank proprietors and meadow division',haddamEast,
+    'Haddam agreed with Lyme on an eastward line in 1673. The May 1674 grant ran north from a corner six miles east of the river. Families crossed by 1685 and proprietors drew for eastern meadows in 1688. This district follows the river from Middletown to the vicinity of Twenty Mile Island. Chapman’s meadow and Leverett’s cove are unresolved, so the southern line is approximate. Uplands within the jurisdiction remained sparsely settled, especially at Haddam Neck. The deed protected Wangunk fishing, hunting and retained land. History of Middlesex County, p. 373, and Extracts from Records of East Haddam, 1688 draft.',
+    'https://belnapfamily.org/NEHGR_013_1859.pdf#page=33');
+
+  // Saybrook and Killingworth share the White–Hall line by the old ford.
+  // Leave an opening at Pattaquonk, where the retained forty acres lacked
+  // recoverable lot corners. The shore mask clips the marine closing edges.
+  const ford = [[3150,5578],[3150,5961]];
+  const saybrookWest = [...ford,[3290,5961],[3360,5957],[3393,5933],
+    [3393,5916],[3386,5890],[3378,5870],[3386,5822],[3354,5780],
+    [3344,5711],[3303,5688],[3223,5677],[3221,5625],[3241,5618],[3220,5578]];
+  district('1671-04-15',null,'english','Saybrook • Oyster River and Potapaug quarters',saybrookWest,
+    'Proprietors managed allotments and common grazing west of the Connecticut. They renegotiated their internal division in December 1670. On April 5 Old Style the towns ran the northern limit at Twenty Mile Island after the court reduced the twelve-mile claim to ten miles. The Sound, river and north–south line through the Menunketesuck crossing bound this district. The western line remained disputed until the 1684 release. An opening larger than forty acres leaves room for the Wangunk reservation near Pattaquonk, whose limits remained contested. History of Middlesex County, “Settlement of Potapaug,” “Chester” and pp. 372–373.',county);
+  tractPoint('1645','Black Hall • Fenwick’s grant to Mathew Griswold',[3445,5890],
+    'George Fenwick granted his agent Mathew Griswold land east of the Connecticut at the estate later called Black Hall. The point locates the Black Hall shore. The grant’s size and perimeter remain unresolved. Old Lyme Harbor Management Plan, historical background.',
+    'https://www.oldlyme-ct.gov/DocumentCenter/View/355/Final-Harbor-Management-Plan-PDF#page=68');
+  const blackHall = [[3403,5864],[3427,5857],[3460,5872],[3480,5891],
+    [3483,5926],[3454,5934],[3427,5914],[3406,5886]];
+  district('1664','1667-05-19','english','East Saybrook • Black Hall and Duck River lots',blackHall,
+    'By 1664 families occupied surveyed home lots, marsh and upland around Black Hall and Duck River. The sketch follows the shore east of the Connecticut from the Lieutenant River vicinity. Small channels and the inland margin are approximate. The agreement separating the plantations preserved the earlier covenants with the Nehantic community. The Educational History of Old Lyme, pp. 20–23.',lyme);
+  district('1667-05-19',null,'english','Lyme • coastal plantation from the Lieutenant River toward Bride Brook',
+    [[3403,5864],[3427,5857],[3460,5872],[3510,5871],[3566,5876],
+     [3547,5908],[3543,5935],[3454,5934],[3427,5914],[3406,5886]],
+    'On May 9 Old Style the court named Lyme and assessed its land. The early survey connected the Lieutenant River meadows, Duck River, Black Hall and Thomas Lee’s holding near Bride Brook. The drawing stops at the approximate brook and follows the settled coastal reach. It leaves out the inland patent claims and the separate Nehantic grant north of Eightmile River. Connecticut Colonial Records II, pp. 60 and 295, and The Educational History of Old Lyme, pp. 22–23.',lyme);
+  tractPoint('1685-05-24','Lyme • Governor Treat’s confirmation to the proprietors',[3425,5868],
+    'The town history dates Robert Treat’s patent to May 14 Old Style and cites Connecticut Archives, Towns and Lands, series I, vol. 7, document 275. This point marks the plantation near the Lieutenant River. The patent included a wider district. Its full boundary recital and the retained Nehantic parcels need separate registration. The Educational History of Old Lyme, p. 22, note 51.',lyme);
+
+  const homonoscit = [[3071,5922],[3096,5914],[3112,5918],[3111,5929],[3080,5935],[3071,5932]];
+  const hammonasset = [[3072,5959],[3068,5935],[3048,5916],[3023,5895],
+    [3007,5870],[2982,5789],[2960,5737],[2960,5706],[2938,5578]];
+  const kenilworth = [...hammonasset,...ford];
+  district('1663-10-18','1667-05-19','english','Homonoscitt / Hammonasset • first home lots',homonoscit,
+    'The October 8 Old Style court authorized the plantation over Saybrook’s objection. The settlement committee required residence, reserved a minister’s lot and called for thirty families. The 1663 home lots lay along the street inland of the harbor, near Indian River. Only the approximate settled street is shown. Connecticut Colonial Records I, p. 414, and Killingworth Town Records I, p. 1, printed in History of Middlesex County, pp. 417–419.',killingworth);
+  district('1667-05-19','1684-09-22','english','Kenilworth • renamed Hammonasset plantation',homonoscit,
+    'The General Court named the settlement Kenilworth on May 9 Old Style. The town later recorded its own townsmen and constable. The sketch retains the first street during the boundary dispute with Saybrook. Connecticut Colonial Records II, pp. 58, 71, 97, 225 and 256.',kenilworthActs);
+  tractPoint('1664-01-23','Uncas and Ahaddon • East River to Hammonasset upland rights',[2948,5860],
+    'Uncas and Ahaddon, also called Joshua, sold William Leete and Samuel Kitchel their remaining interests above the Connecticut path for a coat and shirt cloth. They traced rights through Erhequanach’s daughter and retained conditional seasonal hunting. The point locates the uplands west of Hammonasset River. The call halfway to Notowepesack and the earlier Fenwick and Guilford holdings remain unresolved. January 13, 1663 interpreted in the English legal year. History of Middlesex County, p. 419.',killingworth);
+  tractPoint('1669-12-06','Uncas and Joshua • Killingworth conveyance with Great Hammock reservations',[3098,5922],
+    'On November 26 Old Style Uncas and Joshua conveyed their interests within Killingworth to the inhabitants except what they had sold to George Fenwick. They retained four acres near the middle of Great Hammock and two at its east end, with hunting, fishing, canoe timber and mat-making materials. The marker identifies the township. The reserved parcels, prior sale and disputed township line cannot be separated. History of Middlesex County, pp. 419–420.',killingworth);
+  district('1684-09-22',null,'deed-extent','Saybrook • release to Killingworth with Wright exception',kenilworth,
+    'Samuel Jones, John Chapman and John Whittlesey for Saybrook released claims to Edward Griswold, Samuel Buell and John Kelsey for Killingworth on September 12 Old Style for £30. The instrument names the White–Hall line, Hammonasset River, the sea and Haddam. It protected the Wrights’ earlier purchase. The perimeter is approximate and the protected parcel remains unlocated. Killingworth Town Records I, p. 192, printed in History of Middlesex County, p. 420.',killingworth);
+  district('1684-09-22',null,'english','Killingworth • district between Hammonasset and the Saybrook line',kenilworth,
+    'By the 1684 settlement the town exercised jurisdiction from the Sound to Haddam between the Hammonasset and the north line through the Menunketesuck ford. The town’s 1696–97 bridge petition documents continued management. The upper river and crossing are generalized. Most households remained near the shore. The six acres reserved at Great Hammock, resource rights and Wright holding survive as separate interests within this outline. Connecticut Colonial Records II, pp. 97, 225 and 256, IV, pp. 188 and 211.',kenilworthActs);
+  tractPoint('1688-05-31','Killingworth • veterans’ lots on Indian River',[3090,5862],
+    'The town voted six acres each to Nathaniel Haydon, John Griswold, John Hull, Daniel Kelsey, Joseph Hull, Samuel Stevens, John Shethar, Samuel Shethar, Daniel Clark, John Lee and John Menter for wartime service. Two fields beyond the two-mile bounds flanked Indian River. Prior grants, roads and access to both cedar swamps were protected. The point locates the river corridor. May 21 Old Style, History of Middlesex County, Killingworth town votes.',killingworth);
+
+  const guilfordRecords = 'https://www.cga.ct.gov/hco/books/The_History_of_Guilford.pdf';
+  const branfordRecords = 'https://blockbefore.com/ct/history-new-haven-county-1892-020-the-town-of-branford-new-haven-ct.html';
+  const neckRecords = 'https://upload.wikimedia.org/wikipedia/commons/c/c4/A_history_of_the_First_Church_and_Society_of_Branford%2C_Connecticut%2C_1644-1919_%28IA_historyoffirstch00simo%29.pdf#page=77';
+  // Guilford and Branford share the Stony Creek to Pistapaug reach. The
+  // ten-mile inland distance is the patent call. The individual cairns are lost.
+  const stonyCreek = [2722,5970], pistapaug = [2728,5578];
+  const guilfordBounds = [stonyCreek,pistapaug,...hammonasset.slice().reverse(),
+    [3020,5993],[2896,5974],[2792,6000]];
+  const branfordBounds = [[2484,5986],[2501,5912],[2493,5892],[2518,5842],
+    [2518,5578],pistapaug,stonyCreek,[2650,5967],[2629,5937],[2583,5938],[2568,5996]];
+  district('1685-12-17',null,'deed-extent','Guilford patent to the town proprietors',guilfordBounds,
+    'Connecticut confirmed Andrew Leete, Josiah Rossiter, William Seward and nine other trustees on December 7 Old Style. The patent follows the Sound, the Branford line from Lawrence’s Meadow to Pistapaug Pond ten miles inland, then east to the western branch of Hammonasset River and downstream. The sketch uses the Stony Creek shore, pond vicinity and generalized river course. The 1687 purchase from Nausup followed this patent. The History of Guilford, pp. 76–79.',guilfordRecords+'#page=78');
+  district('1685-12-17',null,'english','Guilford • proprietors’ district west of Hammonasset',guilfordBounds,
+    'Guilford distributed town lands among its planters in 1672 and nominated trustees in November 1685. The December confirmation supplies the bounds of their allocation district. The spelling Pesuckapaug refers to Pistapaug Pond. The map approximates the line from Stony Creek and the upper Hammonasset branch. Most settlers lived near the coast. The Nausup agreement preserved regulated hunting, fishing and fowling. The History of Guilford, town limits, land divisions and patent.',guilfordRecords);
+  tractPoint('1641-09-30','Weekwosh • the Neck to Henry Whitfield',[2951,5945],
+    'Weekwosh of Pasquishunk traced his right through the Quinnipiac sachem. He conveyed the shore from East River to Tuckshishoagg, identified with Tuxis Pond, on September 20 Old Style. Uncas disputed his right that December. The point marks the shore east of Ruttawoo. No northern limit is established. The History of Guilford, pp. 10 and 69–70.',guilfordRecords+'#page=70');
+  tractPoint('1641-12-27','Uncas • competing East River and Messanaumuck deed',[2951,5945],
+    'On December 17 Old Style Uncas claimed the land for his child and conveyed rights between the East River and Tuckshishoagg, including Messanaumuck or Falcon Island, to Whitfield, Kitchel, Chittenden, Leete, Bishop, Caffinch, Jordan and fellow planters. The agreement restricts deer traps and fish weirs. Weekwosh and others asserted competing rights. The northern bounds awaited marking. The point locates the mainland shore. The History of Guilford, pp. 66–68.',guilfordRecords+'#page=67');
+  tractPoint('1645-11-01','Fenwick • conditional gift east of Tuxis Pond',[3030,5944],
+    'George Fenwick’s October 22 Old Style letter granted Guilford the tract from Tuxis Pond to Hammonasset River, subject to satisfying Henry Whitfield with land. Whitfield held the interest pending performance. The point locates the shore because Fenwick’s earlier purchase from Uncas has no securely matched inland line here. The History of Guilford, pp. 10–11.',guilfordRecords+'#page=11');
+  tractPoint('1650-08-30','Whitfield • release of the Fenwick tract to Guilford',[3030,5944],
+    'On August 20 Old Style Henry Whitfield conveyed his interest in the Tuxis–Hammonasset tract to Guilford after receiving allotments and £20 in wheat. The point marks the same shore as the 1645 conditional grant. A separate release concerned the Neck. The History of Guilford, pp. 10–11.',guilfordRecords+'#page=11');
+  tractPoint('1650-09-30','Whitfield • release of the Neck to Guilford',[2951,5945],
+    'On September 20 Old Style Henry Whitfield assigned Guilford his interest derived from Weekwosh after the town reimbursed him. The point marks the East River–Tuxis shore. The assignment did not resolve the conflicting earlier title accounts. The History of Guilford, pp. 69–70.',guilfordRecords+'#page=70');
+  tractPoint('1687-02-12','Nausup / Quatabacot • confirmation and additional Guilford lands',[2795,5720],
+    'Nausup confirmed his mother Shaumpishuh’s sale and granted the remainder to Andrew Leete, Thomas Meacock, Stephen Bradley and Josiah Rossiter for the planters for £16 12s. The agreement reserved regulated hunting, fishing and fowling. Witnesses denied Shambisqua’s right. The point locates the uplands toward Pistapaug. The old purchase line and the hill east of the pond are uncertain. February 2, 1686/87 Old Style, second regnal year of James II. The History of Guilford, pp. 74–76.',guilfordRecords+'#page=75');
+
+  district('1686-02-26',null,'deed-extent','Branford town confirmation patent',branfordBounds,
+    'Governor Robert Treat confirmed William Roswell, Edward Barker, Thomas Harrison, William Maltby, William Hoadley, Elizur Stint, Samuel Pond, John Frizby and John Tayntor. Lambert prints February 16, 1685 Old Style, after the 1685 authorization. The approximate township follows the Sound, Farm River and Great Pond on the west, a ten-mile inland line and the Guilford division at Pistapaug. An opening on the coast omits Indian Neck, where rights persisted. Lambert, p. 174, and North Branford historical survey.',
+    'https://www.cga.ct.gov/hco/books/History_of_the_Colony_of_New_Haven.pdf#page=174');
+  district('1686-02-26',null,'english','Branford / Totoket • town lands between Great Pond and Guilford',branfordBounds,
+    'By the confirmation the town had made outlying grants at Stony Creek and managed meadow, woodland and home-lot divisions. The outline approximates the district from the Farm River and Lake Saltonstall north to the ten-mile line and east to the Stony Creek–Pistapaug division. It excludes a wider area than the undetermined reservation on Indian Neck. Eighteenth-century settlement in the northern uplands is outside this period. North Branford historical survey, p. 4.',
+    'https://nbranfordlibraries.org/archives/files/original/49b978b80690f79d324399c424576b33.pdf#page=4');
+  const indianNeck = [2604,5952], stonyShore = [2684,5941];
+  tractPoint('1675-08-19','Branford • John Potter’s Indian Neck parcel',indianNeck,
+    'The town purchased two and a half acres at Indian Neck from John Potter, a New Haven blacksmith, on August 9 Old Style. The point identifies the neck and leaves the parcel limits unresolved. A History of the First Church and Society of Branford, Indian Neck acquisitions.',neckRecords);
+  tractPoint('1687-03-25','Branford • Wampum and fellow signatories retain Indian Neck upland',indianNeck,
+    'Wampum, Nawallokis, Libbon Johnson, Geoffery and Manopollot conveyed interests to Branford’s inhabitants and proprietors for £10 while retaining upland at the west end and allowing a cart road to the meadow. The point identifies the neck. The church history prints March 15, 1686, here read in the English legal year. Compare Connecticut Historical Society MS 101753. The reserved acreage is unspecified.',neckRecords);
+  tractPoint('1672-03-23','Stony Creek • Francis Norton’s seaside lot',stonyShore,
+    'Branford allocated Francis Norton a lot by the sea at Stony Creek. The published account gives March 13, 1671, interpreted in the English legal year. The point locates the inlet. The lot’s area and corners remain unresolved. History of New Haven County, Branford, Stony Creek section.',branfordRecords);
+  tractPoint('1673','Stony Creek • conditional lease to William Leete',stonyShore,
+    'Branford granted William Leete a twenty-one-year lease east of the creek, conditional on building a house. The inlet marks the approximate locality. The projected 1694 end assumes the full term. The exact commencement and fulfillment are unknown. History of New Haven County, Branford, Stony Creek section.',branfordRecords,'1694');
+  tractPoint('1680-10-30','Stony Creek • Richard Butler’s farm',stonyShore,
+    'Richard Butler obtained a farm at Stony Creek on October 20 Old Style. The marker locates the inlet. No size or perimeter is reported for this original farm. History of New Haven County, Branford, Stony Creek section.',branfordRecords);
+  tractPoint('1686','Stony Creek • Butler’s conditional six-acre addition',stonyShore,
+    'Branford allowed Richard Butler six more acres on condition that he build a house within three years. The marker locates Stony Creek. The additional acreage cannot be separated on the ground and compliance remains unresolved. History of New Haven County, Branford, Stony Creek section.',branfordRecords);
+
   district('1651-09-21',null,'english','Mattabesett • Lower Houses along the west-bank terrace',
     [[2853,5221],[2869,5220],[2866,5232],[2867,5247],[2857,5251],[2848,5246]],
     'Connecticut recognized the river plantation as a town on September 11 Old Style. The homes on the rising ground south of the Little River clustered around the later meetinghouse and burying ground. This outline approximates the lower street of house lots against the great bend of the Connecticut. The tax roll later counted both the upper and lower settlements.',

@@ -13,6 +13,48 @@ async function main() {
     assert.equal(await page.locator('.leaflet-control-layers').getByText('Political authority at selected date').count(), 0);
 
     const periods = [
+      ['1636-03-24', 'Mount Wollaston • Coddington and Quincy farms', '#b32932'],
+      ['1638-05-26', 'Roxbury • Boston Neck to the Charles River', '#b32932'],
+      ['1638-05-26', 'Dorchester • mainland between Roxbury Brook and the Neponset', '#b32932'],
+      ['1641-06-10', 'Muddy River • Boston’s allotted farming district', '#b32932'],
+      ['1655-06-09', 'Billerica • Shawshin east of the Concord River', '#b32932'],
+      ['1658-06-05', 'Andover • township after the Shawsheen meadow decision', '#b32932'],
+      ['1677-12-08', 'Dunstable • renewed town administration', '#b32932'],
+      ['1679-09-06', 'Cambridge Village • first elected selectmen south of the Charles', '#b32932'],
+      ['1686-10-01', 'Stamford • surveyed township south of the York line', '#b32932'],
+      ['1687-11-04', 'Pelham • manor on the Hutchinson shore', '#b32932'],
+      ['1693-06-22', 'Philipsburg • western manor and working mills', '#b32932'],
+      ['1697-05-18', 'Morrisania • manor and mill', '#b32932'],
+      ['1699-06-11', 'Kingstown • 1699 town jurisdiction from Worden Pond to the bay', '#b32932'],
+      ['1640-06-19', 'Weymouth • Fore River to Back River and the Old Colony line', '#b32932'],
+      ['1640-06-19', 'Hingham • Back River to Conihasset and Bound Brook', '#b32932'],
+      ['1647-10-30', 'Braintree • Boston agreement between Dorchester and Weymouth', '#b32932'],
+      ['1651-01-11', 'Medfield • east-bank district under village government', '#b32932'],
+      ['1657-02-02', 'Dedham • proprietors regulate grazing and future divisions', '#b32932'],
+      ['1660-06-10', 'Chelmsford • township after the Pawtucket exchange', '#b32932'],
+      ['1662-05-17', 'Milton • Unquatiquisset becomes a separate township', '#b32932'],
+      ['1666-12-12', 'Providence • Neck lands under town regulation', '#b32932'],
+      ['1667-05-25', 'Mendon • interior of the Quinshepaug township', '#b32932'],
+      ['1669-06-11', 'Middleborough township at Namassakett', '#b32932'],
+      ['1671-06-23', 'Haddam • first general division west of the Connecticut', '#b32932'],
+      ['1671-07-15', 'Rehoboth • North Purchase annexed for town government', '#b32932'],
+      ['1673-10-27', 'Wrentham • town government at Wollomonopoag', '#b32932'],
+      ['1674-11-10', 'Nutten Island • restored English provincial estate', '#b32932'],
+      ['1679-01-01', 'Middleborough • township after resettlement', '#b32932'],
+      ['1680-01-01', 'Monomoit • assessed district between Red River and Stage Harbor', '#b32932'],
+      ['1680-02-15', 'Cape Cod • Sampson, Peter and Joshua confirm fishing lands', '#885a23'],
+      ['1680-04-01', 'Great Plain • Dedham commons inside the Charles bend', '#b32932'],
+      ['1680-08-31', 'Wrentham • group return with Samuel Man', '#b32932'],
+      ['1682-03-16', 'Tuckernuck • Coffin family land management after the release', '#b32932'],
+      ['1685-06-27', 'Agawam • proprietors divide the plantation at Wareham', '#b32932'],
+      ['1685-07-17', 'Rehoboth • confirmed township between the Pawtucket and Taunton', '#b32932'],
+      ['1691-01-01', 'Tappan • Orange township and county court', '#b32932'],
+      ['1696-05-22', 'Taunton North Purchase • proprietors administer the first general division', '#b32932'],
+      ['1697-04-02', 'Providence • first division under town jurisdiction', '#b32932'],
+      ['1697-08-03', 'Pamet • Eastham proprietors set bounds from Bound Brook to Eastern Harbor', '#b32932'],
+      ['1698-08-08', 'Beyond the Blue Hills • Dorchester Twelve Divisions survey completed', '#b32932'],
+      ['1699-06-11', 'Westerly • 1699 town jurisdiction in Narragansett Country', '#b32932'],
+      ['1700-04-05', 'Naushon • Winthrop estate west of Tarpaulin Cove', '#b32932'],
       ['1666-12-10', 'Huntington • settled northern lands under Nicolls', '#b32932'],
       ['1674-11-10', 'Huntington • northern town lands under restored English rule', '#b32932'],
       ['1677-04-04', 'Smithtown • Andros confirmation', '#b32932'],
@@ -23,6 +65,14 @@ async function main() {
       ['1687-01-06', 'Brookhaven • Dongan trustees', '#b32932'],
       ['1640-11-12', 'Plymouth township bounds set by the court', '#b32932'],
       ['1659-04-12', 'Freemen’s Purchase on the Taunton River', '#885a23'],
+      ['1623-01-01', 'Town Brook • Hobomok’s ground excluded from the division', '#885a23'],
+      ['1652-12-01', 'Naiecq / Nyack • agreement with Van Werckhoven', '#885a23'],
+      ['1652-02-25', 'Runckinheage or Rooaton • westward deed to the Norwalk planters', '#885a23'],
+      ['1642-01-01', 'Back River lot 16 — Robert Huckins (Huggins)', '#885a23'],
+      ['1641-02-01', 'Scituate First Cliff • Timothy and Susan Hatherley deed to Ensigne', '#885a23'],
+      ['1657-12-17', 'Ponkapoag • Dorchester votes to lay out the plantation', '#885a23'],
+      ['1659-05-07', 'Plum / Plumb Island • Wyandanch deed to Samuel Wyllys', '#885a23'],
+      ['1698-03-21', 'Titicut • partition of David Hunter’s land', '#885a23'],
       ['1667-11-09', 'New Swansea township grant', '#b32932'],
       ['1683-07-01', 'Freetown township', '#b32932'],
       ['1637-06-16', 'Cacapeteyno and Pewihas • Pagganck conveyance', '#885a23'],
@@ -291,6 +341,37 @@ async function main() {
       assert.equal(result, true, village + ' inside ' + district + ' on ' + date);
     }
 
+    // Inspect the visible merged fill, including holes, separately from clickable records.
+    for (const [day, expected] of [
+      ['1640-06-18', [false, false]], ['1640-06-19', [true, true]],
+      ['1675-12-31', [true, true, true, true, true, false]],
+      ['1676-04-09', [true, true, false, false, false, false]],
+      ['1679-09-06', [true, true, false, false, true, true]],
+      ['1680-08-30', [true, true, false, true, true, true]],
+      ['1680-08-31', [true, true, true, true, true, true]],
+      ['1700-12-31', [true, true, true, true, true, true, false, false, false, false]],
+    ]) {
+      await page.locator('#map-date').fill(day);
+      const coverage = await page.evaluate(() => {
+        const red = territoryMarkersLayer.getLayers().find(layer =>
+          layer.options.interactive === false && layer.options.fillColor === '#b32932' && layer.options.fillOpacity > 0);
+        const polygons = red.getLatLngs().map(polygon =>
+          polygon.map(ring => ring.map(vertex => map.project(vertex, 5))));
+        // Weymouth, Hingham, Wrentham, Mendon, Dunstable, Cambridge Village,
+        // Golden Hill, Coram, Ponkapoag and Natick, in zoom-5 artwork pixels.
+        return [[5812,3793],[5908,3776],[5150,4020],[4765,4014],[4926,2570],
+          [5345,3460],[1926,6121],[2101,5906],[5532,3837],[5131,3602]].map(([x,y]) =>
+          polygons.some(polygon => polygon.reduce((inside, ring) => {
+            for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+              const a = ring[i], b = ring[j];
+              if ((a.y > y) !== (b.y > y) && x < (b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x) inside = !inside;
+            }
+            return inside;
+          }, false)));
+      });
+      assert.deepEqual(coverage.slice(0, expected.length), expected, 'English footprint on ' + day);
+    }
+
     // Follow one piece of the Herring River district forward and back across
     // two jurisdiction changes, independently of the names on the controls.
     for (const [day, owner] of [
@@ -324,6 +405,14 @@ async function main() {
     }
     assert.match(await charterNews.textContent(), /Royal Charter claim around Narragansett Bay.*Pawcatuck/);
     assert.equal(await charterNews.getAttribute('href'), 'https://avalon.law.yale.edu/17th_century/ri04.asp');
+
+    await page.locator('#map-date').fill('1657-12-16');
+    assert.doesNotMatch(await charterNews.textContent(), /Dorchester votes to lay out the plantation/);
+    await page.locator('#map-date').fill('1657-12-17');
+    assert.match(await charterNews.textContent(), /Ponkapoag.*Dorchester votes to lay out the plantation/);
+    assert.match(await charterNews.getAttribute('href'), /collectionsofmas00mass_0.*#page=108$/);
+    await page.locator('#news-next').click();
+    assert.match(await charterNews.textContent(), /five-hundred-acre grant to Roger Clap/);
 
     for (const [day, visible] of [['1621-01-03', false], ['1621-01-04', true], ['1621-01-03', false]]) {
       await page.locator('#map-date').fill(day);
@@ -375,6 +464,8 @@ async function main() {
       ['Brookfield, MA', '1675-10-01', null], ['Brookfield, MA', '1686-01-01', 1],
       ['Groton, MA', '1676-04-02', null], ['Groton, MA', '1678-01-01', 1],
       ['Mendon, MA', '1676-05-03', null], ['Mendon, MA', '1680-01-01', 1],
+      ['Wrentham, MA', '1676-06-01', null], ['Wrentham, MA', '1680-08-30', null],
+      ['Wrentham, MA', '1680-08-31', 1],
       ['Middleborough, MA', '1675-10-01', null], ['Middleborough, MA', '1677-07-07', 1],
       ['Deerfield, MA', '1675-11-01', null], ['Deerfield, MA', '1682-01-01', 1],
       ['Lancaster, MA', '1676-04-01', null], ['Lancaster, MA', '1681-01-01', 1],
@@ -408,6 +499,50 @@ async function main() {
     assert.equal(await page.evaluate(() => map.hasLayer(territoryMarkersLayer)), false);
     await territories.check();
     assert.equal(await page.evaluate(() => map.hasLayer(territoryMarkersLayer)), true);
+
+    const deeds = menu.locator('label').filter({hasText: 'Land deeds and claims'}).locator('input');
+    assert.equal(await deeds.isChecked(), false);
+    await deeds.check();
+    const hasDeed = (title, isBoundary = false) => page.evaluate(({title, isBoundary}) => {
+      let found = false;
+      map.eachLayer(layer => {
+        if (!(layer instanceof L.Polyline) || layer.options.color !== '#885a23') return;
+        if (isBoundary === (layer instanceof L.Polygon)) return;
+        const content = layer.getPopup()?.getContent();
+        if (typeof content !== 'function' || content().querySelector('strong')?.textContent !== title) return;
+        found = !isBoundary || layer.getLatLngs().length === 2 &&
+          layer.getLatLngs().every(segment => Array.isArray(segment) && segment.length >= 2);
+      });
+      return found;
+    }, {title, isBoundary});
+    const hitherWoods = 'Hither Woods transaction';
+    const nineScore = 'Nine-score-acre purchase';
+    const hartford = 'Hartford • Massecup and fellow signatories confirm Sequassen’s grant';
+    await page.locator('#map-date').fill('1662-02-20');
+    assert.equal(await hasDeed(hitherWoods), false);
+    await page.locator('#map-date').fill('1662-02-21');
+    assert.equal(await hasDeed(hitherWoods), true);
+    await page.locator('#map-date').fill('1670-07-14');
+    assert.equal(await hasDeed(hartford), false);
+    await page.locator('#map-date').fill('1670-07-15');
+    assert.equal(await hasDeed(hartford), true);
+    await page.locator('#map-date').fill('1670-12-10');
+    assert.equal(await hasDeed(nineScore), false);
+    await page.locator('#map-date').fill('1670-12-11');
+    assert.equal(await hasDeed(nineScore), true);
+    await page.waitForFunction(() => hudsonExtension.getElement()?.naturalWidth > 0);
+    for (const [title, before, start] of [
+      ['Rombout Patent (Rumbout) • eastern Hudson bank', '1685-10-26', '1685-10-27'],
+      ['Cortlandt Manor patent', '1697-06-26', '1697-06-27'],
+    ]) {
+      await page.locator('#map-date').fill(before);
+      assert.equal(await hasDeed(title, true), false);
+      await page.locator('#map-date').fill(start);
+      assert.equal(await hasDeed(title, true), true);
+    }
+    await menu.hover();
+    await deeds.uncheck();
+    assert.equal(await hasDeed(nineScore), false);
 
     const transitions = await page.evaluate(() => {
       const records = window.authorityRecords.filter(record => record.ring &&

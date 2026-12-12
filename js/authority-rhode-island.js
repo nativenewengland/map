@@ -136,6 +136,43 @@
     'The rebuilt Smith house faced Mill Cove on the site of the former trading and military station. The surviving structure and documentary evidence anchor renewed settlement in 1678. This footprint covers its immediate farm setting. The much larger Updike plantation acreage belongs to a later period.',
     kingstownSurvey);
 
+  const warwickBook = 'https://warwickhistory.com/pdfs/The_history_of_Warwick_Rhode_Island_from.pdf';
+  const fourMileHistory = 'https://warwickhistory.com/index.php?Itemid=96&catid=43&id=99%3Athe-four-mile-common&option=com_content&view=article';
+  const apponaug = [4937,4943], shanticut = [4903,4894];
+  const fourMile = [apponaug,shanticut,[4935,4882],[4961,4873],[5001,4841],
+    [5006,4831],[5068,4833],[5060,4917],[5034,4928],[5037,4946],
+    [5015,4971],[4972,4974]];
+  add('1663-06-06','1676-03-26','english','Warwick • Four Mile Common to Apponaug',fourMile,
+    'On May 27 Old Style Warwick ordered twenty men to restore fencing at Apponaug. The common extended from Greenwich Bay toward the northern line of the purchase, between the original village and Apponaug. The drawing follows the coves and stops at the Pawtuxet where claims overlapped. It marks common management. Pomham and his people maintained their own interests, and permanent settlement at Apponaug came later. Warwick Town Records, p. 134, no. 197.',fourMileHistory);
+  add('1677-06-14',null,'english','Warwick • postwar use of the Four Mile Common',fourMile,
+    'The common returns with Warwick’s resumed town government. Families spread toward Apponaug Cove after the war. By 1696 the town could grant rights to graze cattle, collect fuel and dry cloth on the common. The northern margin and the line toward Shanticut Brook are approximate. Inland farms have separate dates.',fourMileHistory);
+  const westFarmCorner = [4843,4954];
+  const coweset = [[4706,4959],westFarmCorner,[4846,4982],[4936,4971],
+    [4941,5000],[4901,5006],[4706,5011]];
+  add('1685',null,'english','Warwick • John Smith’s Seventeen Farms at Coweset',coweset,
+    'John Smith laid out the Coweset farms for the Warwick proprietors in 1685. The sketch follows the Apponaug–Centreville road corridor, the bay and the East Greenwich line. The western end is estimated from the plat’s farm tiers and the larger lots of about 240 acres. The northeastern opening allows for Stephen Arnold’s separate 1,500 acres. This is a division of farms, some still wooded. Fuller, History of Warwick, pp. 84–87, Smith plan copied by Warner in 1716.',warwickBook+'#page=99');
+  const fiveFarms = [apponaug,shanticut,[4893,4897],[4881,4900],[4872,4914],
+    [4859,4911],[4840,4908],[4840,4925],westFarmCorner];
+  add('1692-05-24',null,'english','Warwick • Wecochaconet five-farm survey',fiveFarms,
+    'Joseph Carder’s May 14 Old Style plan assigned five farms to Samuel Gorton, John Potter, John Smith, Stukely Westcott and Randall Holden. It followed the Pawtuxet to the forks, then the south branch partway. The survey left about 100 acres outside the 2,100-acre grant. Apponaug, the direction of Shanticut Brook and the road above Coweset locate the other sides. Precise road corners and the undivided strip near the forks are uncertain. Fuller, pp. 88–89.',warwickBook+'#page=102');
+  add('1673-04-04',null,'deed-extent','Warwick • Natick lands north of the Pawtuxet',
+    [shanticut,[4902,4827],[4843,4825],[4840,4908],[4859,4911],[4872,4914],[4881,4900],[4893,4897]],
+    'On March 25 Old Style the proprietors set apart 2,100 acres for John Greene Sr., Richard Carder, John Warner, Benjamin Barton and John Wickes Jr. acting for Henry Townsend. The tract ran west from Moshanticut Brook between the Pawtuxet and the north line of the Warwick purchase. The western stop is estimated from acreage. Providence later received jurisdiction north of the river despite Warwick’s objection. Fuller, p. 89.',warwickBook+'#page=103');
+  for (const [from,name,point,detail] of [
+    ['1672-12-07','Coweset • Warwick purchasers order seventeen shares',[4920,4987],
+      'Fourteen purchasers signed the November 27 Old Style order for seventeen shares beginning at the Apponaug Brook foot crossing and running to the purchase’s south line. The point locates the frontage. The proposed western reach exceeded the later farm plat. Fuller, p. 87.'],
+    ['1673-04-04','Warwick • Wecochaconet share grant',[4873,4925],
+      'Warwick purchasers allocated 2,100 acres to Samuel Gorton, Randall Holden, Stukely Westcott, John Potter and Elyza Collins for one share, between Coweset and the Pawtuxet. The point marks the district. The 1692 survey changed the western line and the recorded assignees differ. March 25 Old Style. Fuller, pp. 87–89.'],
+    ['1673-04-04','Warwick • Seven Men’s Farms',[4670,4918],
+      'A separate March 25 Old Style division assigned land to seven proprietors farther west toward Coventry. The point gives only the general area west of the other farm divisions. Survey differences went to arbitration after 1700. The passage does not identify a closed circuit. Fuller, pp. 89–90.'],
+    ['1677-12-20','Coweset • authority to mortgage the northeast tract',[4896,4967],
+      'The Warwick purchasers authorized Randall Holden and John Greene to mortgage 1,500 acres beginning at Apponaug to Stephen Arnold for £100 on December 10 Old Style. Arnold held it at Smith’s 1685 survey. The point locates the northern part of Coweset. The principal and acreage are known, the corner calls are incomplete. Fuller, pp. 86–87.'],
+    ['1678-01-28','Coweset • conditional sawmill grant on the south branch',[4836,4967],
+      'Warwick proprietors offered Henry Wood, John Smith, John Greene and John Warner an acre for a mill, two adjoining acres apiece and 100 acres west of the river for the company, chargeable against later shares. The point identifies the south branch of the Pawtuxet. The mill site and timber limits remain uncertain. January 18, 1677 read in the English legal year. Fuller, pp. 93–94.'],
+    ['1696-06-16','Apponaug • John Micarter’s fulling mill',[4935,4940],
+      'Warwick granted John Micarter one and a half acres between two crossings, water privileges and use of common pasture and fuel. The mill had to serve the town by May 1, 1697 Old Style. The point marks the Apponaug stream near the cove. The two crossings cannot be distinguished. June 6 Old Style. Fuller, pp. 95–96.'],
+  ]) records.push({region,from,until:null,status:'claim',name,point,detail,url:warwickBook+'#page=99'});
+
   // First inland range reconstructed from the land-evidence books and the
   // 1716 Hall plat. The existing cove district supplies the separate house lots.
   const hall = 'https://ldsgenealogy.com/RI/Notes-and-queries-concerning-the-early-bounds-and-divisions-of-the-township-of-East-Greenwich-as-set-forth-in-William-Halls-plat-1716.htm';
@@ -150,16 +187,71 @@
      [4889,5104],[4866,5120],[4831,5124],[4798,5126],[4712,5133]],
     'On February 14, 1699/1700 Old Style, according to Pierre Ayrault’s protest, the Assembly accepted a replacement for the missing East Greenwich plat. Private farm layouts farther south appear by 1682, followed by competing Huguenot settlement in 1686. By 1700 the town exercised jurisdiction south through Frenchtown toward the Ten Rod Road. The inner and outer limits are generalized from land evidence and Hall’s later survey. The confirmation did not resolve every farm title.',hall);
 
+  const gouldIsland = [[5145,5318],[5155,5318],[5158,5344],[5145,5346]];
   add('1657-04-07',null,'deed-extent','Koshtosh • Aquopimokuk (Gould Island) to Thomas Gould',
-    [[5145,5318],[5155,5318],[5158,5344],[5145,5346]],
+    gouldIsland,
     'The March 28 Old Style conveyance to Thomas Gould concerns the small island east of Conanicut. Its identifiable shore supports an island extent. Later shares passed by private transfer. The separate Jamestown incorporation describes Conanicut itself.',
     'https://ldsgenealogy.com/RI/books/History-of-Newport-County-Rhode-Island-From-the-year-1638-to-the-year-1887-including-the-settlement-of-its-towns-and-their-subsequent-progress-part-68.htm');
+  const dutchIsland = [[5038,5394],[5064,5394],[5063,5418],[5036,5423]];
   add('1658-06-01',null,'deed-extent','Cachanaquoant • Acquedneessuck (Dutch Island) conveyance',
-    [[5038,5394],[5064,5394],[5063,5418],[5036,5423]],
+    dutchIsland,
     'The separate May 22 Old Style instrument identifies Acquedneessuck west of Conanicut and payment to Cachanaquoant. English proprietors transferred fractional shares that July. This record supplies an island-specific date even though later summaries group the transaction with the 1657 purchase of Conanicut. The bounds are those of the island.',
     'https://ldsgenealogy.com/RI/books/Rhode-Island-land-evidences-vol-I-1648-1696-abstracts-part-5.htm');
 
+  add('1661-02-03',null,'english','Acquedneessuck / Dutch Island • common pasture',dutchIsland,
+    'The Conanicut proprietors kept Dutch Island undivided for common pasture. The outline approximates the small island west of Conanicut. Towasibbam’s January 24, 1660/61 Old Style confirmation of possession gives a conservative starting date for this management. The first season of grazing is unknown. Individual shares and Narragansett deeds remain separate. Rhode Island Land Evidences I, manuscript p. 88, and the state historical survey of Jamestown.',
+    'https://preservation.ri.gov/sites/g/files/xkgbur406/files/pdfs_zips_downloads/survey_pdfs/jamestown.pdf#page=19');
+
   const newportLandEvidence = 'https://upload.wikimedia.org/wikipedia/commons/6/64/Rhode_Island_land_evidences%2C_vol._I%2C_1648-1696%2C_abstracts_%28IA_rhodeislandlande00wort%29.pdf';
+  add('1673-05-30',null,'deed-extent','Acqueebenawquck • Gould Island transfer to John Cranston',gouldIsland,
+    'On May 20 Old Style Thomas Gould of Aquidnessett sold the island to Newport physician John Cranston for £20. The outline follows the same small island as the earlier grant. This transfer supplies no evidence of a resident household. Rhode Island Land Evidences I, manuscript p. 34.',newportLandEvidence+'#page=39');
+
+  const narragansettSurvey = 'https://preservation.ri.gov/sites/g/files/xkgbur406/files/pdfs_zips_downloads/survey_pdfs/narragansett.pdf#page=16';
+  const pointJudith = [[4881,5581],[4935,5581],[4930,5680],[4903,5741],
+    [4875,5716],[4881,5685],[4892,5652],[4896,5622],[4891,5597]];
+  add('1667','1675-12','english','Point Judith Neck • Pettaquamscutt proprietors’ pasture',pointJudith,
+    'Proprietors designated common pasture in 1663. By about 1667 horses grazed on the neck and John Hull proposed an enclosing wall. The sketch follows the peninsula between Point Judith Pond and the ocean. Its northern cutoff at the pond head is approximate. Narragansett leaders challenged the title. The wartime break follows the disruption of settlement in December 1675. State survey of Narragansett, pp. 7–8.',narragansettSurvey);
+  add('1692',null,'deed-extent','Pettaquamscutt • seven divisions on Point Judith and Little Neck',pointJudith,
+    'The proprietors divided the land into seven strips from Point Judith Pond to the sea. Samuel Sewall acquired the southern third and the northernmost holding included Thomas Mumford’s homestead. The outer shore is identifiable. Individual internal lines and the split at Little Neck remain unresolved. State survey of Narragansett, pp. 7–8.',narragansettSurvey);
+  add('1692','1699-06-11','english','Point Judith Neck • tenant farm and proprietors’ lots',pointJudith,
+    'The seven-lot division documents renewed management of the pasture district. The state survey reports a tenant farm in the south and Thomas Mumford’s homestead in the north. The intervening lots had no recorded households at this date. The 1699 Kingstown bounds include the peninsula. Competing claims to Point Judith continued.',narragansettSurvey);
+
+  const namcook = [[4974,5486],[5005,5486],[5010,5523],[4990,5555],
+    [4978,5550],[4973,5533],[4966,5526],[4973,5503]];
+  add('1673-08-02',null,'deed-extent','Namcook • Jonathan Atherton’s share to Richard Smith',namcook,
+    'Jonathan Atherton, Humphrey’s heir, conveyed approximately 700 acres at the south end of Boston Neck adjoining Pettaquamscutt Harbor on July 23 Old Style. The survey describes cross-neck lots between the river and bay. The northern edge is an acreage-based approximation. The conveyance followed the royal challenge to the original purchase. Rhode Island Land Evidences I, manuscript p. 37.',newportLandEvidence+'#page=39');
+  add('1673-08-02','1675-12','english','Boston Neck • George Croft’s tenant farm at the harbor',namcook,
+    'Atherton’s transfer names George Croft as tenant in possession of the southernmost share on Boston Neck. Houses, barns, orchard and fences appear in the instrument. The envelope approximates the managed tract between the Pettaquamscutt and the bay. The wartime interruption is regional. Croft’s departure date and the occupied extent after the war are unresolved.',newportLandEvidence+'#page=39');
+
+  // Potter, pp. 108–109, records the Assembly’s amendment to the committee
+  // line. Share the channel vertices and follow the drawn lower Pawcatuck.
+  const townLine = [[4685,5745],[4713,5555],[4708,5532],[4694,5529],
+    [4682,5532],[4674,5544],[4663,5548],[4652,5540],[4660,5527],
+    [4655,5519],[4660,5511],[4651,5497],[4658,5480],[4658,5135]];
+  const westerly = [[4217,5864],[4239,5836],[4275,5820],[4298,5802],
+    [4300,5781],[4288,5757],[4286,5740],[4294,5718],[4297,5695],
+    [4280,5669],[4279,5651],[4287,5638],[4308,5627],[4286,5491],
+    [4280,5420],[4280,5135],...townLine.slice().reverse(),[4444,5848],[4239,5892]];
+  const kingstown = [...townLine,[4712,5133],[4798,5126],[4831,5124],
+    [4866,5120],[4889,5104],[4912,5100],[4960,5090],[5016,5068],[5042,5115],
+    [5037,5304],[5031,5429],[5014,5560],[4945,5703],[4908,5748]];
+  add('1699-06-11',null,'english','Westerly • 1699 town jurisdiction in Narragansett Country',westerly,
+    'On June 1 Old Style the Assembly settled the division between two existing town governments. Westerly reached from the Pawcatuck to the Pettaquamscutt line, Worden Pond outlet and Usquepaug River. The northern reach is generalized using the state historical atlas. The township encompassed Narragansett and Niantic land and communities around the salt ponds. Their authority and tenure continued. Rhode Island and Connecticut still disputed the western line. Potter, pp. 108–109, citing Land Evidence II, p. 329.',potter+'#page=134');
+  add('1699-06-11',null,'english','Kingstown • 1699 town jurisdiction from Worden Pond to the bay',kingstown,
+    'The Assembly amended the June 1 Old Style committee report. The boundary follows the western Pettaquamscutt purchase line toward Worden Pond, the outlet to the Usquepaug, and about two miles upstream to Cart Bridge, then north to East Greenwich. The bridge, southern purchase corner and Sweet’s mill reach are approximate. The bay and sea close the town. Settlement clustered on farms and on the coast. Narragansett claims continued. Potter, pp. 108–109 and Rhode Island Boundaries, p. 105.',
+    'https://www.rihs.org/assetts/files/publications/1998_Nov.pdf#page=17');
+  for (const [from,name,point,detail,url] of [
+    ['1661-07-05','Wawaloam • confirmation at Misquamicut',[4301,5762],
+      'Wawaloam, widow of Miantonomi, confirmed Sosoa’s deed to the Newport company on June 25 Old Style. The purchasers later sought the Assembly’s help to gain possession. The point marks the lower Pawcatuck. The separate Sosoa outline depicts the claimed reach and preserves Ninigret’s objection.',
+      'https://genealogytrails.com/ri/washington/towns.html'],
+    ['1682-12-24','Samuel Wilson • one forty-second share at Pettaquamscutt',[4946,5528],
+      'Wilson sold Thomas Ward of Newport an undivided share described as 700 acres for £20. The purchase’s outer calls included a six-and-a-half-mile west course from the cove above Point Judith Neck. The company reserved 800 acres for heirs of Benedict Arnold and Samuel Wilbore. The marker locates the purchase. Wilson’s share has no independent perimeter. December 14 Old Style. Rhode Island Land Evidences I, manuscript p. 250.',
+      'https://upload.wikimedia.org/wikipedia/commons/d/dc/Rhode_Island_land_evidences%2C_vol._I%2C_1648-1696%2C_abstracts_%28IA_rhodeislandlande00rhod%29.pdf#page=176'],
+    ...['John Holmes','Benedict Arnold'].map(buyer => ['1699-10','Ninicraft • Point Judith confirmation for '+buyer,[4900,5650],
+      'Ninicraft confirmed an earlier purchase from his father and Maussup involving '+buyer+'. Potter groups two confirmations on September 25 and 29 Old Style. Both fall in October on the map calendar. The individual day and tract boundaries require comparison with Land Evidence I, pp. 106–107. The point marks the neck.',potter+'#page=134']),
+    ['1700','Rowland Robinson • part of the Winthrop tract on Boston Neck',[4986,5431],
+      'Robinson purchased 300 acres from the former John Winthrop Jr. holding. The point locates Boston Neck. The survey does not identify the exact portion within the older share or name the immediate seller. State survey of Narragansett, p. 8.',narragansettSurvey],
+  ]) records.push({region,from,until:null,status:'claim',name,point,detail,url});
   const newportIslets = [
     ['Nomtussmuck (Goat Island)',[[5177,5431],[5183,5432],[5189,5440],
       [5189,5454],[5180,5455],[5177,5445]]],

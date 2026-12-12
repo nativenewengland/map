@@ -49,6 +49,14 @@ var vectorGeography = {
 };
 var vectorBase = L.layerGroup().addTo(map);
 
+// The Hudson insert shares artwork coordinates with the vector tiles.
+map.createPane('hudsonGeography').style.zIndex = 206;
+var hudsonExtension = L.imageOverlay('hydro/hudson-extension.svg', [
+  map.unproject([100, 6700], 5), map.unproject([1230, 4500], 5),
+], {pane: 'hudsonGeography', interactive: false});
+vectorGeography.Rivers.on('add', () => hudsonExtension.addTo(map));
+vectorGeography.Rivers.on('remove', () => hudsonExtension.remove());
+
 var activeFootnoteFeatureTitle = '';
 
 (function configureMarkedFootnotes() {
@@ -3228,6 +3236,7 @@ const englishSettlementBreaks = {
   'Lancaster, MA': [{fadeFrom: '1676-02-01', returnFrom: '1681-01-01'}],
   // Use the documented rebuilding milestone where accounts differ on first returns.
   'Mendon, MA': [{fadeFrom: '1676-04-01', returnFrom: '1680-01-01'}],
+  'Wrentham, MA': [{fadeFrom: '1676-04-09', returnFrom: '1680-08-31'}],
   'Middleborough, MA': [{fadeFrom: '1675-08-01', returnFrom: '1677-07-07'}],
   'Northfield, MA': [
     {fadeFrom: '1675-09-01', returnFrom: '1683-01-01'},
