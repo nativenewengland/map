@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Native place names | Map research</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin:0; font:16px/1.48 system-ui,sans-serif; color:#1c3937; background:#f7f6f0 }
+  main { max-width:77rem; padding:1rem clamp(1rem,4vw,3rem) 3rem; margin:auto }
+  a { color:#005d6c; text-underline-offset:.16em }
+  nav, .filters { display:flex; align-items:center; gap:1rem; flex-wrap:wrap }
+  nav { padding:.75rem 0; border-bottom:1px solid #b4c5bb; font-size:.9em }
+  h1, h2 { margin:0; font-family:Georgia,serif; line-height:1.15 }
+  h1 { margin-top:1.75rem; font-size:clamp(2rem,5vw,3rem) }
+  h2 { font-size:1.35rem; overflow-wrap:anywhere }
+  p { margin:.45em 0 }
+  header p { max-width:74ch; margin:1rem 0 1.5rem }
+  label { font-size:.9rem; font-weight:600; flex:1 1 10rem }
+  label:first-child { flex:2 1 16rem }
+  input, select { display:block; margin-top:.25rem; width:100%; padding:.6rem; border:1px solid #829c92; border-radius:.3rem; font:400 1rem system-ui; background:white; color:inherit }
+  #summary { margin:1.25rem 0 .75rem; font-weight:600 }
+  article { display:grid; grid-template-columns:1fr 1fr 2.1fr; gap:1.4rem; border-top:1px solid #bfcec3; padding:1.2rem 0; overflow-wrap:anywhere }
+  article p:first-child { margin-top:0 }
+  small { display:block; font-size:.9rem; color:#49605d; margin-top:.45em }
+  strong { font-size:.83em; color:#1c6052; display:block; margin-bottom:.3em }
+  [data-status=hold] strong { color:#87521a }
+  [data-status=duplicate] strong { color:#595d73 }
+  [hidden] { display:none }
+  @media(max-width:760px) {
+    article { grid-template-columns:1fr; gap:.7rem }
+    .filters { gap:.6rem }
+  }
+</style>
+<main>
+  <nav><a href="../">Native New England map</a><a href="place-names.md">Research notes</a></nav>
+  <header>
+    <h1>Native place names</h1>
+    <p>This review covers potential additions to the map. Select a linked name to open its location and sources. A name may describe a river, a landform or a wider district. It does not establish who lived there on a particular date.</p>
+  </header>
+  <div class="filters">
+    <label>Find a place or spelling
+      <input id="query" type="search" placeholder="Name, alternate spelling or locality">
+    </label>
+    <label>Research area
+      <select id="region"><option value="">All areas</option></select>
+    </label>
+    <label>Result
+      <select id="status"><option value="">All results</option></select>
+    </label>
+  </div>
+  <p role="status" id="summary">Reading the regional research files…</p>
+  <section aria-label="Place names" id="results"></section>
+</main>
+<script src="../js/csv.js"></script>
+<script>
+  const areas = {
+    coast: 'Coastal Massachusetts',
+    inland: 'Interior and northern edge',
+    south: 'Connecticut and Rhode Island',
+    west: 'Hudson and Long Island'
+  };
+  const decisions = {
+    map: 'Added to map',
+    correct: 'Corrected on map',
+    duplicate: 'Already represented',
+    hold: 'Held for review'
+  };
+  const query = document.querySelector('#query');
+  const region = document.querySelector('#region');
+  const statusFilter = document.querySelector('#status');
+  const summary = document.querySelector('#summary');
+  const results = document.querySelector('#results');
+  for (const [key, name] of Object.entries(areas)) region.add(new Option(name, key));
+  for (const [key, name] of Object.entries(decisions)) statusFilter.add(new Option(name, key));
+
+  function element(parent, tag, text, url) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (url) node.href = url;
+    parent.append(node);
+    return node;
+  }
+
+  async function readArea(area) {
+    const response = await fetch('place-names-' + area + '.csv');
+    if (!response.ok) throw Error(area);
+    const [header, ...rows] = parseCsvRows(await response.text());
+    return rows.map(row => ({
+      area, ...Object.fromEntries(header.map((column, i) => [column, row[i]]))
+    }));
+  }
+
+  function fold(text) {
+    return text.normalize('NFD').replace(/[\u0300-\u036f’'\-]/g, '').toLowerCase();
+  }
+
+  function render(r) {
+    const row = element(results, 'article');
+    row.dataset.status = r.decision;
+    const name = element(row, 'div');
+    const heading = element(name, 'h2');
+    if (r.decision === 'map' || r.decision === 'correct') {
+      const params = new URLSearchParams({place:r.name, locality:r.locality});
+      element(heading, 'a', r.name, '../?' + params);
+    } else heading.textContent = r.name;
+    if (r.aliases) element(name, 'small', r.aliases);
+    const where = element(row, 'div');
+    element(where, 'strong', decisions[r.decision]);
+    element(where, 'div', r.locality);
+    element(where, 'small', r.kind);
+    const detail = element(row, 'div');
+    const evidence = element(detail, 'p');
+    const parts = r.evidence.split(/\[([^\]]+)\]\(<(https:\/\/[^>]+)>\)/g);
+    for (let i = 0; i < parts.length; i += 3) {
+      evidence.append(parts[i]);
+      if (parts[i+1]) element(evidence, 'a', parts[i+1], parts[i+2]);
+    }
+    if (/^https?:\/\//.test(r.source)) element(element(detail, 'small'), 'a', r.reference, r.source);
+    // Many Wikimedia filenames identify the original digitized volume.
+    const volume = r.source.match(/%28IA_([a-zA-Z0-9_.-]+)%29\.pdf/);
+    if (volume) {
+      element(element(detail, 'small'), 'a', 'Alternate scan at Internet Archive',
+        'https://archive.org/details/' + volume[1]);
+    }
+    return {row, r, text:fold([r.name, r.aliases, r.locality, r.kind].join(' '))};
+  }
+
+  Promise.all(Object.keys(areas).map(readArea)).then(groups => {
+    const items = groups.flat().sort((a,b) => a.name.localeCompare(b.name, 'en')).map(render);
+    function filter() {
+      const terms = fold(query.value.trim()).split(/\s+/);
+      let count = 0;
+      for (const {row, r, text} of items) {
+        row.hidden = (region.value && region.value !== r.area) ||
+          (statusFilter.value && statusFilter.value !== r.decision) ||
+          !terms.every(term => text.includes(term));
+        if (!row.hidden) count++;
+      }
+      summary.textContent = count + ' of ' + items.length + ' records';
+    }
+    for (const input of [query, region, statusFilter]) input.addEventListener('input', filter);
+    filter();
+  }).catch(() => {
+    summary.textContent = 'Could not load the four registers. Open this page through the same local web server as the map.';
+  });
+</script>
+</html>

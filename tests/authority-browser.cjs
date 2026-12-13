@@ -9,10 +9,76 @@ async function main() {
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(process.env.MAP_URL || 'http://127.0.0.1:8417/', {waitUntil: 'domcontentloaded'});
     await page.waitForFunction(() => window.customPolygons?.length);
+
+    // Include records that never appear in the merged territory layer.
+    await page.evaluate(() => {
+      const seen = new Set();
+      const day = value => (value + '-01-01').slice(0, 10);
+      const side = ([x,y], [u,v], [s,t]) => (u-x)*(t-y) - (v-y)*(s-x);
+      const straddles = (a,b,c,d) => side(a,b,c)*side(a,b,d) < 0;
+      for (const {name, from, until, ring, url} of window.authorityRecords) {
+        const key = name + ' | ' + from;
+        if (seen.has(key)) throw Error('Duplicate title and start date for ' + key);
+        seen.add(key);
+        if (!/^https?:\/\//.test(url)) throw Error('Missing source for ' + key);
+        for (const value of until ? [from, until] : [from]) {
+          const iso = day(value);
+          if (!/^\d{4}(-\d\d){0,2}$/.test(value) || !Number.isFinite(Date.parse(iso)) ||
+              new Date(iso).toISOString().slice(0,10) !== iso) {
+            throw Error('Invalid date ' + value + ' for ' + key);
+          }
+        }
+        if (until && day(from) >= day(until)) throw Error('Empty or reversed interval for ' + key);
+        if (!ring) continue;
+        const n = ring.length;
+        if (n < 3 || ring.some(p => p.length !== 2 || !p.every(Number.isFinite))) {
+          throw Error('Invalid ring for ' + key);
+        }
+        for (let i = 0; i < n; i++) {
+          const a = ring[i], b = ring[(i+1)%n];
+          for (let j = i+2; j < n; j++) {
+            const c = ring[j], d = ring[(j+1)%n];
+            if (straddles(a,b,c,d) && straddles(c,d,a,b)) {
+              throw Error('Crossing edges ' + i + ' and ' + j + ' for ' + key);
+            }
+          }
+        }
+      }
+    });
     assert.equal(await page.locator('.authority-panel, .authority-shape').count(), 0);
     assert.equal(await page.locator('.leaflet-control-layers').getByText('Political authority at selected date').count(), 0);
 
     const periods = [
+      ['1694-01-01', 'Haverstraw • Johannes Minnie settlement', '#b32932'],
+      ['1681-06-03', 'Wallingford • town allotments from Whartons Brook to Pilgrims Harbor', '#b32932'],
+      ['1683-04-12', 'New Haven • administered town lands and commons', '#b32932'],
+      ['1642-05-28', 'Gloucester • Cape Ann east of the Annisquam', '#b32932'],
+      ['1672-05-25', 'Gloucester • western farms to Chebacco and Manchester', '#b32932'],
+      ['1697-06-27', 'Cortlandt • Croton trading place', '#b32932'],
+      ['1650-12-26', 'Woburn • township after the Charlestown exchange', '#b32932'],
+      ['1668-02-06', 'Concord Village • regulated common and farms', '#b32932'],
+      ['1684-08-24', 'Concord Village • northern confirmation', '#885a23'],
+      ['1681-01-01', 'Pompositticut • twelve foundation lots', '#b32932'],
+      ['1683-05-26', 'Stow • Assabet district under elected officers', '#b32932'],
+      ['1685-06-14', 'Manchaug • combined Stoughton and Dudley return', '#885a23'],
+      ['1688-07-13', 'New Oxford • village division east of the common way', '#b32932'],
+      ['1699-10-11', 'New Oxford • inhabitants petition through Laborie', '#b32932'],
+      ['1686-09-07', 'New Roxbury • Plaine Hill house lots', '#b32932'],
+      ['1690-03-28', 'Woodstock • confirmed New Roxbury government', '#b32932'],
+      ['1694-04-21', 'Woodstock • four-mile proprietary division', '#b32932'],
+      ['1697-06-27', 'St. George • Wading River to Seatuck addition', '#b32932'],
+      ['1677-01-01', 'Woodbury • households returning from Stratford', '#b32932'],
+      ['1685-11-12', 'Springfield • eastern district from Long Meadow to the Chicopee', '#b32932'],
+      ['1682-03-19', 'Suffield • town government east of the mountain', '#b32932'],
+      ['1683-05-26', 'Enfield • Freshwater plantation under the Springfield committee', '#b32932'],
+      ['1663-10-31', 'Hadley • General Court east-bank township', '#b32932'],
+      ['1673-05-17', 'Hadley • eastern bounds measured from the meetinghouse', '#b32932'],
+      ['1670-06-10', 'Hatfield • six-mile township west of the river', '#b32932'],
+      ['1685-11-21', 'Northampton • west-bank township after the falls survey', '#b32932'],
+      ['1674-04-20', 'Mattampash • Mattawompe’s deed above Mashalisk’s tract', '#885a23'],
+      ['1672-10-21', 'Hatfield • Sugarloaf Brook settlement', '#b32932'],
+      ['1685-04-18', 'Squakheag • west bank during resettlement', '#b32932'],
+      ['1685-04-18', 'Squakheag • east bank during resettlement', '#b32932'],
       ['1636-03-24', 'Mount Wollaston • Coddington and Quincy farms', '#b32932'],
       ['1638-05-26', 'Roxbury • Boston Neck to the Charles River', '#b32932'],
       ['1638-05-26', 'Dorchester • mainland between Roxbury Brook and the Neponset', '#b32932'],
@@ -112,7 +178,7 @@ async function main() {
       ['1643-01-01', 'Sholan • Nashaway agreement near Lancaster', '#885a23'],
       ['1659-07-24', 'Wyandanch and family • disputed Gardiner deed', '#885a23'],
       ['1665-11-20', 'Shattockquis • Quaboag deed near Brookfield', '#885a23'],
-      ['1674-04-10', 'Mashalisk • east-bank deed above Hadley', '#885a23'],
+      ['1674-04-20', 'Mashalisk • east-bank deed above Hadley', '#885a23'],
       ['1635-09-12', 'Concord • original Musketaquid township', '#b32932'],
       ['1636-03-13', 'Watertown • Charles River settlement and town lands', '#b32932'],
       ['1665-03-09', 'Dedham • Charles River village and home lots', '#b32932'],
@@ -127,8 +193,8 @@ async function main() {
       ['1665-03-09', 'Scituate • North River and Indian Head Pond township', '#b32932'],
       ['1665-03-09', 'Weymouth • North Weymouth settlement', '#b32932'],
       ['1665-03-09', 'Nonotuck west-bank deed • Northampton', '#885a23'],
-      ['1665-03-09', 'Nolwotogg east-bank deed • Hadley', '#885a23'],
-      ['1665-03-09', 'Cappowoungonuck to Mincomonk deed • Hatfield', '#885a23'],
+      ['1659-01-04', 'Nolwotogg east-bank deed • Hadley', '#885a23'],
+      ['1660-07-20', 'Cappowoungonuck to Mincomonk deed • Hatfield', '#885a23'],
       ['1673-01-01', 'Dedham proprietors’ initial grant • Deerfield', '#885a23'],
       ['1670-04-24', 'Westfield • surveyed Woronoco township', '#b32932'],
       ['1673-01-01', 'Town of Deerfield', '#b32932'],
@@ -231,7 +297,7 @@ async function main() {
       ['1654-01-01', 'Northampton • first home-lot district', '#b32932'],
       ['1661-01-01', 'West Hadley • Hatfield home lots', '#b32932'],
       ['1663-01-01', 'Hadley • West Street home-lot district', '#b32932'],
-      ['1670-05-21', 'Hatfield • independent town core', '#b32932'],
+      ['1670-06-10', 'Hatfield • independent town core', '#b32932'],
       ['1659-06-21', 'Coquinaquand • Atherton north purchase at Quidnessett', '#885a23'],
       ['1659-07-14', 'Coquinaquand • Atherton south purchase at Boston Neck', '#885a23'],
       ['1662-05-03', 'Connecticut • overlapping Narragansett Country claim', '#60447f'],
@@ -317,6 +383,10 @@ async function main() {
     // Test the visible village marker against its own dated territory. Two
     // Southampton dates exercise the move away from Old Town Pond.
     for (const [date, village, district] of [
+      ['1686-09-07', 'Woodstock, CT', 'New Roxbury • Plaine Hill house lots'],
+      ['1690-04-01', 'Woodstock, CT', 'Woodstock • confirmed New Roxbury government'],
+      ['1688-07-13', 'Oxford, MA', 'New Oxford • village division east of the common way'],
+      ['1699-10-11', 'Oxford, MA', 'New Oxford • inhabitants petition through Laborie'],
       ['1640-06-30', 'Southampton, NY', 'Southampton • Old Town Pond settlement'],
       ['1648-12-31', 'Southampton, NY', 'Southampton • Main Street home lots'],
       ['1644-06-28', 'Branford, CT', 'Branford at Totoket town settlement'],
@@ -342,7 +412,23 @@ async function main() {
     }
 
     // Inspect the visible merged fill, including holes, separately from clickable records.
-    for (const [day, expected] of [
+    const olderSites = [[5812,3793],[5908,3776],[5150,4020],[4765,4014],[4926,2570],
+      [5345,3460],[1926,6121],[2101,5906],[5532,3837],[5131,3602]];
+    const northfield = [[3266,2610],[3250,2700]];
+    const additions = [[3060,3400],[2800,3550],[2860,4270],[4220,3909],[4000,4420],
+      [4930,3111],[4855,3202],[694,5944],[2680,6739],[1895,5280]];
+    // Mayanexet, Quanesusset, Nashoba Fort and the two Nashoba locality labels.
+    const retained = [[4114,4226],[4292,4366],[4942,3048],[4954,3073],[4926,3050]];
+    for (const [day, expected, sites = olderSites] of [
+      ['1675-09-15', [true,false], northfield],
+      ['1675-09-16', [false,false], northfield],
+      ['1685-04-18', [true,false], northfield],
+      ['1685-06-06', [true,true], northfield],
+      ['1688-08-26', [false,false], northfield],
+      ['1697-06-26', [false,false], additions.slice(7,9)],
+      ['1697-06-27', [true,true], additions.slice(7,9)],
+      ['1700-12-31', additions.map(() => true), additions],
+      ['1700-12-31', retained.map(() => false), retained],
       ['1640-06-18', [false, false]], ['1640-06-19', [true, true]],
       ['1675-12-31', [true, true, true, true, true, false]],
       ['1676-04-09', [true, true, false, false, false, false]],
@@ -352,15 +438,12 @@ async function main() {
       ['1700-12-31', [true, true, true, true, true, true, false, false, false, false]],
     ]) {
       await page.locator('#map-date').fill(day);
-      const coverage = await page.evaluate(() => {
+      const coverage = await page.evaluate(sites => {
         const red = territoryMarkersLayer.getLayers().find(layer =>
           layer.options.interactive === false && layer.options.fillColor === '#b32932' && layer.options.fillOpacity > 0);
         const polygons = red.getLatLngs().map(polygon =>
           polygon.map(ring => ring.map(vertex => map.project(vertex, 5))));
-        // Weymouth, Hingham, Wrentham, Mendon, Dunstable, Cambridge Village,
-        // Golden Hill, Coram, Ponkapoag and Natick, in zoom-5 artwork pixels.
-        return [[5812,3793],[5908,3776],[5150,4020],[4765,4014],[4926,2570],
-          [5345,3460],[1926,6121],[2101,5906],[5532,3837],[5131,3602]].map(([x,y]) =>
+        return sites.map(([x,y]) =>
           polygons.some(polygon => polygon.reduce((inside, ring) => {
             for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
               const a = ring[i], b = ring[j];
@@ -368,7 +451,7 @@ async function main() {
             }
             return inside;
           }, false)));
-      });
+      }, sites);
       assert.deepEqual(coverage.slice(0, expected.length), expected, 'English footprint on ' + day);
     }
 
@@ -435,7 +518,100 @@ async function main() {
       assert.equal(actual, opacity, day);
     }
     await page.evaluate(() => map.fire('click', {latlng: map.getCenter()}));
+    assert.deepEqual(await page.evaluate(() => allTextLabels
+      .filter(m => m._overlayName === 'Tribes' && m.updateDestructionFade)
+      .map(m => m._data.text)), []);
+    // Check the rendered pair as well as layer membership. A date change
+    // while Settlements is off must not bring hidden features onto the map.
+    const villagePair = () => page.evaluate(() => {
+      const symbol = allMarkers.find(m => m._data?.name === 'Wepowaug');
+      const label = allTextLabels.find(m => m._data.text === 'Wepowaug');
+      return [symbol, label].map(m => m._icon ? Number(getComputedStyle(m._icon).opacity) : null);
+    });
+    const settlementsOn = await page.evaluate(() => map.hasLayer(Settlements));
+    await page.evaluate(() => { map.addLayer(Settlements); });
+    await page.locator('#map-date').fill('1660-01-29');
+    assert.deepEqual(await villagePair(), [0.5, 0.5]);
+    await page.evaluate(() => { map.removeLayer(Settlements); });
+    await page.locator('#map-date').fill('1660-02-14');
+    await page.evaluate(() => { map.addLayer(Settlements); });
+    assert.deepEqual(await villagePair(), [null, null]);
+    await page.locator('#map-date').fill('1659-12-31');
+    assert.deepEqual(await villagePair(), [1, 1]);
+    if (!settlementsOn) await page.evaluate(() => { map.removeLayer(Settlements); });
+    // Check the entire reviewed inventory, including rows expected to stay visible.
+    const register = require('node:fs').readFileSync(
+      require('node:path').join(__dirname, '../reports/native-village-register.csv'), 'utf8');
+    const audit = await page.evaluate(csv => {
+      const rows = csv.trim().split(/\r?\n/).slice(1).map(parseCsvRow);
+      const icons = new Set(['settlement', 'capital', 'forts', 'wigwam', 'camps']);
+      const remaining = new Set(allMarkers.filter(m => icons.has(m._data?.icon)));
+      const errors = [];
+      for (const row of rows) {
+        const [id, icon, name, lat, lng, , , site, action, start, end] = row;
+        const m = [...remaining].find(m => m._data.icon === icon &&
+          m._data.name.trim() === name && m._data.lat === +lat && m._data.lng === +lng);
+        if (!m || !remaining.delete(m)) {
+          errors.push('Missing feature ' + id);
+          continue;
+        }
+        if (Boolean(m.updateDestructionFade) !== (action !== 'Keep')) errors.push('Fade ' + id);
+        if (site) {
+          const rule = villageOccupationBreaks[site];
+          if (rule?.fadeFrom !== start || (rule.returnFrom || '') !== end) errors.push('Dates ' + id);
+          if (rule?.news && timelineNews.get(start)?.get(rule.news) !== rule.source) errors.push('Citation ' + id);
+        }
+      }
+      return {count: rows.length, remaining: remaining.size, errors};
+    }, register);
+    assert.deepEqual(audit, {count: 553, remaining: 0, errors: []});
+
+    // Source coordinates distinguish repeated names and the anonymous sites.
+    const villageSites = [
+      ['Passanageset', '1620-01-01', [18.812717856407776, 72.57568359375001], [19.64256946203327, 71.49903267826588]],
+      ['Pamet palisade', '1620-12-01', [-5.8127569137510084, 143.3276367140934], null],
+      ['Moswetuset', '1634-01-01', [22.431304682863786, 70.55422078053705], [22.471919044631637, 69.91697678622356]],
+      ['Musquantum', '1634-01-01', [22.776181505086505, 71.45507812500001], null],
+      ['Nonantum', '1652-01-01', [23.221154981846556, 58.82080078125001], [24.226982532410496, 57.85400388641119]],
+      ['Nayack', '1653-01-01', [-80.90066856076275, -162.00439453125003], [-80.71109268759261, -162.81738281250003]],
+      ['Penobscot', '1675-07-01', [27.0982539061379, 38.03466796875001], [27.896987499832555, 36.869213245927774]],
+      ['Whipsuppenike', '1676-01-01', [28.979230834652927, 32.56347669475885], [29.743477300551824, 30.827636911847904]],
+      ['Okommakamesit', '1676-01-01', [27.466539645294674, 31.35498069359003], [28.284951553591984, 29.794921844580458]],
+      ['Waushacum', '1677-01-01', [33.37641235124679, 14.831542968750002], [34.016241889667036, 13.688964843750002]],
+      ['Pakachoag', '1677-01-01', [16.846605106396304, 10.898437500000002], [17.035777250427195, 9.42626953125]],
+      ['Maanexit', '1677-01-01', [-5.725311447610142, 1.0766601562500002], [-4.653124537311702, 0.4193294401477488]],
+      ['Quinnatisset', '1677-01-01', [-11.759814674441921, 8.613281250000002], [-11.69560464311918, 7.517656097640383]],
+    ];
+    for (const [site, start, point, title] of villageSites) {
+      const checks = site === 'Nayack'
+        ? [[-1, 1], [16, 0.75], [32, 0.5], [9800, 0.5], [-1, 1]]
+        : [[-1, 1], [16, 0.5], [32, null], [-1, 1]];
+      for (const [offset, expected] of checks) {
+        const day = new Date(Date.parse(start) + offset * 86400000).toISOString().slice(0, 10);
+        await page.locator('#map-date').fill(day);
+        const actual = await page.evaluate(([point, title]) => {
+          function opacity(layerList, [lat, lng]) {
+            const layer = layerList.find(m => m._data?.lat === lat && m._data.lng === lng);
+            if (!layer?.updateDestructionFade) return 'unmatched';
+            return (layer._overlayLayer || map).hasLayer(layer) ? layer.options.opacity : null;
+          }
+          return [opacity(allMarkers, point), title && opacity(allTextLabels, title)];
+        }, [point, title]);
+        assert.deepEqual(actual, [expected, title ? expected : null], site + ' on ' + day);
+      }
+    }
+    assert.deepEqual(await page.evaluate(() => [
+      allMarkers.filter(m => m.updateDestructionFade).length,
+      allTextLabels.filter(m => m.updateDestructionFade).length,
+    ]), [30, 23]);
     const occupationChecks = [
+      ['Menameset', '1675-09-17', 0.5], ['Menameset', '1675-10-03', null], ['Menameset', '1676-03-01', 1],
+      ['Fort Hill', '1637-06-19', 1], ['Fort Hill', '1637-07-06', 0.5], ['Fort Hill', '1637-07-22', null],
+      ['Menunketuck', '1642-01-17', 0.5], ['Menunketuck', '1642-02-02', null],
+      ['Wepowaug', '1660-01-29', 0.5], ['Wepowaug', '1660-02-14', null],
+      ['Nonotuck', '1675-09-19', 0.5], ['Nonotuck', '1675-10-05', null],
+      ['Nipsachuck', '1676-07-28', 0.5], ['Nipsachuck', '1676-08-13', null],
+      ['Nashobah', '1678-01-01', 1],
       ['Patuxet', '1620-01-17', 0.5], ['Patuxet', '1620-02-02', null],
       ['Pocumtuck', '1665-03-09', null], ['Pocumtuck', '1676-01-01', 1],
       ['Natick', '1675-11-08', 1], ['Natick', '1675-11-25', 0.5], ['Natick', '1675-12-11', null], ['Natick', '1676-05-01', 1],
@@ -453,6 +629,12 @@ async function main() {
         .filter(marker => marker._data?.name?.trim() === name && marker.updateDestructionFade)
         .map(marker => (marker._overlayLayer || map).hasLayer(marker) ? marker.options.opacity : null), name);
       assert.ok(values.length && values.every(value => value === opacity), name + ' on ' + day);
+      const labels = await page.evaluate(name => allTextLabels
+        .filter(m => m._data.text.trim() === name && (m._overlayName === 'Settlements' || name === 'Hassanamesit'))
+        .map(m => (m._overlayLayer || map).hasLayer(m) ? m.options.opacity : null), name);
+      if (!['Fort Hill', 'Menunketuck', 'Natick'].includes(name)) {
+        assert.deepEqual(labels, [opacity], name + ' label on ' + day);
+      }
     }
     assert.equal(await page.locator('.authority-popup').count(), 0);
     assert.equal(await page.evaluate(() => allMarkers.filter(marker =>
@@ -469,6 +651,8 @@ async function main() {
       ['Middleborough, MA', '1675-10-01', null], ['Middleborough, MA', '1677-07-07', 1],
       ['Deerfield, MA', '1675-11-01', null], ['Deerfield, MA', '1682-01-01', 1],
       ['Lancaster, MA', '1676-04-01', null], ['Lancaster, MA', '1681-01-01', 1],
+      ['Oxford, MA', '1696-09-03', 1], ['Oxford, MA', '1697-05-01', null],
+      ['Oxford, MA', '1699-10-11', 1], ['Northfield, MA', '1690-06-01', 1],
       ['Northfield, MA', '1676-01-01', null], ['Northfield, MA', '1683-01-01', 1],
       ['Northfield, MA', '1700-12-31', null], ['Northfield, MA', '1675-08-31', 1],
     ]) {
@@ -503,18 +687,18 @@ async function main() {
     const deeds = menu.locator('label').filter({hasText: 'Land deeds and claims'}).locator('input');
     assert.equal(await deeds.isChecked(), false);
     await deeds.check();
-    const hasDeed = (title, isBoundary = false) => page.evaluate(({title, isBoundary}) => {
+    const hasDeed = (title, segments = 0) => page.evaluate(({title, segments}) => {
       let found = false;
       map.eachLayer(layer => {
         if (!(layer instanceof L.Polyline) || layer.options.color !== '#885a23') return;
-        if (isBoundary === (layer instanceof L.Polygon)) return;
+        if (Boolean(segments) === (layer instanceof L.Polygon)) return;
         const content = layer.getPopup()?.getContent();
         if (typeof content !== 'function' || content().querySelector('strong')?.textContent !== title) return;
-        found = !isBoundary || layer.getLatLngs().length === 2 &&
+        found = !segments || layer.getLatLngs().length === segments &&
           layer.getLatLngs().every(segment => Array.isArray(segment) && segment.length >= 2);
       });
       return found;
-    }, {title, isBoundary});
+    }, {title, segments});
     const hitherWoods = 'Hither Woods transaction';
     const nineScore = 'Nine-score-acre purchase';
     const hartford = 'Hartford • Massecup and fellow signatories confirm Sequassen’s grant';
@@ -531,20 +715,28 @@ async function main() {
     await page.locator('#map-date').fill('1670-12-11');
     assert.equal(await hasDeed(nineScore), true);
     await page.waitForFunction(() => hudsonExtension.getElement()?.naturalWidth > 0);
-    for (const [title, before, start] of [
-      ['Rombout Patent (Rumbout) • eastern Hudson bank', '1685-10-26', '1685-10-27'],
-      ['Cortlandt Manor patent', '1697-06-26', '1697-06-27'],
+    for (const [title, before, start, segments] of [
+      ['Rombout Patent (Rumbout) • eastern Hudson bank', '1685-10-26', '1685-10-27', 2],
+      ['Cortlandt Manor patent', '1697-06-26', '1697-06-27', 3],
     ]) {
       await page.locator('#map-date').fill(before);
-      assert.equal(await hasDeed(title, true), false);
+      assert.equal(await hasDeed(title, segments), false);
       await page.locator('#map-date').fill(start);
-      assert.equal(await hasDeed(title, true), true);
+      assert.equal(await hasDeed(title, segments), true);
     }
     await menu.hover();
     await deeds.uncheck();
     assert.equal(await hasDeed(nineScore), false);
 
     const transitions = await page.evaluate(() => {
+      for (const record of window.authorityRecords) {
+        if (record.timelineEvent || ['claim', 'deed-extent', 'territorial-claim', 'royal-district', 'historical-map'].includes(record.status)) {
+          const title = record.name + ' — ' + record.detail;
+          if (timelineNews.get(record.from)?.get(title) !== record.url) {
+            throw Error('Missing timeline citation for ' + record.name);
+          }
+        }
+      }
       const records = window.authorityRecords.filter(record => record.ring &&
         (['english', 'dutch'].includes(record.status) || record.territoryLabel));
       const normalize = value => (value + '-01-01').slice(0, 10);

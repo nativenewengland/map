@@ -23,7 +23,7 @@ var tiles = L.tileLayer('map/{z}/{x}/{y}.jpg', {
 
 // The source artwork is a 32-by-32 tile sheet at zoom 5.
 var artworkBounds = L.latLngBounds(map.unproject([0, 8192], 5), map.unproject([8192, 0], 5));
-map.fitBounds(L.latLngBounds(map.unproject([0, 7550], 5), map.unproject([7750, 2050], 5)), { padding: [20, 35] });
+map.fitBounds(L.latLngBounds(map.unproject([0, 7550], 5), map.unproject([7750, 2050], 5)), { padding: [20, 35], animate: false });
 map.createPane('vectorGeography').style.zIndex = 205;
 function geographyLayer(file, order) {
   // Each SVG spans 1024 master-artwork units, one world tile at zoom 3.
@@ -1512,92 +1512,49 @@ function rescaleIcons() {
   });
 }
 
-function rescaleTextLabels() {
+// Leaflet recreates the icon when a layer returns. Scale just that title
+// so adding hundreds of reference names does not rescan the entire map.
+function rescaleTextLabel(m) {
+  if (!m._icon) return;
   var scale = Math.pow(2, map.getZoom() - baseZoom);
-  allTextLabels.forEach(function (m) {
-    if (m._icon) {
-      var inner = m._icon.querySelector('.text-label__inner');
-      if (!inner) {
-        return;
+  var span = m._icon.querySelector('span');
+  if (span) {
+    span.style.fontSize = m._baseFontSize * scale + 'px';
+    span.style.letterSpacing = (m._baseLetterSpacing || 0) * scale + 'px';
+  } else {
+    var svg = m._icon.querySelector('svg');
+    if (svg) {
+      var text = svg.querySelector('text');
+      if (text) {
+        text.style.fontSize = m._baseFontSize * scale + 'px';
+        text.style.letterSpacing = (m._baseLetterSpacing || 0) * scale + 'px';
       }
-      inner.style.transformOrigin = 'top left';
-      inner.style.transform = 'scale(' + scale + ')';
-    }
-  });
-}
-function rescaleTextLabels() {
-  var scale = Math.pow(2, map.getZoom() - baseZoom);
-  allTextLabels.forEach(function (m) {
-    if (m._icon) {
-      var span = m._icon.querySelector('span');
-      if (span) {
-        span.style.fontSize = m._baseFontSize * scale + 'px';
-        span.style.letterSpacing = (m._baseLetterSpacing || 0) * scale + 'px';
-      } else {
-        var svg = m._icon.querySelector('svg');
-        if (svg) {
-          var text = svg.querySelector('text');
-          if (text) {
-            text.style.fontSize = m._baseFontSize * scale + 'px';
-            text.style.letterSpacing = (m._baseLetterSpacing || 0) * scale + 'px';
-          }
-          if (m._baseSvgWidth) {
-            var scaledSvgWidth = m._baseSvgWidth * scale;
-            svg.setAttribute('width', scaledSvgWidth);
-            svg.style.width = scaledSvgWidth + 'px';
-          }
-          if (m._baseSvgHeight || m._baseFontSize) {
-            var baseHeight = m._baseSvgHeight || m._baseFontSize;
-            var scaledSvgHeight = baseHeight * scale;
-            svg.setAttribute('height', scaledSvgHeight);
-            svg.style.height = scaledSvgHeight + 'px';
-          }
-          if (m._baseCurve) {
-            var path = svg.querySelector('path');
-            if (path) {
-              var width = (m._basePathWidth || 0) * scale;
-              var r = Math.abs(m._baseCurve) * scale;
-              var sweep = m._baseCurve > 0 ? 0 : 1;
-              path.setAttribute('d', 'M0,0 A' + r + ',' + r + ' 0 0,' + sweep + ' ' + width + ',0');
-            }
-          }
+      if (m._baseSvgWidth) {
+        var scaledSvgWidth = m._baseSvgWidth * scale;
+        svg.setAttribute('width', scaledSvgWidth);
+        svg.style.width = scaledSvgWidth + 'px';
+      }
+      if (m._baseSvgHeight || m._baseFontSize) {
+        var baseHeight = m._baseSvgHeight || m._baseFontSize;
+        var scaledSvgHeight = baseHeight * scale;
+        svg.setAttribute('height', scaledSvgHeight);
+        svg.style.height = scaledSvgHeight + 'px';
+      }
+      if (m._baseCurve) {
+        var path = svg.querySelector('path');
+        if (path) {
+          var width = (m._basePathWidth || 0) * scale;
+          var r = Math.abs(m._baseCurve) * scale;
+          var sweep = m._baseCurve > 0 ? 0 : 1;
+          path.setAttribute('d', 'M0,0 A' + r + ',' + r + ' 0 0,' + sweep + ' ' + width + ',0');
         }
-      }
-    }
-  });
-}
-
-// Parse a single CSV row into an array of values
-function parseCsvRow(line) {
-  var result = [];
-  var cur = '';
-  var inQuotes = false;
-  for (var i = 0; i < line.length; i++) {
-    var ch = line[i];
-    if (inQuotes) {
-      if (ch === '"') {
-        if (line[i + 1] === '"') {
-          cur += '"';
-          i++;
-        } else {
-          inQuotes = false;
-        }
-      } else {
-        cur += ch;
-      }
-    } else {
-      if (ch === '"') {
-        inQuotes = true;
-      } else if (ch === ',') {
-        result.push(cur);
-        cur = '';
-      } else {
-        cur += ch;
       }
     }
   }
-  result.push(cur);
-  return result;
+}
+
+function rescaleTextLabels() {
+  allTextLabels.forEach(rescaleTextLabel);
 }
 
 // Convert the CSV text into feature objects
@@ -1605,47 +1562,7 @@ function loadFeaturesFromCSV(text) {
   var markers = [];
   var textLabels = [];
   var polygons = [];
-  var source = (text || '').trim();
-  if (!source) {
-    return { markers: markers, textLabels: textLabels, polygons: polygons };
-  }
-
-  var rows = [];
-  var current = '';
-  var inQuotes = false;
-
-  for (var i = 0; i < source.length; i++) {
-    var ch = source[i];
-    if (ch === '"') {
-      if (inQuotes) {
-        if (source[i + 1] === '"') {
-          current += '""';
-          i += 1;
-        } else {
-          inQuotes = false;
-          current += ch;
-        }
-      } else {
-        inQuotes = true;
-        current += ch;
-      }
-    } else if (!inQuotes && (ch === '\n' || ch === '\r')) {
-      rows.push(current);
-      current = '';
-      if (ch === '\r' && source[i + 1] === '\n') {
-        i += 1;
-      }
-    } else {
-      current += ch;
-    }
-  }
-  if (current.length > 0 || rows.length === 0) {
-    rows.push(current);
-  }
-
-  rows.slice(1).forEach(function (line) {
-    if (!line.trim()) return;
-    var cols = parseCsvRow(line);
+  parseCsvRows(text).slice(1).forEach(function (cols) {
     var type = cols[0];
     if (type === 'marker') {
       markers.push({
@@ -2022,6 +1939,7 @@ function moveTextLabelToOverlay(labelMarker, overlayName) {
     labelMarker.addTo(map);
   }
   labelMarker._overlayLayer = newLayer || null;
+  labelMarker.updateDestructionFade?.(dateField.value);
   labelMarker._overlayName = normalized;
   if (labelMarker._data) {
     labelMarker._data.overlay = normalized;
@@ -2029,6 +1947,9 @@ function moveTextLabelToOverlay(labelMarker, overlayName) {
 }
 
 function detachTextLabel(labelMarker) {
+  if (labelMarker.destructionDateListener) {
+    document.removeEventListener('mapdatechange', labelMarker.destructionDateListener);
+  }
   if (!labelMarker) return;
   if (labelMarker._overlayLayer) {
     labelMarker._overlayLayer.removeLayer(labelMarker);
@@ -2042,23 +1963,171 @@ function detachTextLabel(labelMarker) {
 // Month-only evidence uses the start of the month. Year ranges use the
 // following January for an end attested only by the end of the year.
 const villageOccupationBreaks = {
+  // Approximate dates and site matches are documented in reports/native-village-occupation-audit.md.
+  'Passanageset': {
+    icon: 'settlement', fadeFrom: '1620-01-01',
+    labelName: 'Passonagessit', labelPoint: [19.64256946203327, 71.49903267826588],
+    news: 'During the 1616–19 epidemic, Chickataubut moved survivors from the seasonal site at Passanageset to Moswetuset.',
+    source: 'https://passanageset.org/wp-content/uploads/2017/02/Quincy-4-signs-6-11-15BB.pdf#page=3',
+  },
+  'Pamet palisade': {
+    icon: 'forts', fadeFrom: '1620-12-01',
+    markerName: 'Unknown Fort or Palisade Village', point: [-5.8127569137510084, 143.3276367140934],
+    labelName: null,
+    news: 'By November 1620 visitors to the Pamet River described a ruined palisade. Its builders and last year of use are unknown. The nearby village has a separate history.',
+    source: 'https://tile.loc.gov/storage-services/public/gdcmassbookdig/chroniclesofpilg00you/chroniclesofpilg00you_bw.pdf#page=160',
+  },
+  'Moswetuset': {
+    icon: 'capital', fadeFrom: '1634-01-01',
+    labelName: 'Moswetuset', labelPoint: [22.471919044631637, 69.91697678622356],
+    news: 'After the 1633 epidemic, Cutshamekin brought survivors from Squantum to a village on the Neponset. The date approximates the move from the Hummock and nearby settlement.',
+    source: 'https://static1.squarespace.com/static/5beaf0f075f9ee1548698279/t/63e6565342f5a25bcdc30011/1676039790242/Mattapan%2BNeighborhood%2BStudy.docx.pdf#page=22',
+  },
+  'Musquantum': {
+    icon: 'settlement', fadeFrom: '1634-01-01',
+    labelName: null,
+    source: 'https://static1.squarespace.com/static/5beaf0f075f9ee1548698279/t/63e6565342f5a25bcdc30011/1676039790242/Mattapan%2BNeighborhood%2BStudy.docx.pdf#page=22',
+  },
+  'Nonantum': {
+    icon: 'settlement', fadeFrom: '1652-01-01',
+    markerName: 'Marker', point: [23.221154981846556, 58.82080078125001],
+    labelName: 'Nonatum', labelPoint: [24.226982532410496, 57.85400388641119],
+    news: 'The Nonantum congregation moved to Natick in 1651. This marks the move of the settlement, not an end to Native use of the Charles River.',
+    source: 'https://www.newtonma.gov/home/showpublisheddocument/111034/638303066558370000#page=1',
+  },
+  'Nayack': {
+    icon: 'settlement', fadeFrom: '1653-01-01', remainingOpacity: 0.5,
+    news: 'Most Nayack residents moved from western Long Island to Staten Island in 1652. The dimmed village indicates continuing residence, documented again in 1679.',
+    source: 'https://s-media.nyc.gov/agencies/lpc/arch_reports/913.pdf#page=13',
+  },
+  'Penobscot': {
+    icon: 'settlement', fadeFrom: '1675-07-01',
+    news: 'At the outbreak of war in 1675, Tantamous moved from Nobscot Hill to Natick for protection. This marker represents his household at the hill.',
+    source: 'https://exhibitions.framinghamhistory.org/home/watched-and-worried/reverberations/today/',
+  },
+  'Whipsuppenike': {
+    icon: 'settlement', fadeFrom: '1676-01-01',
+    news: 'In early winter 1675, English authorities forcibly moved residents of the Marlborough praying community to Deer Island.',
+    source: 'https://www.marlborough-ma.gov/477/The-Lords-of-Whipsuppenike',
+  },
+  'Okommakamesit': {
+    icon: 'settlement', fadeFrom: '1676-01-01',
+    markerName: 'Marker', point: [27.466539645294674, 31.35498069359003],
+    news: 'Okommakamesit residents left for Marlborough before their forced removal. The two local symbols refer to the same displacement.',
+    source: 'https://exhibitions.framinghamhistory.org/home/watched-and-worried/reverberations/false-amnesty/',
+  },
+  'Waushacum': {
+    icon: 'capital', fadeFrom: '1677-01-01',
+    markerName: 'marker', point: [33.37641235124679, 14.831542968750002],
+    news: 'The war dispersed the communities at Waushacum, Pakachoag, Maanexit and Quinnatisset during 1675–76. Families retained connections and land rights in the region.',
+    source: 'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/regional-reports/archives/CentralMA.pdf#page=67',
+  },
+  'Pakachoag': {
+    icon: 'settlement', fadeFrom: '1677-01-01',
+    markerName: 'Marker', point: [16.846605106396304, 10.898437500000002],
+    labelName: 'Pakachoag', labelPoint: [17.035777250427195, 9.42626953125],
+    source: 'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/regional-reports/archives/CentralMA.pdf#page=67',
+  },
+  'Maanexit': {
+    icon: 'settlement', fadeFrom: '1677-01-01',
+    source: 'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/regional-reports/archives/CentralMA.pdf#page=67',
+  },
+  'Quinnatisset': {
+    icon: 'settlement', fadeFrom: '1677-01-01',
+    source: 'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/regional-reports/archives/CentralMA.pdf#page=67',
+  },
+  'Fort Hill': {
+    icon: 'forts', point: [-59.05189565078284, -10.238752004857291], fadeFrom: '1637-06-20',
+    news: 'In the weeks after Mistick, Sassacus and his followers left Weinshauks (Fort Hill). Accounts report that the village burned.',
+    source: 'https://pequotwar.org/about/',
+  },
+  Menameset: {
+    icon: 'settlement', fadeFrom: '1675-09-01', returnFrom: '1676-03-01',
+    news: 'In August 1675 English forces found Menameset deserted and burned the dwellings. The locality was used again during the war.',
+    source: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/America/United_States/_Topics/history/_Texts/EAMKPW/6%2A.html',
+    returnNews: 'By late February 1676, Native families and captives were again at Menameset. The camp may have occupied a different part of the locality.',
+    returnSource: 'https://www.nipmuck.org/fileadmin/files/Documents/Articles/indian_names_worc..pdf#page=27',
+  },
+  Menunketuck: {
+    icon: 'settlement', fadeFrom: '1642-01-01',
+    news: 'In 1641 Shaumpishuh’s band left the Kuttawo village for Totoket and Mioonkhtuck. Families continued to visit their homeland.',
+    source: 'https://guilfordartcenter.org/call-for-artists-shaumpishuh-statue-committee/',
+  },
+  Wepowaug: {
+    icon: 'settlement', fadeFrom: '1660-01-13',
+    news: 'By the Indian Neck agreement, residents of the central Wepowaug village had moved to the Neck. The move occurred after 1639. Other villages continued.',
+    source: 'https://portal.ct.gov/-/media/CSC/3_Petitions-medialibrary/Petitions_MediaLibrary/MediaPetitionNos1461-1470/PE1466/PetitionerSubmissions/Appendices/APPG.pdf#page=23',
+  },
+  Nonotuck: {
+    icon: 'settlement', fadeFrom: '1675-09-03',
+    news: 'In late August Old Style, Nonotuck families left the fortified settlement near Northampton. This marker represents the local settlement, not the wider homeland.',
+    source: 'https://historicnorthampton.org/topic/native-histories/nonotuck-to-northampton-recovering-indigenous-stories/',
+  },
+  Nipsachuck: {
+    icon: 'settlement', fadeFrom: '1676-07-12',
+    news: 'The July 1676 attack dispersed the Nipsachuck wartime camp. The date marks the camp’s dispersal, not an end to Native use of the area.',
+    source: 'https://preservation.ri.gov/sites/g/files/xkgbur406/files/pdfs_zips_downloads/survey_pdfs/north_smithfield.pdf#page=62',
+  },
   'Fort Mystic': {icon: 'forts', fadeFrom: '1637-06-05'},
   Patuxet: {icon: 'settlement', fadeFrom: '1620-01-01'}, // Epidemic of 1616–1619.
   Pocumtuck: {icon: 'capital', fadeFrom: '1665-02-01', returnFrom: '1676-01-01'},
   // Gookin dates the Natick embarkation to October 30 Old Style and
   // places the news of Hassanamesit’s displacement in early November Old Style.
   Natick: {icon: 'settlement', fadeFrom: '1675-11-09', returnFrom: '1676-05-01'},
-  Hassanamesit: {icon: 'settlement', fadeFrom: '1675-11-11', returnFrom: '1698-01-01'},
+  Hassanamesit: {icon: 'settlement', labelPoint: [11.82444165146143, 20.258782901989424], fadeFrom: '1675-11-11', returnFrom: '1698-01-01'},
   Peskeomskut: {icon: 'settlement', fadeFrom: '1676-05-29'},
   // Metacom’s party had withdrawn to Pocasset by June 30 Old Style.
   Montaup: {icon: 'settlement', fadeFrom: '1675-07-10'},
   // The visit documented Nashobah residents already in Concord.
-  Nashobah: {icon: 'settlement', fadeFrom: '1675-12-23'},
+  Nashobah: {
+    icon: 'settlement', fadeFrom: '1675-12-23', returnFrom: '1678-01-01',
+    returnNews: 'Some Nashobah survivors, including Sarah Doublet, returned to the area in 1677. The former population was not fully restored.',
+    source: 'https://www.littletonma.org/DocumentCenter/View/9934/MAPC-Orchard-Summary-Report---Final-7-25-25#page=12',
+  },
   // Gookin places the second flight a few days after the February 5 O.S. petition.
   Wamesit: {icon: 'settlement', fadeFrom: '1676-02-20', returnFrom: '1684-01-01'},
   // Morgan's Point locality. Other Noank markers have separate occupation histories.
   Noank: {icon: 'settlement', fadeFrom: '1666-01-01', point: [-60.29429873400916, -4.042968750000001]},
 };
+
+for (const period of Object.values(villageOccupationBreaks)) {
+  if (period.news) registerTimelineNews(period.fadeFrom, period.news, period.source);
+  if (period.returnNews) registerTimelineNews(period.returnFrom, period.returnNews, period.returnSource || period.source);
+}
+
+// Labels and symbols have independent Leaflet layers. Keep both on the
+// same timeline even when a layer is toggled off or the date runs backward.
+function bindVillageOccupation(marker) {
+  const data = marker._data;
+  const label = marker._markerType === 'text';
+  const name = (label ? data.text : data.name)?.trim();
+  // Anonymous symbols and variant spellings are registered by the exact
+  // source coordinates. A nearby or same-named feature is not enough.
+  const period = Object.entries(villageOccupationBreaks).find(([key, rule]) => {
+    const expected = label ? (rule.labelName === undefined ? key : rule.labelName) : (rule.markerName || key);
+    if (name !== expected) return false;
+    if (label ? data.overlay !== 'Settlements' && !rule.labelPoint : data.icon !== rule.icon) return false;
+    const point = label ? rule.labelPoint : rule.point;
+    return !point || (data.lat === point[0] && data.lng === point[1]);
+  })?.[1];
+  if (!period) return;
+
+  const start = Date.parse(period.fadeFrom);
+  marker.updateDestructionFade = date => {
+    const remaining = period.remainingOpacity ?? 0;
+    const opacity = remaining + (1 - remaining) * occupationFadeOpacity(date, start, period.returnFrom);
+    const layer = marker._overlayLayer || map;
+    if (!opacity) {
+      layer.removeLayer(marker);
+      return;
+    }
+    marker.setOpacity(opacity);
+    if (!layer.hasLayer(marker)) layer.addLayer(marker);
+  };
+  marker.destructionDateListener = event => marker.updateDestructionFade(event.detail);
+  document.addEventListener('mapdatechange', marker.destructionDateListener);
+  marker.updateDestructionFade(dateField.value);
+}
 
 function addMarkerToMap(data) {
   var icon = iconMap[data.icon] || WigwamIcon;
@@ -2088,24 +2157,7 @@ function addMarkerToMap(data) {
   customMarker._overlayName = overlayName;
   data.overlay = overlayName;
   customMarker._data = data;
-  const occupationBreak = villageOccupationBreaks[data.name?.trim()];
-  const site = occupationBreak?.point;
-  if (occupationBreak?.icon === data.icon && (!site || (site[0] === data.lat && site[1] === data.lng))) {
-    const fadeStart = Date.parse(occupationBreak.fadeFrom);
-    customMarker.updateDestructionFade = date => {
-      const opacity = occupationFadeOpacity(date, fadeStart, occupationBreak.returnFrom);
-      const layer = customMarker._overlayLayer || map;
-      if (opacity === 0) {
-        layer.removeLayer(customMarker);
-      } else {
-        customMarker.setOpacity(opacity);
-        if (!layer.hasLayer(customMarker)) layer.addLayer(customMarker);
-      }
-    };
-    customMarker.destructionDateListener = event => customMarker.updateDestructionFade(event.detail);
-    document.addEventListener('mapdatechange', customMarker.destructionDateListener);
-    customMarker.updateDestructionFade(dateField.value);
-  }
+  bindVillageOccupation(customMarker);
   customMarker.on('contextmenu', function () {
     detachMarker(customMarker);
     customMarkers = customMarkers.filter(function (m) {
@@ -2342,8 +2394,10 @@ function addTextLabelToMap(data) {
   }
   m._data = data;
   m._markerType = 'text';
+  bindVillageOccupation(m);
+  m.on('add', function () { rescaleTextLabel(m); });
   allTextLabels.push(m);
-  rescaleTextLabels();
+  rescaleTextLabel(m);
   return m;
 }
 
@@ -2367,7 +2421,8 @@ fetch('data/features.csv')
         customTextLabels.push(t);
         addTextLabelToMap(t);
       });
-      var focusNewHampshire = new URLSearchParams(window.location.search).get('region') === 'new-hampshire';
+      var params = new URLSearchParams(window.location.search);
+      var focusNewHampshire = params.get('region') === 'new-hampshire';
       var newHampshireBounds = L.latLngBounds([]);
       parsed.polygons.forEach(function (p) {
         customPolygons.push(p);
@@ -2376,6 +2431,21 @@ fetch('data/features.csv')
           newHampshireBounds.extend(polygon.getBounds());
         }
       });
+      // The research index supplies the locality to disambiguate repeated names.
+      var place = params.get('place');
+      if (place) {
+        var locality = params.get('locality');
+        var matches = allTextLabels.concat(allMarkers).filter(function (marker) {
+          var d = marker._data;
+          return d && (d.text || d.name) === place &&
+            (!locality || (d.subheader || '').endsWith(' · ' + locality)) && map.hasLayer(marker);
+        });
+        if (matches.length === 1) {
+          map.setView(matches[0].getLatLng(), 6, { animate: false });
+          matches[0].fire('click');
+          return;
+        }
+      }
       if (newHampshireBounds.isValid()) {
         map.fitBounds(newHampshireBounds, { padding: [24, 24] });
       }
@@ -3238,10 +3308,11 @@ const englishSettlementBreaks = {
   'Mendon, MA': [{fadeFrom: '1676-04-01', returnFrom: '1680-01-01'}],
   'Wrentham, MA': [{fadeFrom: '1676-04-09', returnFrom: '1680-08-31'}],
   'Middleborough, MA': [{fadeFrom: '1675-08-01', returnFrom: '1677-07-07'}],
+  'Oxford, MA': [{fadeFrom: '1696-09-04', returnFrom: '1699-10-11'}],
   'Northfield, MA': [
-    {fadeFrom: '1675-09-01', returnFrom: '1683-01-01'},
-    // Accounts place the second withdrawal between 1688 and 1690.
-    {fadeFrom: '1690-01-01'},
+    {fadeFrom: '1675-09-16', returnFrom: '1683-01-01'},
+    // Fourteen families remained in 1689. Use the county removal order (Temple & Sheldon p. 124).
+    {fadeFrom: '1690-07-05'},
   ],
 };
 

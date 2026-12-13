@@ -2,6 +2,8 @@
 // Points are approximate locality labels in the artwork's CRS, registered from
 // Census Gazetteer town locations or historical localities and checked against land.
 const additionalTownSources = {
+  "WDS": "https://ldsgenealogy.com/CT/books/History-of-Windham-County-Connecticut-Volume-I-1600-1760-part-3.htm",
+  "OXF": "https://archive.org/details/huguenotsinnipmu00dani/page/68/mode/2up",
   "DF": "https://www.historic-deerfield.org/wp-content/uploads/2023/10/2015_Deerfield_AR_web.pdf#page=4",
   "CH": "https://www.chatham-ma.gov/DocumentCenter/View/2046/Chatham-Survey-Plan---2015-PDF#page=5",
   "POC": "https://www.rihs.org/mssinv/Mss219.htm",
@@ -154,7 +156,7 @@ const additionalTowns = [
   ["Norwood","MA",1678,[12.34,56.338],"settled"],
   ["Oak Bluffs","MA",1642,[-53.252,107.402],"settled"],
   ["Orleans","MA",1693,[-24.75,147.25],"settled"],
-  ["Oxford","MA",1687,[9.015,4.131],"settled"],
+  ["Oxford","MA",1686,[7.92867,5.40527],"Huguenot plantation established according to Daniels","OXF"],
   ["Peabody","MA",1626,[44.59,75.059],"settled"],
   ["Pembroke","MA",1650,[0.264,87.231],"settled"],
   ["Plainville","MA",1661,[-4.434,44.517],"settled"],
@@ -240,7 +242,7 @@ const additionalTowns = [
   ["Waterbury","CT",1674,[-41.344,-79.849],"settled"],
   ["Danbury","CT",1685,[-50.681,-120.542],"settled"],
   ["Preston","CT",1686,[-48.458,-7.119],"town recorded"],
-  ["Woodstock","CT",1686,[-7.319,-7.778],"settled"],
+  ["Woodstock","CT",1686,[-14.09396,-4.21875],"New Roxbury settled on Plaine Hill","WDS"],
   ["Windham","CT",1686,[-31.691,-17.227],"settled"],
   ["Glastonbury","CT",1693,[-31.915,-42.363],"town recorded"],
   ["Colchester","CT",1699,[-44.84,-31.069],"settled"],

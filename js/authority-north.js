@@ -14,7 +14,6 @@
     ["1665-06-08",null,"New Hampshire","Half Moone Meadow • Richard Davenport meadow and upland grant","Massachusetts granted Davenport the previously surveyed meadow and 100 acres of adjoining upland on 29 May Old Style. Davenport’s petition reports that no earlier grant could be found in the court record. This order supplies title for the subsequent returns. The meadow was near the head of Naacook Brook.","167–168",null],
     ["1665-06-11",null,"New Hampshire","Half Moon Meadow • approved meadow survey","Massachusetts approved Danforth’s 20 October 1664 layout of approximately 50 acres northwest of Naacook Brook head, about two miles east of the Merrimack. A swamp bounded the north and higher ground the other sides. Massachusetts Maps and Plans I, p. 23. The modern location of the meadow is uncertain.","167",null],
     ["1666-06-02",null,"New Hampshire","Half Moon Meadow • Davenport upland survey","Massachusetts accepted Danforth’s layout of the 100 acres authorized the previous May. This upland adjoined the meadow on the west. The southern and northern ends extended due west 96 and 84 poles from marked white oaks, and the outer line measured 179 poles. The oaks are unlocated.","168–169",null],
-    ["1667-10-25",null,"Massachusetts Bay and interior","Billerica • final 500-acre Beaver Brook farm survey","Massachusetts approved the final 500 acres of a 4,000-acre town award. Danforth’s May survey places the farm east of Beaver Brook below Pawtucket, with Richard Russell’s land on the south and southeast. The 196-pole east line continued Russell’s boundary, and the 487-pole line closed at the brook. Point identifies the lower Beaver Brook reach near Lowell. The extent of the adjacent Russell survey is unresolved. Massachusetts Maps and Plans I, p. 34.","165–166",[5084,2737]],
     ["1637-11-12",null,"New Hampshire","Winnacunnet or the lower Merrimack • conditional Newbury grant","Massachusetts offered the inhabitants of Newbury six miles square at Winnacunnet or another site below the first Merrimack falls. Residents relocating within a year were allowed three years’ immunity. The order did not choose one site or specify survey lines, and the 1638 plantation grant named different petitioners.","135",null],
     ["1657-05-16",null,"New Hampshire","Hampton • addition of Captain Wiggin’s home farm","Massachusetts placed Captain Wiggin’s existing dwelling, land and associated property under Hampton’s jurisdiction and rating authority. The court accepted £5 for past assessments. The enlargement did not transfer the existing property title. The act neither specifies the area nor describes an exterior survey.","136",null],
     ["1661-06-01",null,"Massachusetts Bay and interior","William Hathorne • 500-acre service award","The Massachusetts General Court awarded Major William Hawthorne 500 acres for magistrate service at Salem and Marblehead. The award specified no site and protected future townships. In November 1668 the court appointed Peter Coffin and Ralph Hall to survey the same land. The 1672 instrument later authorized a site at Penecook.","64–65",null],
@@ -37,10 +36,13 @@
     ["1672-10-28",null,"New Hampshire","Penecook • Hathorne farm location","Massachusetts approved William Hathorne’s request to locate his earlier 500-acre entitlement about Penecook in a mile square, subject to townships and prior grants. The court dates the original service award to May 1661. The order does not establish corners.","64–65",null],
     ["1695-12-13",null,"New Hampshire","Pennicook • Samuel and Hannah Sewall replacement grant","The House concurred on 3 December Old Style after a Council vote of 29 November. The 500 acres on the northeast bank of the Merrimack at Pennicook partially satisfied John Endicott’s 1657 entitlement held by Hannah’s father John Hull. The earlier Merriconeag location overlapped Harvard’s grant. Massachusetts Archives XLV, p. 227. The point marks the Sewalls Falls reach of Danforth’s earlier survey.","65–66",[4532,1391]]
   ];
+  // Bound-in plans change the scan offset several times within NHSP XXIV.
+  const farmScans = {9:10,10:11,11:12,62:65,64:67,65:68,76:79,77:80,83:87,
+    135:140,136:141,146:151,147:152,148:153,167:172,168:173,169:174};
   for (const [from, until, region, name, evidence, pages, point] of farms) {
     const detail = evidence + ' New Hampshire State Papers XXIV, pp. ' + pages + '.';
     window.authorityRecords.push({region, from, until, name, status: 'claim', detail,
-      url: papers + '#page=' + (parseInt(pages, 10) + 3), ...(point ? {point} : {})});
+      url: papers + '#page=' + farmScans[parseInt(pages, 10)], ...(point ? {point} : {})});
   }
 }
 {
@@ -49,15 +51,17 @@
     ["1662-05","New Hampshire","Naticot • court grant to Papisseconneway and associates","Passaconaway’s petition describes displacement from Naticot lands confirmed to William Brenton. Massachusetts granted a tract above Brenton’s claim, three miles along the Merrimack and a mile and a half on each bank, restricting alienation without court consent. The grant recognizes a restricted portion of lands the community already occupied. The May petition and order are printed together. The point marks the later survey’s northern crossing.",[4778,2127]],
     ["1663-06-06","New Hampshire","Naticott • survey for Passaconaway and the inhabitants","John Parker and Jonathan Danforth laid out a rhomboid on 27 May Old Style. The north line crossed Suskayquetuck (Cohas Brook) opposite Pokechuous Falls. The south line crossed two islands. The inhabitants also requested those islands and about 40 acres of planting ground toward the Souhegan. The court accepted the survey, but the endorsement does not expressly grant the additions. Point marks the northern crossing. The marked trees are unidentified.",[4778,2127]],
     ["1659-11-18","Massachusetts Bay and interior","Wickasauke • conditional license to sell the island","Massachusetts permitted the Indigenous holders to sell the roughly 60-acre island after the following year’s use, to redeem Nanamocomuck from prison for a debt he had guaranteed. The deputies secured their choice of the highest bidder. The 1665 petition identifies the purchaser as John Webb, also called John Evered. This dates the license only. The point marks Tyngs Island in the Merrimack. Massachusetts Archives XXX, p. 82.",[4937,2750]],
-    ["1665-10-24","Massachusetts Bay and interior","Wicosacke • return of Wickasauke and conditional exchange with Evered","On 14 October Old Style Massachusetts granted the island to the Indigenous petitioners Nobhow for his wife and children, Vnanunquosett, Wanalancett and Nonutomenut. The same order awarded John Evered (John Webb) 500 acres in exchange for releasing the island and required Wonnalancet to surrender a prior 100-acre grant. The petition requested two parcels beside Webb’s existing lands. Their survey has not been located. Point marks the island alone. Massachusetts Archives XXX, p. 130.",[4937,2750]]
+    ["1665-10-24","Massachusetts Bay and interior","Wicosacke • return of Wickasauke and conditional exchange with Evered","On 14 October Old Style Massachusetts granted the island to the Indigenous petitioners Nobhow for his wife and children, Vnanunquosett, Wanalancett and Nonutomenut. The same order awarded John Evered (John Webb) 500 acres in exchange for releasing the island and required Wonnalancet to surrender a prior 100-acre grant. The petition requested two parcels beside Webb’s existing lands. The 1667 return instead describes land around Edward Tyng’s farm. Point marks the island alone. Massachusetts Archives XXX, p. 130.",[4937,2750]]
   ];
   for (const [from,region,name,evidence,point] of instruments) {
     const island = region === 'Massachusetts Bay and interior';
     const ring = [[4942.8,2758.2],[4947.9,2757.3],[4946.3,2756.5],[4938.9,2748.1],[4934.6,2741.4],[4929.2,2739.5],[4930,2743.8],[4934.7,2754.9],[4937.5,2757.2]];
-    window.authorityRecords.push({from,region,name,status:'claim',...(island ? {ring} : {point}),url,
+    // The sheet-wide projection lies inland here. Match the wider channel
+    // just upstream of Scarlet Brook, opposite the Webb and Dummer farms.
+    window.authorityRecords.push({from,region,name,status:'claim',...(island ? {ring:ring.map(([x,y])=>[x+119,y-22])} : {point}),url,
       detail:(island ? evidence.replace('The point marks Tyngs Island in the Merrimack.','The outline identifies Tyngs Island in the Merrimack.').replace('Point marks the island alone.','The outline represents the island alone.') : evidence)
         +' Transcribed in C. E. Potter, History of Manchester, chapter V, notes 10–13.'
-        +(island ? ' The polygon follows the modern MassDEP shoreline (HYDRO25K_POLY, FID 66177). It approximates the whole island identified in the instrument. Modern area is about 73 acres and the 1659 court estimate was about 60.' : '')});
+        +(island ? ' The polygon follows the modern MassDEP shoreline (HYDRO25K_POLY, FID 66177), shifted to the illustrated Merrimack above Scarlet Brook. The drawn river omits the island’s eastern channel. Modern area is about 73 acres and the 1659 court estimate was about 60.' : '')});
   }
 }
 {
@@ -107,7 +111,9 @@
     records.push(record);
     return record;
   }
-  const ipswich = [6158,2666];
+  // Essex triangulation folio I. The church is just north of the
+  // tidal river elbow, upstream from the creek on the south bank.
+  const ipswich = [6017,2666];
   const wamesit = [5268,2789];
   const pocumtuck = [2966,2972];
   const deerfieldVillage = [[2972,2972],[2985,2968],[2995,2979],[2993,2996],[2982,3005],[2973,2999]];
@@ -375,19 +381,19 @@
   const hatfieldLots = [[2960,3328],[2970,3327],[2974,3341],
     [2972,3358],[2964,3365],[2956,3359],[2957,3343]];
   const hatfieldSurvey = 'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/htf.pdf';
-  add(bay,'1661','1670-05-21','West Hadley • Hatfield home lots','english',
+  add(bay,'1661','1670-06-10','West Hadley • Hatfield home lots','english',
     'Hadley proprietors laid out west-bank home lots near the southern end of present Main Street. The state survey documents the first settlement cluster in 1661. This outline follows the village corridor beside the Connecticut and excludes the larger 1660 deed and separately divided meadows. Capawonk and Nonotuck people continued to use local lands.',
     hatfieldSurvey,hatfieldLots);
-  add(bay,'1670-05-21',null,'Hatfield • independent town core','english',
-    'Hatfield separated from Hadley on May 11 Old Style. The town retained the documented Main Street core. This approximate outline does not encompass the wider town bounds or settle rights to the meadows reserved to Hadley.',
-    'https://ldsgenealogy.com/MA/books/Gazetteer-of-Hampshire-County-Mass-1654-1887-part-35.htm',hatfieldLots);
+  add(bay,'1670-06-10',null,'Hatfield • independent town core','english',
+    'Hatfield separated from Hadley on May 31 Old Style (Judd, History of Hadley, p. 83). The town retained the documented Main Street core. This approximate outline does not encompass the wider town bounds or settle rights to the meadows reserved to Hadley.',
+    'https://upload.wikimedia.org/wikipedia/commons/7/73/History_of_Hadley_-_including_the_early_history_of_Hatfield%2C_South_Hadley%2C_Amherst_and_Granby%2C_Massachusetts_%28IA_historyofhadleyi00judd%29.pdf#page=141',hatfieldLots);
   add(bay,'1636','1640','Springfield plantation on the Connecticut','english','William Pynchon’s party established the east-bank settlement in 1636. The agreement covered meadows from Longmeadow toward Chicopee and preserved planted ground separately. The founding record locates the settlement without fixing the extent of its first house lots.',springfield,[2963,3995]);
   add(bay,'1640',null,'Springfield • Town Street home lots','english',
     'The National Register inventory reproduces a reconstruction of Springfield and describes the village in 1640. The house lots faced the west side of Town Street, between the Connecticut River and the wet meadow. The outline follows the east-bank strip upstream of the Westfield River mouth. Its ends and individual lot lines are approximate. The 1636 deed reserved Indigenous planting ground. The 1675 attack burned much of the village, but settlers continued to hold the site.',
     'https://npgallery.nps.gov/pdfhost/docs/NRHP/Text/64000278.pdf',
     [[2943,3977],[2951,3974],[2961,3985],[2971,3995],[2981,4007],[2973,4011],[2961,4001],[2952,3990]]);
   add(bay,'1636','1675','Agawam rights retained in planting ground','indigenous','Commuck and Metaneham acted for several rights holders in the 1636 bargain, which excluded already planted land. The record distinguishes holdings on each bank and underlines the limits of the English purchase. The individual fields remain unlocated.', 'https://tile.loc.gov/storage-services/service/gdc/gdclccn/84/24/25/19/84242519/84242519.pdf');
-  add(bay,'1600','1675','Squakheag community on the Connecticut','indigenous','Squakheag people occupied the intervales near the river crossing. English town records describe land dealings in the 1670s. They leave the bounds of the earlier polity unresolved.',squakheag,[3236,2604]);
+  add(bay,'1600','1675-09-16','Squakheag community on the Connecticut','indigenous','Squakheag people occupied the intervales near the river crossing. English town records describe land dealings in the 1670s. They leave the bounds of the earlier polity unresolved.',squakheag,[3236,2604]);
   // Green's reproduction of the Danforth plan, fitted to Massapoag and Forge ponds.
   // Waters, plan 2 and pp. 3–7, 30–34. Reuse the Groton side through
   // Forge Pond. Keep the original northern line inland of the Merrimack.
@@ -428,7 +434,7 @@
   add(bay,'1642-06-24','1644-03-17','Shawshin • Cambridge’s five-year village grant','claim',
     'The General Court specified the Shawsheen, Concord and Merrimack rivers and allowed Cambridge five years to establish a village. Woburn, Andover and the Winthrop and Dudley farms were protected. The outline approximates the outer district from Hazen’s Map of Ancient Billerica. Earlier private awards remain inside that perimeter. Massachusetts Bay Records II, p. 17, June 14 Old Style.',shawshinCourt+'2.pdf#page=27',shawshin);
   add(bay,'1644-03-17','1655-06-09','Shawshin • revised Cambridge grant','claim',
-    'Massachusetts removed the village deadline provided the church and its elders remained at Cambridge. Prior grants, including the military company’s land, stood. Only the approximate Shawshin district from Hazen’s Map of Ancient Billerica is shown. The additional lands between Cambridge and Concord are untraced. Cambridge proprietary titles survived the change of town government. Massachusetts Bay Records II, p. 62, March 7, 1643/44 Old Style.',shawshinCourt+'2.pdf#page=72',shawshin);
+    'Massachusetts removed the village deadline provided the church and its elders remained at Cambridge. Prior grants, including the military company’s land, stood. This outline uses Hazen’s Map of Ancient Billerica. The additional land between Cambridge and Concord has a separate outline under Cambridge Farms. Cambridge proprietary titles survived the change of town government. Massachusetts Bay Records II, p. 62, March 7, 1643/44 Old Style.',shawshinCourt+'2.pdf#page=72',shawshin);
   add(bay,'1648-04-19',null,'Shawshin • Cambridge Church Farm and conditional allotments','claim',
     'Cambridge reserved 1,000 acres to support the church, allowing several parcels. John Parker later lived on the farm spanning the Shawsheen downstream from Woburn Road. The point marks that vicinity. The town also offered farms to Daniel Gookin, Edward and Thomas Oakes, Richard Hildreth, Henry Dunster and Edward Collins on varying terms. Hazen, pp. 9, 23, April 9 Old Style.',hazen+'29',[5372,2954]);
   add(bay,'1649-04',null,'Shawshin • Dunster, Gookin and Collins assignments','claim',
@@ -467,13 +473,11 @@
     'John Parker, Jonathan Danforth and Thomas Henchman sold Thomas Brattle about 1,600 acres from the Billerica award at Forrest-field Hill and Salmon Brook. Samuel Cole’s land lay east and Edward Cowell’s southwest toward Massapoag Pond. The point marks the Dunstable village vicinity, later Brattle End. The remaining marked trees are unidentified. Hazen, p. 48, July 16 Old Style.',hazen+'70',brattleEnd);
   add(bay,'1671-07-24',null,'Brattle End • Kanapatune and Patatucke deed','claim',
     'Kanapatune and Patatucke conveyed interests to Thomas Brattle on the Chelmsford line between the Merrimack and Mashapopog Pond. The deed describes 2,000 acres, more than the 1662 purchase. The point identifies the common village vicinity. Danforth’s September 27, 1672 Old Style plan needs registration before drawing either perimeter. Nason, pp. 7–8, July 14 Old Style.',nasonDunstable+'17',brattleEnd);
-  add(bay,'1663-06-16',null,'Mascuppet Pond • Billerica’s 800-acre survey','claim',
-    'Massachusetts accepted Danforth, Johnson and Addams’s layout north of the Merrimack adjoining Dummer’s and Webb’s farms. The return names Tray Table Rock on Mascuppet, later Tyngs Pond. The point marks the pond district west of Long Pond. The rock and prior farm lines remain uncertain. Hazen, pp. 48–49, June 6 Old Style.',hazen+'70',[5090,2650]);
   add(bay,'1694',null,'Weld Farm • exchange for the Beaver Brook lot','claim',
     'Billerica exchanged the previously surveyed 500 acres east of Beaver Brook for Palsgrave Alcocke’s title to Weld Farm. The town had already allotted parts of the Concord River tract. The point marks that farm’s vicinity. Hazen, p. 50, gives March 6, 1694 without resolving the year convention.',hazen+'72',[5181,3052]);
   const courtPartOne = 'https://archive.org/details/cu31924091024590/page/';
   add(bay,'1655-06-08',null,'Concord • 5,000-acre pasture award','claim',
-    'Massachusetts granted Concord inhabitants 5,000 acres for grazing without prejudice to earlier grants. The vote supplies no fixed location and does not place the land within the old township. Massachusetts Bay Records IV part 1, p. 237, May 29 Old Style.',courtPartOne+'237/mode/2up');
+    'Massachusetts granted Concord inhabitants 5,000 acres for grazing without prejudice to earlier grants. The Beers and Noyes return, approved in 1667, places this in Concord Village alongside other grants. Interior locator only. Massachusetts Bay Records IV part 1, p. 237, May 29 Old Style.',courtPartOne+'237/mode/2up',[4945,3100]);
   add(bay,'1655-06-08',null,'Charles Chauncy • separate 500-acre award','claim',
     'The General Court granted Harvard president Charles Chauncy 500 acres clear of prior grants and plantations, provided he continued in office for three years. The final order did not assign him a location in Billerica. Massachusetts Bay Records IV part 1, p. 237, May 29 Old Style. Hazen, pp. 17–18.',courtPartOne+'237/mode/2up');
   add(bay,'1655-06-08',null,'Shawshin • court approval of separate town rates','claim',
@@ -656,14 +660,14 @@
   add(bay,'1700-07-13',null,'Marlborough • annexation toward Stow','claim',
     'The July 2 Old Style resolve added land to Marlborough for town duties and privileges. The council located it by Stow, Alcock’s farm and Marlborough and described land once reserved for an Indigenous plantation. Hudson’s comparison of early plans places the addition north of the plantation. Other histories include the plantation itself. The record changes municipal jurisdiction, while its precise perimeter and the validity of the private purchasers’ title are separate issues.',
     'https://books.google.com/books?id=ZfwUAAAAQAAJ&pg=PA389');
-  add(bay,'1673','1675-09','English plantation at Squakheag','english',
-    'The 1672 plan assigned twenty house lots on the southern part of Town Street. Sixteen households occupied lots in 1673 on land already cleared and cultivated by Squakheag people. The outline approximates that first occupied row on the east-bank terrace. Its palisade and lot corners cannot be resolved. The English evacuated in September 1675.',
+  add(bay,'1673','1675-09-16','English plantation at Squakheag','english',
+    'The 1672 plan assigned twenty house lots on the southern part of Town Street. Sixteen households occupied lots in 1673 on land already cleared and cultivated by Squakheag people. The outline approximates that first occupied row on the east-bank terrace. Its palisade and lot corners cannot be resolved. Temple and Sheldon describe the withdrawal on 6 September 1675 Old Style.',
     northfieldSurvey,[[3235,2594],[3244,2596],[3238,2608],[3232,2621],[3223,2619],[3228,2607]]);
-  add(bay,'1675-09','1683','Squakheag and allied river peoples','contested','After the settlers withdrew, Squakheag, Pocumtuck, Nonotuck and Agawam people gathered near Bennett’s Meadow in 1676. The dates of return and control of individual fields remain uncertain.',squakheag,[3236,2604]);
-  add(bay,'1683','1688','Second English settlement at Squakheag','english',
-    'By 1683 households had reoccupied the east bank. The state survey locates the new house lots on Main Street between Mill Brook and Maple Street. The outline approximates that corridor upstream of the first village. The survey dates final evacuation to 1690. Other accounts emphasize the 1688 attack, so continuous occupation of the whole corridor after 1688 is uncertain.',
+  add(bay,'1675-09-16','1683','Squakheag and allied river peoples','contested','After the settlers withdrew, Squakheag, Pocumtuck, Nonotuck and Agawam people gathered near Bennett’s Meadow in 1676. The dates of return and control of individual fields remain uncertain.',squakheag,[3236,2604]);
+  add(bay,'1683','1688-08-26','Second English settlement at Squakheag','english',
+    'The state survey estimates an early return around 1682–83. The 1683 allocations governed this east-bank core, but Temple and Sheldon pp. 95–98 date the organized rebuilding to 1685. The state survey locates the new house lots on Main Street between Mill Brook and Maple Street. The outline approximates that corridor upstream of the first village. The survey dates final evacuation to 1690. Other accounts emphasize the 1688 attack, so continuous occupation of the whole corridor after 1688 is uncertain.',
     northfieldSurvey,[[3242,2573],[3251,2574],[3248,2587],[3242,2601],[3234,2599],[3239,2586]]);
-  add(bay,'1688',null,'Contested upper river crossing at Squakheag','contested','Accounts date the settlers’ withdrawal to the 1688 attack or to 1690. Local authority at the crossing during the following years is unresolved. Permanent English resettlement followed after this timeline.', 'https://americancenturies.org/collection/l02-006/',[3236,2604]);
+  add(bay,'1688-08-26',null,'Contested upper river crossing at Squakheag','contested','The 1688 attack disrupted the plantation. Temple and Sheldon p. 124 document fourteen families remaining in 1689 and a county removal order for provisions in June 1690 O.S. Local authority at the crossing remained uncertain. Permanent English resettlement followed after this timeline.', 'https://americancenturies.org/collection/l02-006/',[3236,2604]);
   const penobscot = 'https://www.penobscotnation.org/services/cultural_historic_preservation/historic_preservation/tribal_timeline/index.php';
   add(me,'1568','1615','Bessabez and the Penobscot River','indigenous','The Penobscot Nation dates an account naming the chief Bessabez to 1568 and his death to 1615. The documentary interval is long. The tribal chronology connects these accounts without specifying a continuous perimeter. The river lies beyond the registered artwork.',penobscot);
   add(me,'1607','1608','Popham colony at the Kennebec mouth','english','The English operated Fort St George at the river mouth. Its brief occupation took place within Wabanaki country. The fort is outside the registered main sheet.',penobscot);
@@ -745,9 +749,9 @@
     'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/bos.pdf',
     [[5568,3346],[5581,3341],[5594,3348],[5606,3361],[5594,3373],[5581,3369],[5567,3358]]);
   add(bay,'1634',null,'Ipswich • Meetinghouse Green and river village','english',
-    'The incorporated town developed a village at Meetinghouse Green and along the river, with early lots following the High Street and North Main corridors. This outline is limited to the village vicinity. Ipswich administered lands elsewhere and Masconomet retained a distinct Indigenous authority.',
-    'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/ips.pdf',
-    [[6144,2653],[6160,2651],[6173,2660],[6176,2671],[6164,2681],[6150,2678],[6140,2666]]);
+    'The incorporated town developed a village at Meetinghouse Green and along the river, with early lots following the High Street and North Main corridors. The village outline follows the river bend upstream of the southern tidal creek. John W. Nourse’s early lot plans and the state triangulation sheet for Ipswich locate the cluster approximately. Masconomet retained a distinct Indigenous authority.',
+    'https://historicipswich.net/2021/08/11/ipswich-settlers-maps/',
+    [[6000,2654],[6006,2652],[6018,2661],[6032,2656],[6037,2659],[6028,2667],[6024,2675],[6012,2675],[6009,2665]]);
   // Fit the Essex shore villages to the Merrimack entrance, Parker River
   // crossing, and the two ends of Plum Island on the illustrated coastline.
   add(bay,'1635',null,'Newbury • Lower Green and Parker River landing','english',
@@ -935,12 +939,12 @@
     'Seven Nonotuck signatories conveyed land from Saukwonk below the Manhan to Masquomp near Capawonk, approximately nine miles west from the river. The outer line and brook mouths are schematic. Pynchon owed sixteen acres of plowed land on the east bank and the deed allowed another spring of planting on the west. The extent depicts the deed and its reservations.',
     'https://historicnorthampton.org/topic/native-histories/nonotuck-to-northampton-recovering-indigenous-stories/',
     [[2672,3370],[2990,3378],[2990,3420],[3010,3458],[2990,3480],[2974,3520],[2956,3554],[2965,3595],[2647,3591]]);
-  add(bay,'1658-12-25',null,'Nolwotogg east-bank deed • Hadley','deed-extent',
-    'The deed describes land between Fort River and Mohawk Brook, from the Connecticut east about nine to ten miles. The mouths and back line are generalized on the artwork. The signatories retained a cornfield and rights to fish, hunt, trap, camp and take firewood.',
+  add(bay,'1659-01-04',null,'Nolwotogg east-bank deed • Hadley','deed-extent',
+    'On December 25, 1658 Old Style Chickwallop, Umpanchala and Quonquont conveyed interests to John Pynchon between Fort River and Mohawk Brook, from the Connecticut east about nine to ten miles. The mouths and back line are generalized on the artwork. The signatories retained the cornfield south of Wunnaquickset, land by the swamp and rights to fish, hunt, trap, camp and take firewood.',
     'https://www.digitalamherst.org/exhibits/show/before1759/indiandeeds',
     [[3011,3180],[3335,3175],[3340,3432],[3001,3420],[2989,3380],[2993,3340],[3000,3308],[3013,3280],[3004,3240]]);
-  add(bay,'1660-07-10',null,'Cappowoungonuck to Mincomonk deed • Hatfield','deed-extent',
-    'Umpanchala conveyed west-bank land above Northampton from the Mill River vicinity to Mincomonk, running nine miles west. The marked trees and exact northern river point are unresolved. The schematic deed extent includes reserved planting land and continued hunting, fishing, camping and wood gathering.',
+  add(bay,'1660-07-20',null,'Cappowoungonuck to Mincomonk deed • Hatfield','deed-extent',
+    'On July 10 Old Style Umpanchala conveyed west-bank land to Pynchon with Etowomq’s approval, above Northampton from the Mill River vicinity to Mincomonk, running nine miles west. The marked trees and exact northern river point are unresolved. The schematic deed extent includes reserved planting land and continued hunting, fishing, camping and wood gathering.',
     'https://www.emergingamerica.org/media/source-deed-hadley-1660.pdf',
     [[2681,3177],[2999,3190],[3001,3240],[3010,3280],[2993,3320],[2987,3359],[2990,3378],[2672,3370]]);
   add(bay,'1665',null,'Dedham proprietors’ initial grant • Deerfield','deed-extent',
@@ -1048,6 +1052,551 @@
   add(bay,'1644-06-20',null,'Reading • first town center at Lake Quannapowitt','english',
     'The June 10 Old Style town establishment renamed Lynn Village Reading. The outline retains the documented south-shore core in present Wakefield. It does not represent the larger original town, which also included later Reading and North Reading.',
     'https://www.readingma.gov/DocumentCenter/View/19106/Reading-Arts-and-Culture-Action-Plan-2025-PDF',readingCore);
+
+  // William E. Eaton’s 1647 and 1651 plans (the scans are upside down).
+  // The original Reading grant, Woburn, the north-bank addition and Lynn
+  // meet along these traces. Pond names on the plan have since changed.
+  const ancientReading = 'https://archive.org/details/historicalsketch01eato/page/n';
+  const lewisLynn = 'https://tile.loc.gov/storage-services/public/gdcmassbookdig/historyoflynness00lewi/historyoflynness00lewi_bw.pdf#page=';
+  const readingSurvey = 'https://docs.fonat.org/propertyrecords/Old%20Maps/Boundary%20Lines%201906.pdf#page=22';
+  const readingWoburn = [[5541,3081],[5515,3028],[5497,2973],[5502,2970],[5498,2965]];
+  const ipswichHead = [[5508,2959],[5524,2941],[5545,2940],[5554,2929],[5570,2918],[5589,2913],[5599,2914]];
+  const ipswichBend = [[5607,2913],[5617,2904],[5635,2908],[5658,2915],[5670,2913],[5684,2920],[5692,2921]];
+  const threeCounties = [5645,3119];
+  const readingLynn = [[5662,2962],[5647,2994],[5656,3029],[5676,3033],[5703,3035],[5697,3056],
+    [5703,3064],[5715,3085],[5691,3099],[5660,3112],threeCounties];
+  const greatPondLine = [[5620,3089],[5605,3069],[5604,3032]];
+  const readingSouth = [[5609,3112],[5614,3081],[5574,3076]];
+  const readingFourMiles = [...readingWoburn,...ipswichHead,...greatPondLine.slice().reverse(),threeCounties,...readingSouth];
+  const readingEastern = [ipswichHead.at(-1),...ipswichBend,...readingLynn,...greatPondLine];
+  const readingNorth = [[5504,2902],andoverBounds[25],andoverBounds[24],andoverBounds[23],
+    [5620,2854],[5635,2883],[5658,2875],[5697,2909]];
+  const readingAddition = [readingWoburn.at(-1),...readingNorth,...ipswichBend.slice().reverse(),...ipswichHead.slice().reverse()];
+  const readingOldTown = [...readingWoburn,...readingNorth,ipswichBend.at(-1),...readingLynn,...readingSouth];
+  const lynnCoast = [[5736,3031],[5837,3051],[5896,3084],[5947,3112],[5938,3125],[5942,3135],
+    [5936,3144],[5940,3153],[5926,3176],[5914,3165],[5905,3168],[5899,3156],[5887,3156],
+    [5883,3150],[5876,3156],[5860,3170],[5854,3184],[5849,3219],[5847,3184],[5840,3172],
+    [5831,3175],[5835,3184],[5817,3179],[5807,3192],[5801,3206],[5791,3197],[5774,3191],
+    [5788,3184],[5771,3177],[5756,3175],[5747,3169],[5732,3165],[5706,3165]];
+  const lynnMainland = [ipswichBend.at(-1),...lynnCoast,...readingLynn.slice().reverse()];
+  add(bay,'1635-05-16',null,'Humphrey’s Pond • John Humfry’s farm and island','claim',
+    'Massachusetts granted John Humfry 500 acres, a pond and an island of about two acres northwest of Saugus. The upland had to lie five miles from existing towns. Saugus and Salem retained storage rights on the island. The point marks the Suntaug Lake vicinity where the later town line crossed the island. The farm perimeter remains uncertain. Massachusetts Bay Records I, p. 147, May 6 Old Style.',shawshinCourt+'1.pdf#page=173',[5736,3031]);
+  add(bay,'1639-03-23','1640-06-14','Lynn • six miles inland and the Salem line','claim',
+    'The General Court allowed Lynn six miles inland. The Salem line ran from the sea by the Marblehead road to the end of Long Pond, the island in Humphrey’s Pond and the Six Men’s Bounds. The point marks the pond district. The western length was measured separately. Massachusetts Bay Records I, pp. 253–254, March 13, 1638/39 Old Style.',shawshinCourt+'1.pdf#page=279',[5736,3031]);
+  add(bay,'1640-06-14','1653','Lynn • township before the Reading line','english',
+    'Hathorne and Tomlyn reported the six-mile limit from the meetinghouse to the Great Pond, swamp and Ipswich River. The land included the eastern part of later Reading. Lynn had already allotted farmland and retained woodland in common. The ring approximates the town district using the 1639 pond line, later Bride’s Brook line and the illustrated coast. The Nahants have separate records. Eaton, Historical Sketch, pp. 4–5 and 1651 plan, June 4 Old Style. Lewis and Newhall, pp. 169–172.',ancientReading+'28/mode/2up',[...ipswichHead.slice(-1),...ipswichBend,...lynnCoast,threeCounties,...greatPondLine]);
+  add(bay,'1653',null,'Lynn • mainland after the Reading agreement','english',
+    'Lynn kept the district east of the Great Swamp and Saugus River. Earlier Lynn allottees retained property west of the line. The ring follows the Ipswich, Suntaug Lake, the Brown’s Pond side and the sea, returning by the Rumney marshes. It includes managed commons. The coastal corners, marshes and old marked trees are approximate. Lewis and Newhall, pp. 52, 234, 252, 257, give the March 17 agreement and later boundary walks. The March year convention is uncertain.',lewisLynn+'256',lynnMainland);
+  add(bay,'1639-09-19','1644-06-08','Lynn Village • conditional four-mile plantation','claim',
+    'The General Court granted Lynn petitioners a four-mile-square inland plantation with two years to make progress in planting. Migrants generally had to relinquish one holding within two years of removal. Eaton’s 1651 plan places this grant west of the earlier Lynn limit and by Smith Pond. The irregular outline uses later lines and makes no claim to cadastral accuracy. Massachusetts Bay Records I, p. 272, September 9 Old Style.',shawshinCourt+'1.pdf#page=298',readingFourMiles);
+  add(bay,'1644-06-08','1652','Reading • partition with Woburn','claim',
+    'George Cooke and John Oliver’s agreement started at a bend of the brook in Parly Meadow. The line reached the Charlestown head line and ran north by west by compass. The approximate four-mile district follows Eaton’s later plan from the Ipswich tributaries to Reading Pond and Smith Pond. The names on the plan correspond to Quannapowitt and Crystal Lake. Town Boundary Survey, statute of May 29 Old Style. Eaton, pp. 47–48.',readingSurvey,readingFourMiles);
+  add(bay,'1647','1653','Reading • first recorded general division','english',
+    'Reading divided land among its early settlers. The outline identifies the principal east-shore group from the Great Pond toward the outlet of Smith Pond. Eaton places the Smith, Batchellor and adjoining holdings near the common and Mill River. The plan reconstructs ownership from later deeds and wills. It cannot date every house, fix the lot sidelines or locate all of the division. Eaton, 1647 plan and pp. 19–24.',ancientReading+'62/mode/2up',[[5608,3043],[5618,3044],[5623,3064],[5631,3071],[5629,3087],[5621,3090],[5612,3072]]);
+  add(bay,'1652','1660','Reading • second division on the Woburn side','english',
+    'The town laid out lots on the Woburn side, including twenty acres each for Nicholas Browne and Richard Walker. The ring shows the approximately bounded original inland grant under Reading’s administration. Most of these grounds were outside the early residential cluster. The eastern edge follows Eaton’s reconstruction of the earlier Lynn line. Eaton, p. 30 and Map of Old Reading, 1651.',ancientReading+'86/mode/2up',readingFourMiles);
+  add(bay,'1653','1660','Reading • eastern district by the Saugus River','english',
+    'Reading and Lynn set a line from Tobacco Hill past the Great Swamp to the Saugus River, allowing prior Lynn proprietors to keep their holdings. The outline locates this eastern part of the settlement between the pond line and the river toward Three County Bounds. The sawmill crossing and marsh edge are generalized. Eaton, pp. 5, 37–38 and 1651 map. Lewis and Newhall, p. 234.',ancientReading+'32/mode/2up',readingEastern);
+  add(bay,'1651-10-24','1658','Reading • two-mile addition at the Ipswich River','claim',
+    'Massachusetts granted Reading an addition of about two miles between Bellingham’s farm, the river and the earlier grant. All preceding grants stood. The outline locates the broader northern district from Eaton’s map. The Andover edge was disputed. The seven-course return of 1666 concerns the Bellingham side. Massachusetts Bay Records IV part 1, p. 66, October 14 Old Style.',courtPartOne+'66/mode/2up',readingAddition);
+  add(bay,'1658','1660','Reading • meadow division and Andover dispute','claim',
+    'Reading apportioned meadows in three rows across the addition and continued through the older district. Andover complained of trees marked a mile or more beyond the proper line. The ring uses the later district containing Martin’s and Swan ponds. The disputed excess and individual lots are untraced. Eaton, pp. 32, 38, 50, Massachusetts Archives 112, p. 99.',ancientReading+'90/mode/2up',readingAddition);
+  add(bay,'1660',null,'Reading • district after the Andover agreement','english',
+    'Reading settled lines with Andover, Woburn, Charlestown and Lynn. The northern reach includes Martin’s and Swan ponds beyond the Ipswich. The original Reading settlement lay mostly near Quannapowitt. The perimeter generalizes the Great Swamp, Bellingham’s farm and the southern boundary before Greenwood was added. It shows administered land including meadows and woods. Eaton, pp. 37–38, 50–52 and 1651 plan.',ancientReading+'102/mode/2up',readingOldTown);
+  add(bay,'1666-06-02',null,'Reading • Hutchinson’s eastern survey return','claim',
+    'Massachusetts approved Elisha Hutchinson’s seven-course return for the two-mile addition, protecting prior grants. The 600-rod north course reached a rocky hill. Other calls followed Andover, Bellingham, Thomas Fuller and Salem back to the Ipswich. The point marks the vicinity of Swan Pond. The original trees and western pine cannot be located precisely enough to trace this subset. Massachusetts Bay Records IV part 2, p. 303, May 23 Old Style.', 'https://archive.org/details/recordsofgoverno42mass/page/303/mode/2up',[5652,2871]);
+  add(bay,'1686-09-14',null,'Lynn and Reading • joint deed including the two Nahants','deed-extent',
+    'David Kunkshamooshaw, Abigail, Cicely (Su George), James Quonopohit and Mary asserted title as Wenepowweekin’s kin despite earlier English claims. They acknowledged £16 and confirmed interests to trustees for Lynn and Reading. The deed follows the neighboring town lines, Bride’s Brook and the sea and expressly includes both Nahants. The mainland perimeter is approximate. The peninsulas are shown separately in Territories. Essex Deeds 18, p. 150, September 4 Old Style. Lewis and Newhall, pp. 51–54.',lewisLynn+'63',[...readingWoburn,...readingNorth,ipswichBend.at(-1),...lynnCoast,threeCounties,...readingSouth]);
+
+  // Woburn shares Reading’s old western edge and the Shawsheen line
+  // with Billerica. Leave the previously drawn Waterfield lots intact.
+  const frothingham = 'https://tile.loc.gov/storage-services/public/gdcmassbookdig/historyofcharles01frot/historyofcharles01frot.pdf#page=';
+  const woburnReport = 'https://www.pelhamnhhistory.org/library/pdffiles/neighbors/histories/woburn_johnson.pdf#page=';
+  const woburnCenter = [5477,3132];
+  const nodDistrict = [5480,2870];
+  const eightMileNorth = [5354,3168];
+  const woburnCambridge = [shawshin[9],eightMileNorth,[5396,3202],waterfield[13]];
+  const woburnTown = [...readingWoburn.slice().reverse(),...waterfield.slice(0,6).reverse(),
+    waterfield[14],...woburnCambridge.slice().reverse(),shawshin[8],shawshin[7],readingNorth[1],readingNorth[0]];
+  add(bay,'1640-05-23','1640-10-17','Charlestown • two-mile head-line grant','claim',
+    'The Massachusetts General Court granted Charlestown two miles at its head line, excluding Lynn Village, with building required within two years. The point locates the later village rather than a surveyed corner. The October grant included this award. Massachusetts Bay Records I, p. 290, May 13 Old Style.',shawshinCourt+'1.pdf#page=316',woburnCenter);
+  add(bay,'1640-10-17','1642-10-07','Charlestown Village • four-mile grant and Coytemore share','claim',
+    'The General Court allowed four miles square inclusive of the May award. Thomas Coytemore was to receive 500 acres. The order respected Cambridge, kept a mile clear of the Shawsheen and held the great swamp and pond in common. A June 1641 order named Cooke, Holliocke and Oliver to lay it out. The point marks the later Woburn center. Original corners and the Coytemore parcel are unresolved. Massachusetts Bay Records I, pp. 306, 329, October 7 Old Style.',shawshinCourt+'1.pdf#page=332',woburnCenter);
+  add(bay,'1640-11-27','1650-12-26','Charlestown Village • proposed 3,000-acre reserve','claim',
+    'A Charlestown committee set aside 3,000 acres at the head of the grant between Cambridge and Lynn. It proposed a division by the ponds, Cradock farm and Lynn Village. The arrangement lacked final assent. The 1650 agreement fixed the exchange toward the Reading side. Frothingham, History of Charlestown, pp. 105–106, November 17 Old Style.',frothingham+'123');
+  add(bay,'1642',null,'Land of Nod • original Charlestown shares','claim',
+    'Charlestown records assign prospective interests in the northern tract to twelve individuals including Robert Sedgwick, Zachariah Symmes, Thomas Allen, Richard Russell and Francis Willoughby. Some shares were returned. The division into lots came in 1718. The point locates the later Nod district near the Ipswich headwaters. The recorded shares and 3,000-acre exchange do not total alike. Frothingham, pp. 111–112.',frothingham+'130',nodDistrict);
+  add(bay,'1650-12-26',null,'Woburn • township after the Charlestown exchange','english',
+    'The signed December 16 Old Style settlement joined the Cambridge line near Nowell’s lot, the Symmes and Converse farms and 500 acres of commons. Charlestown received 3,000 acres at the northern end next to Reading. Woburn kept local jurisdiction there. The outline joins the earlier Waterfield lots to the Shawsheen setback and Parly Meadow side, using the later Reading and Andover agreements to approximate the north. It includes woods and commons. Sewall, pp. 28–30. Frothingham, pp. 111–112. Eaton, 1651 plan and pp. 37–38.',woburnReport+'37',woburnTown);
+  add(bay,'1652',null,'Land of Nod • Norton’s interest','claim',
+    'Charlestown granted Captain Francis Norton 500 acres in Nod while retaining a proprietary interest. Francis Willoughby later acquired the Norton and John Allen shares. The undivided interest cannot be located within the tract. Frothingham, p. 112.',frothingham+'130',nodDistrict);
+  add(bay,'1683-05-11',null,'Nena Saawaattawattocks • Hammond to Hull','claim',
+    'Lawrence Hammond sold John Hull 1,150 acres of rights in Nod derived from Francis Willoughby. Charlestown disputed the proprietary chain. A later inquiry also records a competing deed from Sam Johnson, Tahattawon’s grandson, to five Andover men. The date and extent of that separate deed are unresolved. The point represents the northern district. Frothingham, p. 112, May 1 Old Style.',frothingham+'130',nodDistrict);
+
+  // MacLean’s plan of ancient Cambridge in the Nelson Farm report,
+  // fig. 15. Retain the old Eight Mile Line until the 1683 division.
+  const nelsonFarm = 'https://npshistory.com/publications/mima/results_of_research_conducted_on_the_thomas_nelson_farm_site.pdf#page=';
+  const lexingtonHistory = 'https://tile.loc.gov/storage-services/public/gdcmassbookdig/historyoftownofl00hudsa/historyoftownofl00hudsa_bw.pdf#page=';
+  const cambridgeHistory = 'https://upload.wikimedia.org/wikipedia/commons/3/3f/History_of_Cambridge%2C_Massachusetts._1630-1877._With_a_genealogical_register_%28IA_cu31924028819568%29.pdf#page=';
+  const vineBrook = [5339,3210];
+  const eightMileSouth = [5267,3281];
+  const farmLine = [...woburnCambridge.slice(1),waterfield[12],waterfield[11],[5374,3324],eightMileSouth];
+  const concordJunction = [5155,3159+(5214-5155)*(3324-3159)/(5214-5076)];
+  const westFarmLine = [concordJunction,shawshin[12],shawshin[11],shawshin[10],shawshin[9]];
+  const remoteLots = [...westFarmLine,eightMileNorth,eightMileSouth];
+  const cambridgeFarms = [...westFarmLine,...farmLine];
+  add(bay,'1636-03-13','1645','Newtowne • Eight Mile Line at Cambridge Farms','claim',
+    'Massachusetts extended Newtowne eight miles from its meetinghouse. This ring shows only the upper part of the grant, between Woburn and Watertown in the later Farms district. The diagonal passes near Granger’s Pond, the old burying ground and the Lexington town pound. The opposite limit uses the later parish line to locate this portion. Massachusetts Bay Records I, p. 166, March 3, 1635/36 Old Style. Hudson, p. 18, note 1. MacLean, Plan of Ancient Cambridge.',shawshinCourt+'1.pdf#page=192',farmLine);
+  add(bay,'1637-01-12','1638-04-12','Vine Brook • Richard Harlakenden’s conditional farm','claim',
+    'Newtowne granted Richard Harlakenden 600 acres of meadow and upland between Newtowne and Concord. It required early improvement and his arrival from England. The conditions were unmet. The point locates the later Lexington center on Vine Brook. Paige, History of Cambridge, pp. 40–41, January 2, 1636/37 Old Style.',cambridgeHistory+'72',vineBrook);
+  add(bay,'1638-04-12',null,'Vine Brook • reassignment to Roger Harlakenden','claim',
+    'The town reassigned the 600 acres to Roger Harlakenden in place of his former 500-acre grant south of the Charles. After his death his widow married Herbert Pelham. The farm became known as Pelham’s. The point marks its central district. Its full sidelines are uncertain. Paige, pp. 40–41, 119, April 2 Old Style.',cambridgeHistory+'73',vineBrook);
+  add(bay,'1644-03-17','1683','Cambridge Farms • addition west to Concord','claim',
+    'This is the western component of the March 7, 1643/44 Old Style Shawshin order. Cambridge received the land between its old line and Concord subject to prior grants and retention of its church and elders. The ring approximates the district between the Eight Mile Line, the Concord angle, Billerica and Watertown. Prior owners and common hay rights remained within it. Massachusetts Bay Records II, p. 62. Nelson Farm study, pp. 24–26 and fig. 15.',nelsonFarm+'32',remoteLots);
+  add(bay,'1645','1691-12-25','Cambridge Farms • eastern farm district','english',
+    'By 1645 smaller farms occupied much of the Eight Mile Grant in East Lexington. Landholders also worked hayfields and woodlots from Cambridge. This partial district runs from the old diagonal to the vicinity of the later dividing line near Whitmore’s house. The old routes through Vine Brook and Mill Brook help place the farms. The connecting edges are approximate. Nelson Farm study, pp. 24–26 and fig. 15. Worthen, Early Grants at The Farms, 1650.',nelsonFarm+'31',farmLine);
+  add(bay,'1647',null,'Cambridge Farms • Gregory Stone’s first western grant','claim',
+    'Cambridge allotted Gregory Stone 200 acres beyond the Eight Mile Line near the Concord road, mostly in the later Lincoln district. The point approximates Stone’s position on MacLean’s plan. The deed corners are unregistered. Nelson Farm study, pp. 24–25 and fig. 15.',nelsonFarm+'31',[5258,3244]);
+  add(bay,'1652',null,'Cambridge Farms • Gregory Stone’s enlargement','claim',
+    'Stone acquired 100 more acres next to his earlier 200-acre Cambridge award. The common location is shown because the boundary separating the two grants is uncertain. Nelson Farm study, pp. 24–25 and fig. 15.',nelsonFarm+'31',[5258,3244]);
+  add(bay,'1665',null,'Cambridge Farms • house and land to David Stone','claim',
+    'Gregory Stone conveyed a house and 28 acres to his son David within the western farm district. The point marks the parent holding, as the internal division is unclear. Nelson Farm study, pp. 24–25 and fig. 15.',nelsonFarm+'31',[5258,3244]);
+  add(bay,'1683','1691-12-25','Cambridge Farms • Fiske’s western division','english',
+    'David Fiske surveyed the remote land between Concord and the Eight Mile Line for Cambridge. Nine groups of lots about 80 rods wide were separated by roads parallel to the old diagonal. Some land had already been farmed. The ring shows the approximate district with earlier farms included. It does not place the internal roads or individual cow-common shares. Nelson Farm study, pp. 24–26 and fig. 15.',nelsonFarm+'32',remoteLots);
+  add(bay,'1691-12-25',null,'Cambridge Farms • separate parish district','english',
+    'On December 15 Old Style the General Court authorized separate ministry assessments and a collector. Other Cambridge taxes continued. The 1684 line ran northeast and southwest from a wet crossing near Francis Whitmore’s house. Its endpoints are approximate. This reunites the farm districts assigned on either side of the old Eight Mile Line. Lexington became independent only later. Hudson, History of Lexington, pp. 29–31. Worthen, Early Grants at The Farms.',lexingtonHistory+'64',cambridgeFarms);
+  add(bay,'1693-11-07',null,'Pelham’s Farm • conveyances to Muzzey and Poulter','claim',
+    'Edward Pelham conveyed 206 acres to Benjamin Muzzey and 212 to John Poulter from the former Harlakenden property. The point marks the parent tract in the Vine Brook district. Paige, p. 119, gives the October 28 Old Style deeds without a shared partition survey.',cambridgeHistory+'151',vineBrook);
+
+  // Lower Merrimack, north bank. Danforth’s early farm surveys, compared
+  // with the diagram in Hawk Valley Farm, fig. 5, and the Drawcutt plan
+  // copied in Coburn, p. 97. The two farm groups flank Pawtucket land.
+  const dracutHistory = 'https://www.pelhamnhhistory.org/library/pdffiles/neighbors/histories/dracut_coburn.pdf#page=';
+  const varnumHistory = 'https://www.dracutlibrary.org/wp-content/uploads/2019/01/The-Varnums-of-Dracut-John-Marshall-Varnum.pdf#page=';
+  const hawkValley = 'https://lowelllandtrust.org/wp-content/uploads/2016/11/Hawk-Valley-Farm-Final-Report-Fitzsimons.pdf#page=';
+  const courtReturn = p => 'https://archive.org/details/recordsofgoverno42mass/page/'+p+'/mode/2up';
+  const wicasseeBank = [5060,2728];
+  const webbCorner = [5082,2705];
+  const webbFarm = [wicasseeBank,webbCorner,[5135,2735],[5148,2736],[5149,2753],
+    [5134,2757],[5113,2762],[5101,2760],[5093,2756],[5085,2739],[5080,2737],[5066,2739]];
+  const dummerFarm = [wicasseeBank,webbCorner,[5079,2701],[5054,2683],[5025,2685],
+    [5039,2694],[5044,2701],[5051,2716]];
+  const mascup = [webbCorner,dummerFarm[2],[5075,2696],[5078,2678],[5086,2661],[5106,2653],
+    [5134,2698],[5094,2712]];
+  const clayPit = [5141,2743];
+  const pawtucketNorth = [5175,2714];
+  const martynLot = [webbFarm[2],webbFarm[3],webbFarm[4],[5160,2748],[5157,2732]];
+  // Russell and Billerica share both the diagonal and the east baseline.
+  // The 1667 plat, north toward lower left, shows the offset at the head.
+  const beaverBend = [[5143,2667],[5145,2677],[5151,2680],[5159,2684]];
+  const russellHead = [beaverBend.at(-1),[5193,2641],[5211,2635]];
+  const russellFarm = [...russellHead,[5221,2739],[5213,2738],[5201,2728],[5190,2721],
+    [5186,2714],[5184,2705],[5177,2692],[5169,2692]];
+  const beaverFarm = [...beaverBend.slice(0,-1),...russellHead,[5209,2613],[5191,2619]];
+  const navyYard = [5195,2704];
+  add(bay,'1653-05-28',null,'Pawtucket • plantation north of the falls','claim',
+    'The General Court approved the Indigenous plantation requested by John Eliot and directed Willard and Johnson to lay out both plantations at Pawtucket. The 1664 Martyn return confirms the neighboring Indigenous lands north of the Merrimack. Later Wamesit deeds identify 500 acres west of Beaver Brook. A 1702 plan marks the falls, but the original inland extent remains uncertain. The point represents the north bank. Massachusetts Bay Records IV part 1, pp. 136–137, May 18 Old Style. Coburn, pp. 69, 97.',courtPartOne+'136/mode/2up',pawtucketNorth);
+  add(bay,'1659-06-07',null,'Massachusetts • conditional farm grants to Savage and associates','claim',
+    'The General Court awarded 250 acres each to Thomas Savage, Peter Oliver, James Oliver, James Johnson, William Hudson, Jeremiah Houchin and John Evered, protecting sites suitable for future towns. Only four shares appear in the subsequent Nahamkege return. The other locations remain open. Massachusetts Bay Records IV part 1, p. 375, May 28 Old Style.',courtPartOne+'375/mode/2up');
+  add(bay,'1659-06-17','1665-01-20','Nahamkege • four military farms on the Merrimack','claim',
+    'Jonathan Danforth laid out 1,000 acres together for Peter and James Oliver, James Johnson and John Evered, also called Webb. The June 7 Old Style survey was accepted in November. The outline runs from the eastern channel of Wicassee across Scarlet Brook and back toward Clay Pit Brook. The inland bends use Coburn’s reconstruction. The individual shares are unlocated. Massachusetts Bay Records IV part 1, p. 399. Coburn, pp. 66–67.',courtPartOne+'399/mode/2up',webbFarm);
+  add(bay,'1659-11-22',null,'Weekasoake Brook • Richard Dummer’s farm','claim',
+    'Massachusetts accepted Danforth’s 800 acres for Richard Dummer with a 50-acre tolerance. Weekasoake Brook and the Merrimack bounded the west, the Oliver and Evered holdings the south. The envelope joins those farms to the later Mascuppet survey. The upstream limit is approximate and the island excluded. Massachusetts Bay Records IV part 1, p. 400, November 12 Old Style. Hawk Valley Farm, fig. 5.',courtPartOne+'400/mode/2up',dummerFarm);
+  add(bay,'1650',null,'Saltonstall • original 3,000-acre entitlement','claim',
+    'The General Court granted Robert Saltonstall land in right of Sir Richard Saltonstall’s £400 investment. In 1659 it approved 1,600 acres for Richard Russell against this award. No evidence locates all 3,000 acres in Dracut. Massachusetts Bay Records IV part 1, p. 398, reciting the original grant. Coburn, pp. 70–71.',courtPartOne+'398/mode/2up');
+  add(bay,'1659-11-22','1687','Wajmesicke • Russell farm opposite Wamesit','claim',
+    'Massachusetts approved 1,600 acres for Treasurer Richard Russell in partial satisfaction of Saltonstall’s grant. Russell bore the risk of competing Saltonstall claims. The outline follows the Merrimack, Beaver Brook and the Christian Hill to Marsh Hill line identified by Coburn. The 1667 Billerica return fixes the northern joins. A reported thirty acres west of the brook cannot be placed and is omitted. Massachusetts Bay Records IV part 1, p. 398, November 12 Old Style. Coburn, pp. 70–72.',courtPartOne+'398/mode/2up',russellFarm);
+  add(bay,'1662-05',null,'Double Brook Meadow • Batter’s grant to Long Pond','claim',
+    'Massachusetts accepted Jonathan Danforth’s May layout of 250 acres for Edmond Batter of Salem, capped at 260. The meadow followed Beaver Brook for 62 poles and ran by Alewife Brook to Long Pond. The line between the pond outlet and lower Double Brook is approximate. The brook identification remains uncertain. Massachusetts Bay Records IV part 2, p. 57. Coburn, p. 68.',courtReturn(57),[mascup[5],[5111,2646],[5122,2659],[5144,2670],[5145,2677],[5127,2669]]);
+  add(bay,'1663-06-16',null,'Mascuppet Pond • Billerica’s 800-acre survey','claim',
+    'Massachusetts accepted Danforth, Johnson and Addams’s layout north of the Merrimack adjoining Dummer’s and Webb’s farms. The ring follows Mascuppet (Tyngs Pond), the south end of Long Pond near Batter’s farm and the spruce swamp tract. Tray Table Rock, the easterly corner and the short offsets between the earlier farms are approximate. Massachusetts Bay Records IV part 2, pp. 79–80, June 6 Old Style. Hazen, pp. 48–49. Coburn, pp. 67–68. Compare Danforth’s Shatswell–Varnum plan.',courtReturn(79),mascup);
+  add(bay,'1663-10-31','1664-05-28','Patucket • initial Martyn award','claim',
+    'Massachusetts granted John Martyn 100 acres of upland beside John Evered’s land. The point marks the later farm near Clay Pit Brook. Massachusetts Bay Records IV part 2, p. 95, October 21 Old Style.',courtReturn(95),clayPit);
+  add(bay,'1664-05-28',null,'Patucket • Martyn’s riverfront survey','claim',
+    'The court accepted Jonathan Danforth’s layout of John Martyn’s 100 acres between Webb’s farm and the Indigenous plantation. It ran 97 poles on the Merrimack, 143 alongside the plantation and 210 toward Webb. The outline places the parcel near the hospital and Flag Meadow reach, with approximate inland corners. Massachusetts Bay Records IV part 2, p. 107, May 18 Old Style. Coburn, pp. 68–69.',courtReturn(107),martynLot);
+  add(bay,'1664',null,'Nahamkege • Oliver and Johnson shares to Evered','claim',
+    'Peter and James Oliver and James Johnson, with their wives, transferred their combined 750 acres to John Evered in exchange for a warehouse. The point marks the parent holding. Coburn, p. 66, prints inconsistent June 7 and June 27 dates and a conflicting regnal year. The deed is placed by reported year only.',dracutHistory+'77',clayPit);
+  add(bay,'1665-01-20',null,'Drawcutt • cultivated Webb, Shatswell and Varnum farm','english',
+    'John Evered and Richard Shatswell and Samuel Varnum agreed on half of the larger Drawcutt estate, estimated at least 1,100 acres, reserving buildings, garden and fields. The outline shows only the earlier 1,000-acre farm as an operating estate. It includes woodland. It does not delimit the half interest or assume residence on this bank. The family farmed across the river even during the war. Clay Pit Brook and the Wicassee channel are approximate. Varnum, pp. 17–19, January 10, 1664/65 Old Style. Coburn, pp. 66–67. Hawk Valley Farm, pp. 12–15.',varnumHistory+'35',webbFarm);
+  add(bay,'1665-05-06','1665-08-29','Augumtoocook • Bess’s covenant with Webb','claim',
+    'Bess of Wamesit, wife of Nobb How, agreed to execute a conveyance concerning land already held by John Evered alias Webb, for four yards of duffel and a pound of tobacco. Shatswell and Varnum witnessed it. The point identifies the farm district. The agreement preceded the separate deed. Coburn, History of Dracut, pp. 40–41, April 26 Old Style.',dracutHistory+'51',clayPit);
+  add(bay,'1665-08-29',null,'Augumtoocook • Manumusett, Nonatoonamit and Bess deed','claim',
+    'Manumusett (Annansauge), Nonatoonamit and Bess conveyed their interests in the land held by John Evered, his assigns and tenants at Drawcutt. The deed describes occupancy without an independent survey. The point marks the farm. It does not extend the transfer to the neighboring Pawtucket plantation. Acknowledged before Daniel Gookin in 1666. Coburn, pp. 41–43, August 19 Old Style.',dracutHistory+'52',clayPit);
+  add(bay,'1667-10-25',null,'Billerica • final 500-acre Beaver Brook farm survey','claim',
+    'Massachusetts approved the final 500 acres of a 4,000-acre town award. Danforth’s May plat places the lot east of Beaver Brook below Pawtucket, sharing two sides with Richard Russell. The 196-pole east line continued Russell’s boundary. The 160- and 487-pole lines returned to the brook. The river bends and Marsh Hill endpoint are approximate. Massachusetts Maps and Plans I, p. 34, in New Hampshire State Papers XXIV, pp. 165–166. Magistrates’ consent October 15 Old Style. Compare Massachusetts Bay Records IV part 2, p. 352.', 'https://www.pelhamnhhistory.org/library/pdffiles/statepapers/NHSP-V24.pdf#page=170',beaverFarm);
+  add(bay,'1668-10-10',null,'Drawcutt • Webb remainder to Edward Colburn','claim',
+    'John and Mary Webb sold the remainder of their Dracut lands to Edward Colburn of Ipswich. The Merrimack bounded the south and Shatswell and Varnum the east and northeast. The point marks the western riverfront. The agreement does not fix the internal line. Coburn, pp. 67, 69–70, September 30 Old Style.',dracutHistory+'78',[5096,2739]);
+  add(bay,'1671',null,'Russell Farm • half interest to Alcock','claim',
+    'Richard Russell sold half his farm to John Alcock. The point locates the parent farm before partition, without assigning either party an exclusive half. Coburn, p. 71.',dracutHistory+'82',navyYard);
+  add(bay,'1687',null,'Russell Farm • partition of the working estate','english',
+    'Surveyors divided the farm between James Russell and John Alcock’s heirs. The 1701 deed records John Whittacur working it for the partners before and after partition. The outer estate, including woodland, is shown from the Merrimack toward Marsh Hill. The uncertain thirty acres across Beaver Brook and internal division are omitted. This dates the documented partition, not Whittacur’s arrival. Coburn, pp. 71–72.',dracutHistory+'82',russellFarm);
+
+  add(bay,'1656-05-24',null,'Woburn • Coytmore heirs’ layout order','claim',
+    'On John Coggan’s petition for Martha, the court appointed a committee to mark off the 500 acres granted to Thomas Coytmore in 1640. The identity of the heir was still disputed. No corners appear in this order. Massachusetts Bay Records IV part 1, pp. 272–273, May 14 Old Style.',courtPartOne+'272/mode/2up');
+  add(bay,'1656-05-24','1657-05-24','Richard Dummer • conditional 800-acre award','claim',
+    'Massachusetts allowed Richard Dummer 800 acres for £73 contributed in 1637 and 1639. A return was required within a year, clear of earlier grants and plantation sites. The mapped Weekasoake return was accepted in 1659. The intervening authorization remains uncertain. Massachusetts Bay Records IV part 1, p. 272, May 14 Old Style.',courtPartOne+'272/mode/2up');
+  add(bay,'1659-11-22','1662-05','Arthur Mason • award for injury','claim',
+    'The court allowed Arthur Mason 100 acres following loss of an arm, to adjoin existing surveys. No location was selected until the later Merrimack return. Massachusetts Bay Records IV part 1, p. 396, November 12 Old Style.',courtPartOne+'396/mode/2up');
+  add(bay,'1662-05',null,'Merrimack • Arthur Mason’s hundred acres','claim',
+    'Massachusetts approved Danforth’s survey east of the river, with 108 poles against Dummer on the south and 178 against Billerica land on the north. The point marks the river upstream of the Wicassee channel. The northern tract is uncertain. Massachusetts Bay Records IV part 2, p. 57, May session.',courtReturn(57),[5025,2677]);
+  add(nh,'1660-10-26',null,'Salmon Brook • John Whiting’s 400-acre farm','claim',
+    'The court approved Jonathan Danforth’s survey from the mouth of Salmon Brook one and a half miles upstream on the west side of the Merrimack. A northern upland edge and marked trees completed the return. The confluence is beyond the continuous artwork. Massachusetts Bay Records IV part 1, p. 442, October 16 Old Style.',courtPartOne+'442/mode/2up');
+  add(nh,'1660-10-26',null,'Masheshattuck • John Endecott Jr.’s 400-acre farm','claim',
+    'Massachusetts accepted a tract between two hills west of Beaver Brook near Pemmemittequonnitt Pond, estimated six miles north of Pawtucket Falls and within a mile of the brook. The hill pair is uncertain near the edge of the sheet. This is distinct from the later Pennicook farm. Massachusetts Bay Records IV part 1, p. 444, October 16 Old Style.',courtPartOne+'444/mode/2up');
+  add(bay,'1660-10-26',null,'Old Meadows • Edward Tyng’s 250-acre farm','claim',
+    'The court accepted Jonathan Danforth’s return for Edward Tyng (Ting) of Boston. It names Russell on the southeast. Coburn places it farther north near the New Hampshire line, separated from Russell by the later Billerica grant. The point marks the Old Meadows district. The competing readings prevent a closed outline. Massachusetts Bay Records IV part 1, p. 442, October 16 Old Style. Coburn, pp. 74–75.',courtPartOne+'442/mode/2up',[5194,2584]);
+  add(bay,'1664',null,'Old Meadows • exchange of Tyng and Webb farms','claim',
+    'Edward Tyng exchanged his 250 acres with John Evered for land near Salmon Brook. Shatswell and Varnum acquired the eastern share. Coburn identifies a division plan but calls the southern line conjectural. The point identifies the parent farm district. Coburn, p. 74.',dracutHistory+'85',[5194,2584]);
+  add(bay,'1667-05-25',null,'Beaver Brook • Webb’s replacement for Wicosacke','claim',
+    'Massachusetts approved 500 acres laid out by John Parker and Jonathan Danforth around the Tyng farm, now held by Webb. Forty acres lay by its west angle, 420 on its east and 40 on its north. About 22 acres remained common near Beaver Brook. The point marks the Old Meadows district. The survey supplied no recoverable perimeter for the separate pieces. See the conditional 1665 island restoration. Massachusetts Bay Records IV part 2, p. 343, May 15 Old Style. Coburn, pp. 75–76.',courtReturn(343),[5194,2584]);
+  add(bay,'1671-06-18','1674-06-01','Roger Conant • conditional 200-acre grant','claim',
+    'Massachusetts awarded Roger Conant (Connant) 200 acres subject to earlier grants. His petition supplied no fixed locality. Massachusetts Bay Records IV part 2, p. 504, June 8 Old Style.',courtReturn(504));
+  const conantCorner = [5171,2598];
+  add(bay,'1674-06-01','1679-06-07','Beaver Brook • Conant’s farm layout','claim',
+    'Danforth surveyed a long quadrilateral from the pine at Tyng’s northwest corner to Beaver Brook. The calls include sides of 130, 250 and 132 poles. The point identifies the crossing district near Pelham, not the original pine. The date is the survey of May 22 Old Style. Massachusetts Bay Records V, p. 227. Coburn, pp. 76–77.','https://archive.org/details/recordsofgoverno05mass/page/227/mode/2up',conantCorner);
+  add(bay,'1679-06-07',null,'Beaver Brook • approval of the Conant return','claim',
+    'The General Court approved the 1674 layout of Roger Conant’s 200 acres beside Webb’s land. The printed journal files the approval in the May 28, 1679 Old Style session. A later Ingalls division is reported, but the southwest angle and Tyng line remain uncertain. The point marks the district of the later Connet Farm. Massachusetts Bay Records V, p. 227. Coburn, pp. 76–77.','https://archive.org/details/recordsofgoverno05mass/page/227/mode/2up',conantCorner);
+  add(nh,'1668-06-06','1669-05-29','Jonathan Negus • original farm award','claim',
+    'Massachusetts granted Jonathan Negus 200 acres clear of former grants. The Pelham locality follows the next year’s return. The first order supplied no site. Massachusetts Bay Records IV part 2, p. 381, May 27 Old Style.',courtReturn(381));
+  add(nh,'1669-05-29',null,'Goulding’s Brook • Jonathan Negus return','claim',
+    'Danforth surveyed 200 acres on a branch of Beaver Brook next to Collicot. The boundary extended 68 poles beyond the adjoining farm, then ran 156, 212 and 190 poles. The maple swamp and rocky hill near Pelham remain unidentified. Peter Goulding bought and resold the farm in 1682. Massachusetts Bay Records IV part 2, p. 428, May 19 Old Style. Coburn, pp. 79–80.',courtReturn(428));
+  add(nh,'1669-05',null,'Beaver Brook • Richard Collicot return','claim',
+    'The court accepted 200 acres for Richard Collicot (Collecott or Caldicot) at the mouth of a tributary about seven miles from the Merrimack. The line followed Beaver Brook 230 poles and returned by the Negus land. Coburn identifies Goulding’s Brook near Pelham, but the bounds lie near or beyond the top of the artwork. Massachusetts Bay Records IV part 2, p. 429, May return. Coburn, p. 79.',courtReturn(429));
+  add(bay,'1662-05-17',null,'Pophessgosquockogg • Symonds farm at Kenwood','claim',
+    'Massachusetts accepted 500 acres for Samuel Symonds opposite Margaret Winthrop’s grant. The 470-acre main farm started 146 poles downriver of Richardson’s Brook. The measured sides ran 494, 194 and 373 poles back to the river. The outline approximates the frontage by the joined Trout and Potash branches and the Loon Hill side. It omits 30 acres of separate meadow. The holding later became Deane Winthrop’s farm. Massachusetts Bay Records IV part 2, p. 57, May 7 Old Style. Coburn, pp. 77–79, 319.',courtReturn(57),[[5297,2712],[5266,2665],[5247,2677],[5273,2716],[5281,2713]]);
+  add(bay,'1659-04-07',null,'Pawtucket to Jeremy’s Hill • Nedacockett deed','claim',
+    'Nedacockett conveyed his interest to Jeremiah Belcher against an outstanding debt. The description ran toward Haverhill as far as Old William’s wigwam and inland to Jeremy’s Hill near Pelham. The deed was recorded in 1679. The stops and authority over this broad tract remain uncertain. The 1710 order for 300 acres cannot be projected back onto this deed. Coburn, pp. 51, 61, March 28 Old Style.',dracutHistory+'61');
+  add(bay,'1663-10-31','1665-10-24','Wonnalancet • hundred acres at his planting hill','claim',
+    'Massachusetts granted Nanaleucet, a son of Passaconaway, 100 acres at the partly planted hill by a large pond about twelve miles from John Evered’s house. Transfer required court consent. Evered and Thomas Hinchman were to lay out the land. The 1665 island order required surrender of a 100-acre grant. The hill and completion of the exchange remain uncertain. Massachusetts Bay Records IV part 2, p. 95, October 21 Old Style.',courtReturn(95));
+  add(bay,'1684-05-09',null,'Wekasook • Bess Numphow to Samuel Sewall','claim',
+    'Bess Numphow of Wamesit conveyed her interest in 300 to 400 acres to Samuel Sewall. The deed names the Merrimack, Samuel Varnum and the former Scarlett farm, and recites John Hull’s purchase from Thomas Hinchman. The point marks the eastern channel near the western end of the Webb farm. Its overlap with the older military and Billerica awards remains uncertain. Coburn, pp. 60–61, April 29 Old Style.',dracutHistory+'71',wicasseeBank);
+  add(bay,'1686-09-16',null,'Pawtucket Falls • north-bank part of the Wamesit deed','claim',
+    'The Tyng–Hinchman purchase also included 500 acres north of the Merrimack near Pawtucket Falls and Beaver Brook. The Wamesit grantors, heirs and associates retained fishing and regulated timber rights. The 1702 plan and Coburn’s earlier reconstruction differ over the reach toward Long Pond. This point identifies the northern component of the same Wamesit Neck deed. Middlesex North Registry, Proprietors of Wamesit Neck, scan 2, September 6 Old Style. Waters, pp. 518–519.',wamesitProprietors+'#page=2',pawtucketNorth);
+  add(bay,'1689-12-10',null,'Drawcutt • Richardson’s eight-acre meadow','claim',
+    'Thomas Richardson transferred eight acres of meadow from the former Evered holding to Samuel Varnum in exchange for a horse valued at £8. The meadow within the farm is unidentified. Varnum, p. 21, November 30 Old Style.',varnumHistory+'39');
+  add(bay,'1693-11-17',null,'Pautuecott Falls • Kidder interest to John Varnum','claim',
+    'John Kidder conveyed an interest in the northern 500-acre purchase to John Varnum for six bushels of corn. Other shares remained outstanding into the following century. The point marks the falls district and does not imply that Kidder alone held all 500 acres. Varnum, pp. 21–22, November 7 Old Style.',varnumHistory+'39',pawtucketNorth);
+  add(bay,'1693-12-07',null,'Drawcutt • fourteen petitioners’ common land','claim',
+    'The court granted Thomas Varnum, Edward Coburne and twelve fellow petitioners woodland between farms and meadows for pasture and fuel. The estimate was 200 acres. The petition sketch names the 500 acres of Chelmsford land separately. Coburn’s wider interpretation reaches both banks of Beaver Brook and includes lots divided as late as 1718. The point marks the Long Pond vicinity. It does not assign those later divisions to 1693. Coburn, pp. 80–82, November 27 Old Style.',dracutHistory+'91',[5125,2620]);
+  add(bay,'1696-07-27',null,'Pawtucket Falls • Proctor and Hides to the Varnums','claim',
+    'Peter Proctor and Joseph Hides conveyed their interest north of the Merrimack to Thomas and Joseph Varnum. The land had been purchased with other Chelmsford associates. The point identifies the Wamesit purchase district. The internal shares are unlocated. Varnum, p. 22, July 17 Old Style.',varnumHistory+'40',pawtucketNorth);
+  add(bay,'1698-12-05',null,'Drawcutt • Varnum and Coleburn partition','claim',
+    'Thomas, John and Joseph Varnum divided land with Thomas, Daniel, Ezra and Joseph Coleburn. The brief abstract does not distinguish the farms or locate the division lines. Varnum, p. 22, November 25 Old Style.',varnumHistory+'40');
+  add(bay,'1699-11-11',null,'Drawcutt • three family farm divisions','claim',
+    'Thomas, John and Joseph Varnum divided the house, fields, pastures and meadow conveyed by Samuel. Joseph took the upper, Thomas the middle and John the lower division. The point identifies the farm near Clay Pit Brook. The individual sidelines remain untraced. Varnum, p. 22, November 1 Old Style.',varnumHistory+'40',clayPit);
+
+  // Rowley’s grants ran to two different rivers. Use the approved
+  // 1656 Easton crossing, old course north of Crane Pond, and 1685
+  // Great Meadow agreement, not the later Georgetown or Groveland lines.
+  // The Merrimack sequence shares the bank of Haverhill and Amesbury.
+  const rowleyBook = 'https://historicmassachusetts.org/wp-content/uploads/2021/01/rowleyhistory-gage.pdf#page=';
+  const newburyBook = 'https://tile.loc.gov/storage-services/public/gdcmassbookdig/sketchofhistoryo02coff/sketchofhistoryo02coff_bw.pdf#page=';
+  const essexSurvey = 'https://archives.lib.state.ma.us/server/api/core/bitstreams/6543fcb4-1ff7-4d9f-be41-1a931745d4d8/content#page=';
+  const boxfordBook = 'https://upload.wikimedia.org/wikipedia/commons/0/02/Essex_Institute_historical_collections_%28IA_essexinstitutehiv36esse%29.pdf#page=';
+  const rowleyCenter = [5956,2546];
+  const eastonCrossing = [5928,2503];
+  const artichoke = [5847,2325];
+  const eastonLine = [[5702,2399],[5810,2460],[5890,2505],eastonCrossing,[5941,2493],
+    [5954,2499],[5963,2492],[5990,2493],[6000,2497],[6022,2490],[6032,2496],[6046,2491],[6061,2493]];
+  const newburyRiver = [eastonLine[0],[5707,2394],[5719,2389],[5733,2371],[5734,2355],[5732,2350],
+    [5741,2338],[5760,2331],[5775,2332],[5780,2337],[5794,2337],[5800,2340],[5820,2337],
+    [5830,2332],[5836,2326],[5847,2303],[5867,2286],[5868,2279],[5877,2274],
+    [5892,2297],[5903,2296],[5914,2302],[5924,2319],[5941,2328],[5956,2348],[5990,2360],[6029,2366]];
+  const newburyCoast = [[6043,2384],[6051,2402],[6060,2412],[6056,2432],[6051,2449],[6060,2458],[6061,2478]];
+  const newburyTown = [...newburyRiver,...newburyCoast,...eastonLine.slice(1).reverse()];
+  const bradfordRiver = [andoverBounds[17],[5535,2512],[5520,2484],[5520,2477],[5512,2455],[5513,2447],
+    [5518,2444],[5531,2455],[5543,2458],[5547,2462],[5565,2470],[5570,2469],[5590,2447],
+    [5598,2445],[5612,2446],[5625,2456],[5629,2465],[5639,2475],[5650,2480],[5663,2479],
+    [5674,2468],[5693,2435],[5693,2421],eastonLine[0]];
+  const bradfordCorner = [5567,2524+(5567-5536)*(2596-2524)/(5607-5536)];
+  const pickardOak = [5694,2519];
+  const bradfordSouth = [eastonLine[1],[5740,2492],[5713,2506],pickardOak,[5649,2540],[5612,2540],bradfordCorner];
+  const bradfordTown = [...bradfordRiver,...bradfordSouth];
+  const bradfordFerry = [5604,2452];
+  const bradfordNeck = [...bradfordRiver.slice(0,10),[5559,2481],[5560,2507],[5542,2524+6*72/71]];
+  const rowleyVillageLine = [pickardOak,[5721,2607],[5774,2625],[5796,2642],[5810,2651]];
+  const rowleyRiver = [[6062,2510],[6069,2537],[6070,2569],[6054,2556],[6044,2546],
+    [6023,2538],[6012,2542],[5996,2550],[5983,2555],[5979,2570],[5973,2582],[5966,2584],[5907,2610]];
+  const rowleyTown = [...eastonLine.slice(1),...rowleyRiver,...rowleyVillageLine.slice().reverse(),...bradfordSouth.slice(1,3).reverse()];
+  const villageIpswich = [[5815,2661],[5829,2708],[5809,2728],[5791,2758],[5787,2778],[5797,2786],
+    [5786,2795],[5777,2799],[5764,2798],[5742,2789],[5728,2781],[5718,2774]];
+  const rowleyVillage = [...bradfordSouth.slice(3).reverse(),...rowleyVillageLine.slice(1),
+    ...villageIpswich,andoverBounds[20],andoverBounds[19],andoverBounds[18]];
+  const oldRowley = [...bradfordRiver,...eastonLine.slice(1),...rowleyRiver,rowleyVillageLine.at(-1),
+    ...villageIpswich,andoverBounds[20],andoverBounds[19],andoverBounds[18]];
+  add(bay,'1635-05-16','1656-05-24','Wessacucon • Newbury plantation','claim',
+    'The General Court established Newbury, also Newberry, by the Parker River. The plantation originally included lands subsequently assigned to Rogers’s company. The point identifies the first landing. The later Rowley line does not place those original limits. Essex boundary atlas, folio B, May 6 Old Style.',essexSurvey+'5',[6000,2460]);
+  add(bay,'1639-03-23','1640-05-23','Rogers plantation • original inland allowance','claim',
+    'Massachusetts allowed Ezekiel Rogers, John Philips and their company eight miles inland where compatible with established plantations. The court named it Rowley on September 4 Old Style. The point marks the village, since the original grant did not set radial limits against prior grants. Massachusetts Bay Records I, pp. 253, 271, March 13, 1638/39 Old Style.',shawshinCourt+'1.pdf#page=279',rowleyCenter);
+  add(bay,'1639','1656-05-24','Newbury • conditional grant to Rogers’s company','claim',
+    'Newbury’s freemen ceded common upland, meadow and marsh toward Ipswich, reserving reversion if the plantation failed. The calls include Osgood’s creek, Easton’s river, a mile west and a northwest line clear of Dummer’s farm. The vote is undated. The point marks the Easton crossing district in the settlement year. Private farm purchases were distinct. Newbury Proprietors’ Records, pp. 7–8, transcribed by Coffin, pp. 29–30.',newburyBook+'35',eastonCrossing);
+  add(bay,'1639-03-23','1649-10-27','Plum Island • interim use by three plantations','claim',
+    'The court retained the island and allowed Ipswich, Newbury and the new plantation to use it pending disposition. The point locates the island. The permanent two-fifths, two-fifths and one-fifth division is dated separately in 1649. Gage, History of Rowley, pp. 134, 136, March 13, 1638/39 Old Style.',rowleyBook+'152',[6090,2526]);
+  add(bay,'1640-05-23','1640-10-17','Rowley • eight-mile line from the meetinghouse','claim',
+    'The General Court specified a straight eight-mile line from the meetinghouse, then a transverse line between the Ipswich and Merrimack rivers without prejudice to earlier awards. The point marks the starting district. The October amendment addressed the omitted neck. Gage, p. 134, May 13 Old Style.',rowleyBook+'152',rowleyCenter);
+  add(bay,'1640-10-17','1656-05-24','Rowley • addition of the neck toward Cochichawick','claim',
+    'The court added the Merrimack neck near Gage’s Ferry and carried the line toward the Ipswich River by the eight-mile station. Prior Ipswich River grants, expressly including John Endicott’s, remained. The outline approximates the enlarged claim using the later Andover and Newbury settlements, excluding the disputed 500–600 acres retained by Andover in 1652. It cannot locate the excluded private farm lines. Gage, pp. 134–136, October 7 Old Style.',rowleyBook+'152',oldRowley);
+  add(bay,'1642',null,'Newbury • three cattle commons and upper woods','claim',
+    'The proprietors assigned cattle rights in three pastures and directed that land above Rawson’s and Dummer’s farms toward the Rowley line remain common, excepting meadows. School, ferry and town shares were set aside. The point locates the upper pasture district. Coffin, pp. 35–36, places both March votes under 1642.',newburyBook+'42',[5802,2399]);
+  add(bay,'1644-04-20',null,'Artichoke River • John Emery Jr.’s upland','claim',
+    'Newbury laid out about 80 acres west of the Artichoke mouth, with the Merrimack to the north. The sides ran about 132, 100 and 156 rods and the river side about 80. The outline fits the two banks at the head of the cove. The marked swamp tree and inland corner are approximate. Coffin, p. 41, April 10 Old Style.',newburyBook+'47',[newburyRiver[14],newburyRiver[15],[5844,2316],[5836,2327],[5829,2328]]);
+  add(bay,'1655-11-23','1656-05-24','Rowley and Newbury • division referred to committee','claim',
+    'The court appointed John Whipple, Samuel Hall and Thomas Howlet to inspect the disputed division under Newbury’s grant. Any two could determine its course. The point marks the later oak crossing. Massachusetts Bay Records IV part 1, p. 249, November 13 Old Style.',courtPartOne+'249/mode/2up',eastonCrossing);
+  add(bay,'1656-05-24',null,'Newbury • Merrimack, Parker and upper commons','english',
+    'The court accepted the Easton’s River crossing, a mile west to stones and a northwest line to the Merrimack. Newbury had already regulated pasture through the upper woods. This outline follows the Merrimack, intervening estuary and that adjudicated division. It includes the later West Newbury and Newburyport districts, excluding Plum Island. Marsh creeks, the oak and mile-end stones are approximate. Massachusetts Bay Records IV part 1, p. 263, May 14 Old Style. Coffin, pp. 29–31, 36, 144–147.',courtPartOne+'263/mode/2up',newburyTown);
+  add(bay,'1656-05-24',null,'Rowley • coastal town and inland commons','english',
+    'Whipple, Hall and Howlet’s confirmed line separated Rowley from Newbury. The outline follows the Rowley River on the Ipswich side, Mill River district toward Newbury and inland allotments near Pen Brook. The western and northern edges approximate the later documented divisions with Rowley Village and the Merrimack Lands, which appear separately. The Crane Pond addition of 1701 is excluded from Bradford. Shore channels and inland trees are generalized. Massachusetts Bay Records IV part 1, p. 263, May 14 Old Style. Gage, pp. 320–322, 349–350, 367–368.',courtPartOne+'263/mode/2up',rowleyTown);
+  add(bay,'1678-11-22',null,'Artichoke River • conditional mill site','claim',
+    'Newbury granted John Emery Jr. twelve acres for a gristmill. The March vote printed under 1679 required a corn mill on the west bank within eighteen months. The point marks the lower river, since the exact mill lot is unresolved. Coffin, p. 121, November 12 Old Style.',newburyBook+'127',artichoke);
+  add(bay,'1686-10-30',null,'Newbury • division of the upper and lower commons','claim',
+    'The town assigned half of 6,000 acres of upper common equally to freeholders and half according to assessed rates. About 1,100 acres of lower common were also divided. The first range ran from Emery’s farm along the Merrimack to Gerrish near Bradford. The Indian River tidal passage was reserved. No independent 6,000-acre perimeter or internal lots are inferred. Coffin, pp. 144–147, October 20 Old Style.',newburyBook+'151',[5802,2399]);
+
+  const johnsonCreek = [5661,2483];
+  const easternRiverLots = [bradfordRiver[21],...bradfordRiver.slice(22),...bradfordSouth.slice(0,4)];
+  add(bay,'1649','1669-03-02','Merrimack Lands • Heseltine and Wild settlement','english',
+    'Rowley contracted with Robert and John Heseltine and William Wild to establish three tenements, herd cattle and accommodate herdsmen. Each received rights to 40 acres of upland, 20 of meadow and commons for twenty cattle. The outline shows the occupied south-bank reach around Haverhill Ferry. It excludes remote meadows and cannot distinguish the later 455-acre upland layout from the first promises. Gage, pp. 341–345.',rowleyBook+'360',[...bradfordRiver.slice(12,17),[5617,2470],[5608,2463],[5589,2458]]);
+  add(bay,'1652-12-13',null,'Merrimack Lands • written pasture covenant','claim',
+    'The Rowley committee and the three settlers signed the terms of their 1649 agreement. The town allowed timber for building and fencing, limited each family to 1,000 pipe staves yearly and specified seven years of herding service. This is a record of the earlier award, not a second acreage. The point identifies the ferry district. Gage, pp. 341–345, signed December 3 Old Style.',rowleyBook+'363',bradfordFerry);
+  add(bay,'1652',null,'Pen Brook • Mighill’s lots at New Rowley','claim',
+    'Rowley allotted Thomas Mighill land adjoining Elder Rainer’s earlier holding, meadow bounded west by Pen Brook and land on the Rocky Hills. The point locates the Pen Brook district. The several parcels and Rainer’s earlier grant lack measured boundaries. Gage, p. 320.',rowleyBook+'338',[5758,2557]);
+  add(bay,'1658-12-30','1668-06-06','Bradford Neck • Joseph Jewett exchange','deed-extent',
+    'Rowley voted 960 acres on the Merrimack neck and 40 acres of separate meadow to Joseph Jewett for 3,000 acres near the Bald Hills. The perimeter follows the Merrimack to the small stream on the east and back toward the Andover line. The runnel and white oak are approximate. The outlying meadow is omitted. Gage, p. 346, December 20 Old Style. Memorial History of Bradford, p. 10.',rowleyBook+'365',bradfordNeck);
+  add(bay,'1661',null,'Pen Brook • Brocklebank upland and meadow grants','claim',
+    'Rowley sold ten upland acres to John Brocklebank to help pay a legacy. The town also laid out 72 acres for Samuel Brocklebank west of Pen Brook toward Rainer meadow. The point identifies the brook district. The two lots cannot be individually traced. Gage, pp. 320–321.',rowleyBook+'338',[5758,2557]);
+  add(bay,'1661',null,'Pentucket Pond • Mary Rogers’s two Barker lots','claim',
+    'The allotment account associated with 1661 records two holdings for Mrs. Rogers in right of Thomas Barker. One adjoined the south bank and the other comprised 370 acres between the great rock and the brook entering Crane meadow. The point marks the pond district. The tree and exact rock are unresolved. Gage, p. 321.',rowleyBook+'340',[5727,2547]);
+  add(bay,'1668-06-06','1669-03-02','Rowley opposite Haverhill • conditional township','claim',
+    'After reviewing Rowley’s grant, the General Court allowed a separate township if the inhabitants obtained and maintained a minister. Otherwise the district would remain part of Rowley. The lines generalize the later recorded division of the Merrimack lands, retaining Crane Pond on the Rowley side. Massachusetts Bay Records IV part 2, p. 380, May 27 Old Style. Gage, pp. 349–350.',courtReturn(380),bradfordTown);
+  add(bay,'1669-03-02','1673-01-17','Merrimack • self-governing river district','english',
+    'The first surviving meeting elected selectmen and officers, appointed surveyors for highways and authorized a minister’s house. The outline follows the south bank, the Newbury line, the course north of Crane Pond and the old Johnson’s Pond district toward Andover. The marked trees and local stream crossing are approximate. The 1668 order was conditional. Gage, pp. 349–355, February 20, 1668/69 Old Style.',rowleyBook+'372',bradfordTown);
+  add(bay,'1670',null,'Merrimack • downstream lots toward Newbury','claim',
+    'The proprietors laid out lots between the Newbury line and Ezekiel Rogers’s farm. The envelope shows the approximate downstream reach rather than individual claims. Philip Nelson’s first 483 acres ran 67 rods on the river. Samuel Worcester’s holding and the Jewett burial-ground site were in this division. The southern ends varied. The earlier 300-acre farms of Samuel Phillips and Rogers lay just downstream from Johnson’s Creek. Gage, pp. 346–349.',rowleyBook+'366',easternRiverLots);
+  add(bay,'1671',null,'Merrimack • Glover to Heseltine river division','claim',
+    'The March layout ran downstream from Glover’s farm to the earlier settlers. Joseph Chaplin, John Simmons, Abraham Foster, Jonathan Hopkinson, Samuel Boswell, James Dickinson, Deacon Jewett, Mrs. Kimball, James Canada, James Barker Jr. and John Boynton drew frontage. The point identifies the reach below the neck. Gage warns that the sequence and completeness of the surviving lists are uncertain. Gage, pp. 347–348. Memorial History of Bradford, p. 10.',rowleyBook+'366',[5577,2469]);
+  add(bay,'1671',null,'Johnson’s Creek • four downstream holdings','claim',
+    'John Watson in right of Thomas Abbot received 50 acres, Widow Ann Mighill 215, Thomas Kimball an unreported acreage and Widow Ann Hobson 260 acres. The parcels lay between the Heseltine land and Johnson’s Creek above the Phillips and Rogers holdings. The point marks the creek vicinity. Gage, p. 347, March layout. Memorial History of Bradford, p. 10.',rowleyBook+'366',johnsonCreek);
+  add(bay,'1673-01-17',null,'Bradford • district formerly called Merrimack','english',
+    'The inhabitants voted the name Bradford on January 7, 1672/73 Old Style. The 1675 tax act used that name. This is the existing district opposite Haverhill, including the area later called Groveland. Approximate limits use the original line north of Crane Pond and the stream above Philistine Hill. Later heirs of Masconomet asserted rights here. Their deed excepted the Phillips farm and was executed after 1700. Gage, pp. 349–352, 373–377. Essex boundary atlas, folio C.',rowleyBook+'371',bradfordTown);
+  add(bay,'1681-03-25',null,'Rock Pond • hay allowance for Bradford’s minister','claim',
+    'In response to Bradford’s request for land Rowley permitted Mr. Sims to take six or seven loads of hay annually from Rock Pond meadow until further order. The point marks the pond vicinity. This use right did not move the township line. Gage, pp. 349–350, March 15, 1680/81 Old Style.',rowleyBook+'368',[5740,2543]);
+
+  // Gage dates this single account to 1666 or 1667. Use the later
+  // year as a by-date for the layout. No individual sidelines are drawn.
+  const villageFarm = [5717,2608];
+  const fishingBrook = [5763,2744];
+  const eightMileTree = andoverBounds[20];
+  add(bay,'1667','1685-08-22','Rowley Village • Pickard and Northend layout','english',
+    'John Pickard and Ezekiel Northend laid out the village lands in 1666 or 1667. The date uses the end of that range. Residents paid ministerial rates and Rowley managed the village farm by 1667. The outline approximates their district from the Merrimack Lands through Baldpate and the Eight Mile Tree toward Fishing Brook and the Ipswich River. The later division agreement locates the eastern edge. Undivided land remained common. Gage, pp. 356–361, 367–368.',rowleyBook+'375',rowleyVillage);
+  const rowleyLots = [
+    ['Zacheus Gould','3,200 acres by Fishing Brook, the Ipswich River and Eight Mile Tree. The perimeter included John Endicott’s earlier 550 acres, expressly protected in 1640.',[5744,2767],356],
+    ['Town of Rowley','3,000 acres between the Merrimack lands, the town division and Elder’s or Baldpate Pond. Gould’s rights had passed to Joseph Jewett, who exchanged them with Rowley in 1658.',villageFarm,356],
+    ['John Remington','80 acres between Topsfield and Gould.',fishingBrook,357],
+    ['John Lambert','80 acres next to Gould by Fishing Brook and Wade’s Neck.',fishingBrook,357],
+    ['Abel Longley','80 acres by Lambert, Gould and Fishing Brook and 120 more by Baker’s meadow on Pye Brook.',fishingBrook,357],
+    ['Samuel Brocklebank','200 acres adjoining Topsfield and Baker’s meadow on Pye Brook.',null,357],
+    ['Ezekiel Northend','300 acres in two parcels on the Village plains and by Elder’s Pond.',villageFarm,357],
+    ['Thomas Dickinson','200 acres by Andover way and the Topsfield men, plus 100 acres near Great Pond, Sedgy meadow and the minister’s farm.',null,357],
+    ['John Pickard','Two 400-acre lots and one of 100 eastward from Elder’s Pond plus 250 by Johnson’s Pond and the Merrimack line.',villageFarm,357],
+    ['Six Topsfield men','1,200 acres between Fishing Brook, Pickard, Northend and Longley. The account names Dorman and Peabody among the grantees.',fishingBrook,358],
+    ['Thomas Leaver','67 acres adjoining Johnson’s Pond and Pickard’s land.',[5651,2542],358],
+    ['John Sandys','200 acres in right of Henry Sandy adjoining the Merrimack line and a pond.',null,358],
+    ['Stickney and associates','William Stickney, William Tenney, Thomas Palmer, John Burbank, Peter Cooper and William Scales received 67 acres each. Richard Langhorn received 100 in the same group on both sides of Andover way.',null,358],
+    ['Dorman, Cummins and Stiles','400 acres along the Andover line north of Humphrey’s Pond including Nelson’s earlier Frye meadow interest.',null,359],
+    ['Peabody, Bixbie, Reddington and Foster','800 acres by the Andover line and Wade’s Brook, south of Dorman and associates.',null,359],
+    ['Mary Rogers','1,000 acres in right of Thomas Barker between Heseltine meadow and the road from Topsfield to Andover.',null,359],
+    ['Johnson, Brown and Wicom','John Johnson, Charles Brown and Richard Wicom received 67 acres each south of Heseltine meadow toward Andover.',null,360],
+    ['Spafford, Swan, Chaplin and Dresser','67 acres apiece on the Andover line. Richard Swan represented Michael Hopkinson and Joseph Chaplin held in right of Hugh Chaplin.',null,360],
+    ['Philip Nelson','2,000 acres by Andover and the Merrimack land, including some meadow previously allotted to Joseph Jewett. The return names Little Pond and John Sandy.',null,360],
+    ['John Trumble','70 acres adjoining Johnson’s Pond.',[5651,2542],360]
+  ];
+  for (const [owner, description, locality, page] of rowleyLots) {
+    add(bay,'1667',null,'Rowley Village • '+owner+' allotment','claim',
+      description+' Rowley’s surveyors Pickard and Northend recorded these holdings in 1666 or 1667. The map uses the later year. '+(locality ? 'The point identifies the district, not a lot corner.' : 'The individual boundaries cannot be located.')+' Gage, History of Rowley, pp. '+page+'–'+(page+1)+'.',rowleyBook+(page+19),locality);
+  }
+  add(bay,'1685-07-17','1685-08-22','Rowley Village • Great Meadow division agreement','claim',
+    'Committees agreed to a partition by the cart path and Great Meadow bridge, Rainer meadow, the 3,000-acre tract and Pickard’s corner in the Bradford line. Undivided commons stayed with Rowley except the minister’s farm. The envelope uses those relative positions. The precise path junction and trees are unresolved. Boxford Town Records, Essex Institute Historical Collections XXXVI, pp. 41–42, 69–70, July 7 Old Style.',boxfordBook+'89',rowleyVillage);
+  add(bay,'1685-08-22',null,'Boxford • separate township of Rowley Village','english',
+    'Massachusetts established Rowley Village as a town. The outline follows the earlier farm district, preserving Rowley’s rights in undivided land except the minister’s farm. The southeast toward Topsfield remained disputed. The 1685 partition and 1700 Ipswich walk locate the vicinity of the east line. The heirs of Masconomet asserted a separate claim, with deeds after the timeline. Essex boundary atlas, folios C–D, August 12 Old Style. Boxford Town Records, pp. 41–42, 69–78.',essexSurvey+'6',rowleyVillage);
+  add(bay,'1699-05-26',null,'Boxford • power to settle the old Rowley bounds','claim',
+    'Rowley confirmed authority for Boxford to agree lines with neighboring towns and farms. Rowley retained the proprietary commons and the ministerial payment. No further acreage was conveyed. The point identifies the village district. Boxford Town Records, pp. 70–71, instrument of May 12, confirmed May 16 Old Style.',boxfordBook+'91',villageFarm);
+  add(bay,'1700-04-18',null,'Ipswich and Boxford • bounds perambulation','claim',
+    'The towns walked the line by a swamp and stone heaps to Perley’s meadow and field, white and red oaks and the highway. The point marks the division district. The markers and old road alignment are untraced. The separate Topsfield controversy continued. Boxford Town Records, pp. 71–73, April 8 Old Style.',boxfordBook+'91',rowleyVillageLine.at(-1));
+
+  // The coast ends at y=2177 on the artwork, well south of Bound Rock.
+  // Copy the Powow vertices of the existing Amesbury return at this seam.
+  const salisburyRecord = 'https://upload.wikimedia.org/wikipedia/commons/6/6e/History_of_Amesbury%2C_including_the_first_seventeen_years_of_Salisbury%2C_to_the_separation_in_1654%3B_and_Merrimac%2C_from_its_incorporation_in_1876%3B_%28IA_historyofamesbur00merr_0%29.pdf#page=';
+  const hamptonLine = 'https://history.lanememoriallibrary.org/hampton/history/dow/chap7/dow7_1.htm';
+  const salisburyGreen = [5981,2304];
+  const powowMill = [5864,2267];
+  const powowEast = [[5877,2274],[5871,2272],[5867,2267],powowMill,[5862,2252],[5861,2246],
+    [5865,2238],[5870,2226],[5874,2215],[5883,2197],[5894,2184],[5898,2177]];
+  const sweepageOcean = [[6054,2177],[6048,2194],[6051,2225],[6048,2247],[6051,2280],[6058,2314],[6054,2331],[6042,2337]];
+  const sweepage = [...sweepageOcean,[6044,2323],[6037,2319],[6046,2305],[6046,2293],[6034,2281],
+    [6038,2259],[6043,2249],[6034,2236],[6034,2221],[6042,2221],[6038,2204],[6019,2197],[6034,2177]];
+  const salisburyEast = [...powowEast,...sweepageOcean,[6034,2334],[6003,2338],[5970,2349],
+    [5953,2341],[5940,2319],[5920,2311],[5904,2297],[5892,2297]];
+  add(bay,'1638-09-16','1654-05-11','Merrimac plantation • Colchester or Salisbury','claim',
+    'Massachusetts allowed Bradstreet, Dudley Jr., Batter, Winsley, Dennison, Clarke, Woodbridge, Batt, Henry Bilye, Giles Firman, Richard Kent and John Saunders a plantation. The court called it Colchester in 1639 and Salisbury in 1640. The Merrimack and ocean were known. The Hampton and Haverhill divisions were unresolved. The point marks the first settlement. Salisbury’s Earliest Settlers, scan 10, September 6 Old Style. Compare Essex boundary atlas, folio C.','https://www.salisburylibrary.org/uploads/3/1/1/0/31105609/salisburys_earliest_settlers.pdf#page=10',salisburyGreen);
+  add(bay,'1639','1654-05-11','Colchester • sweepage lots from Black Rocks','english',
+    'Settlers divided the shore into numbered lots from Black Rocks to Hampton River, bounded inland by Black Rock Creek and Dead Creek. The outline marks the visible beach and adjoining meadow. The northern crop is the edge of the artwork. The remaining shore and individual lot lines are untraced. Merrill, History of Amesbury, pp. 15–16.',salisburyRecord+'51',sweepage);
+  add(bay,'1641-05-01',null,'Pawaws River • Osgood’s mill grant','claim',
+    'Salisbury granted William Osgood 50 upland acres toward the landing and ten of meadow on condition that he build a mill by September 10 Old Style. The sawmill operated for years. The point locates the mill branch of the Powow. No inland width is given. Merrill, pp. 19–20, April 21 Old Style.',salisburyRecord+'55',powowMill);
+  add(bay,'1641-06-12',null,'Salisbury and Pentucket • conditional division order','claim',
+    'Massachusetts appointed Woodbridge, Boyse, Crosse and Gittings to establish the bounds of Ward’s plantation toward Salisbury subject to six houses by the October court. The order did not fix the later Holt’s Rocks line. Massachusetts Bay Records I, p. 319, June 2 Old Style. Merrill, p. 21.',salisburyRecord+'57');
+  add(bay,'1642',null,'Powow • William Sargent planting lot','claim',
+    'Salisbury granted William Sargent six acres against the river next to the mill. The point locates the mill reach. The lot frontage is missing. Merrill, p. 22, places the January 11 vote under 1642.',salisburyRecord+'58',powowMill);
+  add(bay,'1642',null,'Powow • Morrill and Saywood corn mill','claim',
+    'Salisbury granted Abraham Morrill and Henry Saywood 60 acres to build a corn mill, protecting its operation while it met local needs. The point identifies the river’s mill reach. The gristmill tract was separate from Osgood’s sawmill grant. Merrill, p. 23, January 25 under 1642.',salisburyRecord+'59',powowMill);
+  add(bay,'1642',null,'Powow Hill • four small grants','claim',
+    'Salisbury granted Thomas Rowell, Samuel Fellows, Henry Brown and Richard Currier four acres each near Powow Hill. The point identifies the hill district, without individual limits. Merrill, p. 23, January meeting under 1642.',salisburyRecord+'59',[5861,2256]);
+  add(bay,'1643-01-05',null,'West of Powow • thirty-household removal vote','claim',
+    'Salisbury directed thirty families to move west of the river. The directive concerned previously allotted land. Merrill found no immediate general move. The point identifies the west bank near the early crossing. Merrill, pp. 24–25, December 26 Old Style.',salisburyRecord+'60',[5856,2270]);
+  add(bay,'1643',null,'Great Creek • Goodale’s meadow','claim',
+    'Salisbury granted Richard Goodale meadow west of Great Creek while keeping a strip one rod wide along the creek for drying nets and fishing. The meadow frontage and the exact channel are unlocated. Merrill, p. 29.',salisburyRecord+'65');
+  add(bay,'1644',null,'Powow • western grazing and fencing rights','claim',
+    'Salisbury gave people moving to the west side exclusive grazing there for a year and power to regulate fencing. Improved lands were assessed at half rate until a minister settled. The point marks the crossing. Merrill, p. 29, January 15 under 1644.',salisburyRecord+'65',[5856,2270]);
+  add(bay,'1649-10-13',null,'West of Powow • Macy to George Martyn','claim',
+    'George Martyn purchased ten acres west of the Powow from Thomas Macy and built a house. The conveyance establishes use before the later division. The point locates the west bank. Merrill, p. 50, October 3 Old Style.',salisburyRecord+'86',[5856,2270]);
+  add(bay,'1650-12-03',null,'Salisbury • Osgood’s conditional pine rights','claim',
+    'The town allowed William Osgood pine on the commons west of the Exeter path if he built a second mill before the end of May 1652. A share of sawn timber went to the town. Others retained specified uses. This was a timber right. The mill location and performance of the condition are uncertain. Merrill, p. 44, November 23 Old Style.',salisburyRecord+'80');
+  add(bay,'1651',null,'Ring’s Island • Batt and Nuland fishing reserve','claim',
+    'Salisbury granted Richard Batt and Anthony Nuland six acres on Ring’s Island. The town retained the right to set up fishing stages and flakes. The point marks the northern landing opposite Newbury. The six-acre perimeter is unknown. Merrill, p. 45, March 20 under 1651.',salisburyRecord+'81',[5951,2327]);
+  add(nh,'1653-09-20',null,'Hampton • western boundary toward Exeter','claim',
+    'Massachusetts accepted Winsley, Bradbury and Pyke’s return via the highway at Asse Brook, a station one and a half miles south of Exeter Falls and a west-by-north course toward Salisbury. These points lie above the continuous coastal artwork. Massachusetts Bay Records IV part 1, p. 175, September 10 Old Style.',courtPartOne+'175/mode/2up');
+  add(bay,'1654-05-11',null,'Old Salisbury • eastern Powow commons','english',
+    'The two communities signed articles dividing the commons by the Powow mill branch on May 1 Old Style. Old Salisbury retained the eastern district. Assessments followed existing owners and sawmill rent was split three to one. The outline follows the Powow, Merrimack and ocean, stopping at the northern edge of the printed shore before the disputed Hampton line. The islands and ferry rights are separate. Merrill, pp. 50–53. Sargent, map of Old Norfolk County, p. ix.',salisburyRecord+'86',salisburyEast);
+  add(bay,'1654-05-11','1667-05-25','Salisbury New Town • western share of the commons','claim',
+    'The signatories assigned New Town the western commons up to Haverhill. Private assessments, meadow use and mill rights survived the partition. The point marks the mill branch. The distant western limit cannot be carried back from the 1667 confirmation. New Town organized separately before legal incorporation. Merrill, pp. 50–53, May 1 Old Style.',salisburyRecord+'87',powowMill);
+  add(nh,'1655-05-25','1657-11-02','Hampton and Salisbury • Fletcher’s upper line','claim',
+    'The two committees directed Fletcher to run westward from Bachiler’s farm to Haverhill according to the course of the Merrimack. They accepted the upper line at that stage but left the shore section undecided. The historic boundary is north of the illustrated coastal strip. Dow, History of Hampton, chapter VII, Hampton Records, May 15 Old Style.',hamptonLine);
+  add(nh,'1657-04-17','1657-11-02','Hampton River • unconfirmed forty-acre allowance','claim',
+    'The committee proposed a straight line from the corner of Bachiler’s farm to mid-mouth of the Hampton River and 40 acres of marsh to Salisbury north of it. The court required a properly drawn plat. The later award differed. The lower reach is outside the artwork. Dow, chapter VII, April 7 Old Style.',hamptonLine);
+  add(nh,'1657-11-02',null,'Salisbury and Hampton • Shapleigh line and marsh award','claim',
+    'The court approved the July 3 return from the middle of the Hampton River mouth northwestward to the upper corner of Bachiler’s farm, then west by north toward Haverhill. Salisbury received 30 acres on the Hampton side, counting prior individual allotments. Bound Rock and this coastal marsh are beyond the top of the illustration. Massachusetts Bay Records IV part 1, pp. 315–316, October 23 Old Style. Compare Dow, chapter VII.',courtPartOne+'315/mode/2up');
+  add(bay,'1657-11-30',null,'Mill River • Nathan Gold conditional lot','claim',
+    'The New Town inhabitants granted Nathan Gold eight acres near Joseph Peaslee’s projected land, subject to forfeiture on departure before improvement and town preemption afterward. They admitted him on the same conditions nine days later. The precise mill site is uncertain. Merrill, p. 58, November 20 Old Style.',salisburyRecord+'94');
+  add(bay,'1658',null,'Great Swamp • New Town wood lots','claim',
+    'The inhabitants ordered division of the Great Swamp with forty rods at the Powow end reserved for public use. Merrill reports that division was delayed until 1664. The point identifies the river district. The swamp limits and reserved strip are uncertain. Merrill, pp. 58–59, January 1 under 1658.',salisburyRecord+'94',[5856,2270]);
+  add(bay,'1660-10-26',null,'Salisbury • petition for intervening Hampton land','claim',
+    'Salisbury sought land between its own and Hampton’s bounds. Massachusetts sent Woodman, Pike and Hussey to inspect and report quantity and quality. This order authorized inspection only. The petition supplies no traceable perimeter. Massachusetts Bay Records IV part 1, p. 440, October 16 Old Style.',courtPartOne+'440/mode/2up');
+  add(bay,'1662-05-09',null,'Salisbury Beach • Rowell to Haddon','claim',
+    'Jarrot Haddon purchased Valentine Rowell’s sweepage lot. The subdivision cannot be placed within the beach frontage. Merrill, p. 15, April 29 Old Style.',salisburyRecord+'51');
+  add(bay,'1663-05-06',null,'Salisbury Beach • lot 45 to Eastman','claim',
+    'William Barnes transferred sweepage lot 45 to John Eastman. It contained four acres and 116 square rods. The lot number alone does not fix its place along the beach. Merrill, p. 15, April 26 Old Style.',salisburyRecord+'51');
+  add(bay,'1674-10-30',null,'Salisbury Beach • Philip Grele’s sale of lot 60','claim',
+    'Grele sold lot 60, formerly his father-in-law John Ilsley’s sweepage lot, measuring three acres and 150 square rods. Merrill gives no buyer or usable survey in the abstract. Merrill, p. 15, October 20 Old Style.',salisburyRecord+'51');
+  add(bay,'1679-05-23',null,'Hampton River beach • lot 58 to Joseph French','claim',
+    'Robert Downer conveyed William Partridge’s former sweepage lot between William Buswell and Joseph French to French. The five acres and 124 square rods abutted both beach and river. Its position near Hampton River exceeds the printed coastal strip. Merrill, p. 15, May 13 Old Style.',salisburyRecord+'51');
+
+  // Both necks feature in the same January vote. Refer the later grants
+  // to geographic features rather than extending a village to the coast.
+  const jeffreysNeck = [[6050,2606],[6055,2598],[6071,2586],[6089,2585],[6097,2591],
+    [6106,2614],[6099,2626],[6086,2626],[6068,2620],[6058,2614]];
+  const castleNeck = [[6103,2640],[6110,2630],[6159,2641],[6188,2654],[6211,2679],
+    [6209,2696],[6195,2688],[6150,2669],[6123,2677],[6110,2678],[6111,2658]];
+  const crossIsland = [[6144,2701],[6159,2701],[6175,2696],[6171,2702],[6156,2714]];
+  const hogEssex = [[6144,2672],[6162,2676],[6179,2684],[6178,2691],[6160,2701],[6145,2698]];
+  const castleHill = [6117,2642];
+  const chebacco = [6147,2715];
+  const craneEstate = 'https://historicipswich.net/crane-estate/';
+  add(bay,'1635-01-15',null,'Ipswich • Jeffreys Neck common pasture','english',
+    'Ipswich set aside the neck adjoining Robert Coles’s land for common use. The 1638 fence and 1640 gate orders confirm the livestock district on Jeffreys Neck, also Great Neck. The outline follows the headland between Plum Island Sound and the Ipswich mouth. The Coles lot and neck entrance are approximate. Ancient Records of Ipswich I, January 5, 1634/35 Old Style, first of two reserves.',source.deed+'#page=15',jeffreysNeck);
+  add(bay,'1635-01-15',null,'Ipswich • Castle Neck commons and subsequent farms','english',
+    'Ipswich reserved the neck bearing Castle Hill on the other side of the river. The town subsequently granted the hill to Winthrop, kept livestock on the neck and contested title in 1647. This outline shows the English district through those changes, along the river mouth, beach and Castle Neck River, with the connection near Fox Creek approximate. The town vote predates Masconomet’s 1638 deed. Ancient Records of Ipswich I, January 5, 1634/35 Old Style, second reserve.',source.deed+'#page=15',castleNeck);
+  add(bay,'1635-01-15',null,'Ipswich • Henry Sewell south-bank enlargement','claim',
+    'Ipswich granted Henry Sewell forty acres south of John Spencer and Nicholas Easton across the river, with a road through their land if practicable. The point locates the south bank only. Ancient Records I, January 5, 1634/35 Old Style.',source.deed+'#page=15',[6028,2673]);
+  add(bay,'1635-01-15',null,'Ipswich • seven northern meadow shares','claim',
+    'Ipswich granted John Webster, Mathias Curren, Philip Fowler, William Mouedy, Thomas Dorman, Christopher Osgood and Joseph Medcalfe four acres apiece in the meadow and marsh north of town. The order describes forty rods at the landward edge but leaves the marsh unbounded. Ancient Records I, January 5, 1634/35 Old Style.',source.deed+'#page=15');
+  add(bay,'1638-01-20',null,'Ipswich • common fence toward Egypt River and Jeffreys Neck','claim',
+    'The town required a common enclosure, with the eastern stretch from John Perkins’s fence toward William Foster’s marsh creek. Norton’s farm was excepted. The point marks the approach to the neck. The two fence termini remain uncertain. Ancient Records I, January 10, 1637/38 Old Style.',source.deed+'#page=33',[6049,2610]);
+  add(bay,'1638-01-23',null,'Castle Hill • conditional grant to John Winthrop Jr.','claim',
+    'The town granted Winthrop Castle Hill and the meadow and marsh within the creek, subject to residence and a town reservation for fort construction. The hill is located, the full creek limits uncertain. Samuel Symonds later acquired an interest. The town’s 1647 challenge remains separate. Ancient Records I, under January 13, 1637/38 Old Style.',source.deed+'#page=34',castleHill);
+  add(bay,'1638-01-23',null,'Chebacco • Jonathan Wade’s 200 acres','claim',
+    'Ipswich granted Wade 200 acres northwest of Chebacco Creek between the lands of Samuel Dudley and John Winthrop. The point locates the estuary only. The abutters’ lines are unresolved. Ancient Records I, under January 13, 1637/38 Old Style.',source.deed+'#page=34',[6121,2699]);
+  add(bay,'1638-02-11',null,'Chebacco • John Perkins Jr. on Cross Island','english',
+    'Ipswich granted John Perkins Jr. the island immediately south of Hog Island. The Chebacco River, its northern arm, the bay and a western creek junction identify Cross Island. The small island is simplified within the illustrated channels. The transaction predates Masconomet’s deed. Ancient Records I, possession entry citing February 1, 1637/38 Old Style.',source.deed+'#page=39',crossIsland);
+  add(bay,'1640-01-23',null,'Jeffreys Neck • gate and common cattle rights','claim',
+    'The town directed Payne, Tuttell and John Perkins the elder to provide a gate and fence over the creek by April 20, charged to cattle owners. The point places the neck entrance approximately. Ancient Records I, January 13, 1639/40 Old Style.',source.deed+'#page=75',[6052,2606]);
+  add(bay,'1640-04-20',null,'Chebacco • Hog Island or Choate Island pasture','english',
+    'The Ipswich agreement of March 26 Old Style placed James Pitney and John Browne in charge of swine on Castle Neck and Hog Island from April 10 to harvest. This is the start of documented town use shown here. Common rights were later divided and portions passed into private farms. The island between Castle Neck and Cross Island is approximate. Ancient Records I, first month 1640. See also the 1665 division.',source.deed+'#page=78',hogEssex);
+  add(bay,'1640-07-17',null,'Chebacco • John Perkins Jr. opposite Cross Island','claim',
+    'Ipswich granted about seventy acres across the river opposite Perkins’s island, subject to compensation and surrender for a new village within four years and protection from livestock on the neighboring common. The point marks the facing shore. Ancient Records I, July 7 Old Style.',source.deed+'#page=78',chebacco);
+  add(bay,'1647-06',null,'Castle Neck • town challenge to the title','claim',
+    'The freemen asserted a claim to the neck and appointed Denison, Wade, Firman, Medcalfe and Shatswell to try the title. The point identifies the disputed locality. No decision is inferred from the vote. Ancient Records I, fourth month 1647.',source.deed+'#page=124',castleHill);
+  add(bay,'1660',null,'Castle Hill • Symonds to Daniel Eppes','deed-extent',
+    'Samuel Symonds sold Castle Hill and part of Castle Neck to his stepson Daniel Eppes. The estate history gives 300 acres. The point marks the hill because no specific inland line has been established. Historic Ipswich, Crane Estate chronology, 1660.',craneEstate,castleHill);
+  add(bay,'1665',null,'Ipswich • Plum Island, Hog Island and Castle Neck commoners','claim',
+    'Ipswich voted a division among commoners. This affected the Ipswich share of Plum Island only, in addition to rights on Hog Island and Castle Neck. The point identifies the meeting town. Division lines remain unplaced. Historic Ipswich, Crane Estate chronology, 1665.',craneEstate,ipswich);
+
+  // Cape Ann and Jeffreys Creek. Use the original meetinghouse ratio
+  // and water features. The 1903 compromise is outside this time span.
+  const capeCourt = 'https://files.accessgenealogy.com/Massachusetts-Bay-volume-2.pdf#page=';
+  const capeHistory = 'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/glo.pdf';
+  const jeffreysHistory = 'https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/man.pdf';
+  const jeffreysLanding = [6133,2902];
+  const chebaccoOak = [6191,2741];
+  const capeShore = [[6292,2811],[6297,2790],[6294,2761],[6298,2736],[6302,2725],
+    [6305,2704],[6299,2685],[6309,2640],[6348,2624],[6397,2622],[6405,2660],
+    [6393,2694],[6441,2698],[6446,2736],[6448,2760],[6391,2795],[6382,2843],
+    [6357,2894],[6312,2888],[6306,2858]];
+  const capeBreak = [6167,2774];
+  const capePine = [6187,2833];
+  const capeCreek = [6224,2898];
+  const gardinerOak = [6195,2852];
+  const westCape = [[6292,2811],[6297,2790],[6294,2761],[6298,2736],[6302,2725],
+    [6305,2704],[6299,2685],[6225,2688],chebaccoOak,capeBreak,capePine,gardinerOak,
+    capeCreek,[6273,2883],[6306,2858]];
+  add(bay,'1623','1626','Cape Ann • Dorchester Company at Fishermen’s Field','english',
+    'The Dorchester Company left fourteen men to winter at the fishery, now Stage Fort Park. The tiny outline locates the west shore of Gloucester Harbor near the stages. The site also contains evidence of Pawtucket settlement. Gloucester Historical Commission dates dissolution of the venture to 1626. This is a dated occupation, with no general Cape Ann boundary.', 'https://gloucester-ma.gov/1513/Tercentenary-Markers',[[6280,2830],[6288,2827],[6293,2835],[6286,2842],[6279,2838]]);
+  add(bay,'1623','1626','Cape Ann • Plymouth’s competing seasonal fishery','claim',
+    'Plymouth used Gloucester Harbor as a temporary station and contested the Dorchester Company’s stages in 1624–25. The point locates the harbor district. Exclusive possession and an independent tract cannot be established. Massachusetts Historical Commission, Gloucester, Plantation period.',capeHistory+'#page=7',[6288,2834]);
+  add(bay,'1637-03-19',null,'Thacher Island • Anthony Thacher’s inheritance','claim',
+    'The General Court granted Anthony Thacher the island off Cape Ann where he survived shipwreck. The illustration distinguishes the larger offshore island east of the cape from Straitsmouth and Milk islands. The grant describes inherited rights without documenting a resident settlement. Massachusetts Bay Records I, p. 191, March 9, 1636/37 Old Style.',harborCourt+'217',[[6460,2761],[6462,2754],[6479,2746],[6481,2760],[6472,2766]]);
+  add(bay,'1637',null,'Jeffreys Creek • Four Hundred Acres and town landing','english',
+    'Salem assigned nine grants in 1636–37, with lots of forty, fifty and sixty acres. Common land remained undivided. The outline locates the occupied cove and creek head by 1637. It excludes unresolved backlands and does not partition the shares. Massachusetts Historical Commission, Manchester, Plantation period, settlement pattern.',jeffreysHistory+'#page=7',
+    [[6114,2908],[6120,2898],[6134,2893],[6143,2897],[6148,2906],[6131,2917],[6119,2918]]);
+  add(bay,'1639-06-01',null,'Cape Ann • Morrice Tomson fishing plantation','claim',
+    'Massachusetts authorized Tomson and other fishermen to receive house, stage, cattle and corn land. Endecott and fellow commissioners were to allot it. The harbor point identifies the venture. The court gave no complete bounds or acreage. Massachusetts Bay Records I, pp. 256–257, May 22 Old Style.',harborCourt+'282',[6299,2823]);
+  add(bay,'1640-05-23',null,'Jeffreys Creek • Salem church village grant','claim',
+    'The General Court granted William Walton, John Blacke, William Allen, Samuel Orchard, George Norton and company land available for a village. Prior plantations were protected. Winthrop Jr. and Bradstreet were to set bounds. The locality is Manchester Harbor. Massachusetts Bay Records I, pp. 288–289, May 13 Old Style.',harborCourt+'314',jeffreysLanding);
+  add(bay,'1640-10-17','1642-05-30','Cape Ann • three-plantation boundary commission','claim',
+    'The General Court appointed a committee to bound Ipswich, Jeffreys Creek and Cape Ann. The order contains no measured line. The first apportionment and marked tree follow separately. Massachusetts Bay Records I, p. 304, October 7 Old Style.',harborCourt+'330');
+  add(bay,'1642-05-13','1642-05-30','Cape Ann • proportional division between meetinghouses','claim',
+    'Hathorne, Holioke and Boyes assigned Ipswich six miles and Cape Ann four, proportionally three to two for shorter distances. Any excess over ten miles went to Jeffreys Creek. This agreement precedes measurement. Ancient Records of Ipswich I, May 3 Old Style.',source.deed+'#page=104');
+  add(bay,'1642-05-28',null,'Gloucester • Cape Ann east of the Annisquam','english',
+    'The General Court named Gloucester and appointed John Sadler constable. This eastern portion includes the later Rockport area. The Annisquam separates it from the contested western district. The center lay near Trynall Cove. Scattered occupation and common rights never meant that every inland parcel had been occupied or conveyed by Indigenous owners. Water shapes follow the illustrated coast. Massachusetts Bay Records II, p. 2, May 18 Old Style.',capeCourt+'12',capeShore);
+  add(bay,'1642-05-30',null,'Chebacco marsh • Ipswich and Gloucester oak return','claim',
+    'The May 19 Old Style return entered under May 20 ran northeast by north and southwest by south through a marked oak south of Chebacco marsh. The point uses the three-fifths station between the meetinghouses near Lufkins Hill. The tree itself is lost. The Manchester side remained disputed. Massachusetts Bay Records II, p. 4. Compare Ancient Records of Ipswich I, scan 104.',capeCourt+'14',chebaccoOak);
+  add(bay,'1643-04-06',null,'Ipswich and Salem • Fairfield house line','claim',
+    'The towns selected the marked tree by John Fairfield’s house as the origin of opposing west-northwest and east-southeast courses, each adjusted by half a point. A 1652 return identifies the Pleasant Pond sector. Fairfield’s tree is unresolved. Ancient Records of Ipswich I, March 27 Old Style.',source.deed+'#page=105');
+  add(bay,'1645-05-24',null,'Manchester • town named at Jeffreys Creek','english',
+    'The General Court named the existing village Manchester. The point marks the landing near the later meetinghouse. The 1640 grant and the subsequent Gloucester settlement of bounds are separate. Massachusetts Bay Records II, p. 109, May 14 Old Style.',capeCourt+'119',jeffreysLanding).timelineEvent = true;
+  add(bay,'1652-05-07',null,'Ipswich and Wenham • Pleasant Pond return','claim',
+    'Town representatives re-ran the 1643 division from the center tree near Fairfield’s former house through the corner of Pleasant Pond, then to a white oak between pond and swamp. The point identifies the pond vicinity only. Ancient Records of Ipswich I, April 27 Old Style.',source.deed+'#page=105',[6052,2859]);
+  add(bay,'1671-06-18','1672-05-25','Gloucester and Manchester • disputed west line','claim',
+    'Massachusetts assigned Lathrop, Appleton and Gardiner to hear the competing towns and return a boundary. The dispute lay west of Gloucester Harbor. No new division was made at this hearing. Massachusetts Bay Records IV part 2, p. 504, June 8 Old Style.',courtReturn(504),capePine);
+  add(bay,'1671-09-29','1672-05-25','Cape Ann • Lathrop and Gardiner field return','claim',
+    'The committee met at Gloucester and ran four miles west-southwest from its meetinghouse to a pine, thence to Gardiner’s oak and another oak by a beach creek. The western district is shown approximately pending approval. The northern part follows the earlier Chebacco calls. Massachusetts Bay Records IV part 2, pp. 520–521, September 19 Old Style.',courtReturn(520),westCape);
+  add(bay,'1672-05-25',null,'Gloucester • western farms to Chebacco and Manchester','english',
+    'The General Court approved the four-mile line and beach-creek terminus. The outline links the Chebacco marsh line to the plantation farms west of the Annisquam. It uses the Trynall Cove meetinghouse, the four-mile west-southwest pine and the creek by the Magnolia shore. Lost marked trees and the join to Ipswich are approximate. This is a settlement of bounds over pre-existing farms. Massachusetts Bay Records IV part 2, pp. 520–521, May 15 Old Style.',courtReturn(520),westCape);
+
+  const essexReturns = 'https://archives.lib.state.ma.us/server/api/core/bitstreams/6543fcb4-1ff7-4d9f-be41-1a931745d4d8/content#page=24';
+  const pleasantPond = [6052,2859];
+  add(bay,'1679-06-07',null,'Manchester • coastal district from Chubb’s Creek to the Gloucester line','english',
+    'The May 28 Old Style return describes Manchester’s western line from the east end of Pleasant Pond to Chubb’s Creek. Together with the approved 1672 Gloucester line this places the settled coastal strip around Jeffreys Creek, Norton’s Point and Kettle Cove. The inland join below Chebacco Lake is generalized. Northern woodland limits remain uncertain. Beverly’s meadow rights and Wenham’s common were expressly protected. Massachusetts Bay Records V, p. 223. See also the Manchester town survey.',courtVolumeFive+'/page/223/mode/2up',
+    [pleasantPond,[6078,2857],[6142,2845],capePine,gardinerOak,capeCreek,[6206,2903],[6164,2931],[6132,2944],[6090,2946],[6082,2915]]);
+  add(bay,'1679-06-07',null,'Wenham • Salem’s six hundred acres protected','claim',
+    'The Beverly and Wenham return preserved Salem’s earlier 600-acre grant to Wenham and Beverly’s meadows east of Longham bridge. The point identifies Pleasant Pond. The grant date and all six hundred acres are unresolved. Massachusetts Bay Records V, p. 223, May 28 Old Style.',courtVolumeFive+'/page/223/mode/2up',pleasantPond);
+  add(bay,'1680-11-01',null,'Wenham and Beverly • agreement to set off the common','claim',
+    'Wenham and Beverly agreed to lay off six hundred acres of common. This agreement is recited in the 1682 return. The text gives no separate survey of the whole. Wenham Records I, October 22 Old Style, in the Essex boundary atlas, statutes.',essexReturns);
+  add(bay,'1680-11-16',null,'Beverly and Wenham • village line return','claim',
+    'The town representatives returned the village end of their boundary, allowing correction of a small oak marked with stones if it proved off the village line. The tree is unresolved. Essex boundary atlas, statutes, November 6 Old Style.',essexReturns);
+  add(bay,'1682-04',null,'Wenham • Pleasant Pond and Longham Meadow layout','claim',
+    'A joint survey identified about 360 acres of the 600 between Richard Dodge’s farm, Pleasant Pond, Ipswich and Longham Meadow. The return measures roughly 169 poles along the Manchester line and names Thomas West’s oaks and Gravelly Ridge. The pond locates the portion only. Wenham Records I, second month 1682, in the Essex boundary atlas.',essexReturns,pleasantPond);
+  add(bay,'1684',null,'Topsfield and Ipswich • Baker’s Pond agreement','claim',
+    'The town committees described Thomas Perley’s field, marked oaks, Baker’s Pond and the former Symonds farm. The Ipswich town book entry was upheld in a later February 28 order printed under 1694, with the whole Symonds farm assigned to Topsfield despite subdivisions. The old corner trees remain unlocated. Essex boundary atlas, statutes, Ipswich–Topsfield.',essexReturns);
+  add(bay,'1700-10-20',null,'Boxford and Topsfield • Endicott farms proposal','claim',
+    'Browne, Burrill and Jewett recommended assigning Endicott’s farms north of the great river and west of Fishing Brook to Boxford, with other General Court grants joining its line. Gold’s lands on the Topsfield side were to stay there. The proposal did not itself transfer jurisdiction. Council action and confirmation followed outside the timeline. Essex boundary atlas, statutes, October 9 Old Style.',essexReturns);
 
   window.authorityRecords.push(...records);
 }

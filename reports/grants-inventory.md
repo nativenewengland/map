@@ -2,26 +2,55 @@
 
 ## December 12, 2026 • English territory and supporting records
 
-The live authority scripts grew from 1,522 to 1,989 entries during this pass. The number of dated areas in the territory renderer grew from 420 to 616 across all authorities. These counts include changes of government, returns after evacuations, reservations and related deeds. They cannot be used as counts of unique grants.
+The first pass increased the inventory from 1,522 to 1,989 entries. The follow-up added 1,048, bringing the total to 3,037. The territory renderer went from 420 to 616 to 727 dated areas across all authorities. These counts include changes of government, returns after evacuations, reservations and related deeds. They cannot be used as counts of unique grants.
 
 The table counts only records starting in 1620–1700. Fifty earlier entries remain available on the map. The four geometry columns are mutually exclusive. The two English columns count a subset of the polygons. An outline that disappears and later returns contributes two periods. In 1700 the map merges concurrent areas of the same authority, so the last column counts source areas behind the red fill.
 
 | Region | Polygons | Points | Partial boundaries | Inventory only | English periods | English at end of 1700 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Connecticut and the Sound | 96 | 107 | 0 | 22 | 66 | 43 |
-| Hudson Valley and Manhattan | 111 | 118 | 4 | 52 | 68 | 23 |
-| Long Island | 178 | 107 | 0 | 11 | 109 | 34 |
+| Connecticut and the Sound | 184 | 500 | 0 | 79 | 110 | 70 |
+| Hudson Valley and Manhattan | 137 | 153 | 9 | 53 | 80 | 29 |
+| Long Island | 190 | 125 | 0 | 12 | 113 | 38 |
 | Maine | 0 | 0 | 0 | 67 | 0 | 0 |
-| Massachusetts Bay and interior | 210 | 108 | 0 | 36 | 148 | 94 |
-| New Hampshire | 3 | 12 | 0 | 58 | 2 | 1 |
+| Massachusetts Bay and interior | 309 | 355 | 0 | 93 | 198 | 124 |
+| New Hampshire | 3 | 12 | 0 | 67 | 2 | 1 |
 | Northern edge | 0 | 0 | 0 | 5 | 0 | 0 |
 | Plymouth and Wampanoag country | 133 | 327 | 0 | 27 | 93 | 52 |
 | Rhode Island and Narragansett Bay | 82 | 48 | 0 | 17 | 47 | 22 |
-| **Total** | **813** | **827** | **4** | **295** | **533** | **269** |
+| **Total** | **1038** | **1520** | **9** | **420** | **643** | **336** |
 
 Red represents a documented phase of settlement, estate management or colonial government at the scale described in each entry. A town could regulate grazing or taxation while Indigenous families continued to own or use land there. The separate deeds and claims layer preserves earlier conveyances and partial bounds. Overlapping instruments remain accessible individually. See the [dated footprint ledger](english-territory-growth.md) for additions and contractions measured on the artwork. Its percentage uses the registered dry pixels on this sheet and cannot establish real-world area or exclusive possession.
 
-### Sources and unresolved limits
+### Follow-up review
+
+All 1,989 earlier record titles remain. Of the 1,048 additions, 216 have polygons, 701 have points, five have partial boundaries and 126 have no map position. Nine earlier points also gained outlines. These include Connetquot, Salisbury Island, Milford, Waterbury, Scucurra, Acesquantook and Rockhouse Hill, the Two Bit Purchase, Beaver Brook and Mascuppet Pond. Concord’s pasture award moved from inventory only to a district point.
+
+The English layer gained 110 dated polygon periods. The total active at the end of 1700 rose from 269 to 336. The merged footprint grew from 17.29% to 21.00% of dry land **on the drawing**. Claims that lack evidence of administration or settlement stay in the deeds and claims layer. No change in the area of a single jurisdiction implies that all the land inside was occupied.
+
+| Regional notes | Added entries | Review dates and remaining limits |
+| --- | ---: | --- |
+| [Connecticut River and interior](grants-valley.md) | 494 | Compare November 11 and 21, 1685 near Springfield and Northampton. At Oxford compare September 3 and 4, 1696 and October 11, 1699. The western shares and unresolved lot corners remain separate. |
+| [Northern towns](grants-north.md) | 188 | Check Cape Ann on May 28, 1642 and May 25, 1672. The New Hampshire notes describe records beyond the registered sheet. |
+| [Southern towns](grants-south.md) | 268 | Check the New Haven commons on April 12, 1683. Review the individual Waterbury and Derby allotments separately from the town outlines. |
+| [Hudson and Long Island](grants-west.md) | 98 | Compare June 26 and 27, 1697 for St George and Cortlandt. Unresolved inland and west-bank lines remain open. |
+
+The regional files group research by source series. The table above them counts entries by the map’s geographic regions. A series can cover multiple regions.
+
+### Follow-up checks
+
+The local browser matched 1,957 claim, deed and explicitly flagged timeline entries to their recorded source URLs. This includes the Manchester naming order of May 24, 1645. It ran 727 areas across 851 dates in both directions, including tests of the merged fill at Nashoba Fort, both Nashoba localities and the two reservation sites near Woodstock. The audit found no duplicate title and start-date pairs, invalid dates, reversed periods, missing source URLs or proper crossings in polygon rings. These checks cannot rule out duplicate instruments under different names. The dry-land check found no new empty territory polygons. The older Nickerson house at Ryder’s Cove is still too small to register on this mask.
+
+### Source access and alternate copies
+
+The map links to specific pages where possible. A sample of external links returned timeouts, rate limits or access restrictions. In those cases use the printed page cited in the record, since scanned page numbers can differ across copies. The following alternate volume pages opened during review.
+
+- Hudson Valley — [New Windsor](https://archive.org/details/historyoftownofn00rutte), [Kingston](https://archive.org/details/cu31924028824402), [Westchester and Bedford](https://archive.org/details/historyofseveral00bolt).
+- Connecticut — [Woodbury](https://archive.org/details/apg3269.0001.001.umich.edu), [Waterbury](https://archive.org/details/towncityofwaterb05ande), [Derby](https://archive.org/details/historyofoldtown00orcua), [Oxford](https://archive.org/details/historyoftownofo00litc).
+- Massachusetts — [Hadley](https://archive.org/details/historyofhadleyi00judd), [Cambridge](https://archive.org/details/cu31924028819568), [Essex Institute volume 36](https://archive.org/details/essexinstitutehiv36esse), [Amesbury](https://archive.org/details/historyofamesbur00merr_0), [Dracut](https://archive.org/details/historyofdracutm00cobu).
+
+The two Long Island PDFs at Seeking My Roots timed out on repeat checks. For Sagtikos compare [Wilcox and Wilcox](https://www.westisliphistoricalsociety.org/resources/wilcox-pt1.pdf#page=49). The [Bailey catalogue entry](https://openlibrary.org/works/OL5501176W/The_Nicoll_family_and_Islip_grange) identifies the Islip volume. These references do not independently verify every page in the two scans. The browser test verifies the map’s links and their destinations in the data. It does not guarantee permanent access to remote collections.
+
+### Earlier sources and unresolved limits
 
 - **Boston and the Charles, 1634–1695.** Checked Massachusetts Bay Records I, pp. 144, 159–162, 166–167, 179–180, 230–231, 290–291 and 341–342, the orders collected in [Commonwealth v. Roxbury](https://law.justia.com/cases/massachusetts/supreme-court/volumes/75/75mass451.html), and the [state Boston survey](https://www.sec.state.ma.us/divisions/mhc/preservation/survey/town-reports/archives/bos.pdf). The Roxbury meadow exception, lost boundary trees and later division cannot be resolved individually. [Jones, Maps 1–2 commentary](https://brooklinehistoricalsociety.org/history/publications/1923/number5.html) supplied the Muddy River holdings. The linked first plate was inaccessible. Points dated by 1641 use the end of that allotment series where the separate vote remains unknown. The different Hibbins acreage figures need the original allotments and probate papers.
 - **Cambridge and Dedham.** [Jackson, pp. 8–16, 49–50, 60–64](https://archive.org/details/cu31924025963376/page/50/mode/2up) distinguishes a rejected offer, the 1677 boundary award and the 1679 election. [Historic Newton](https://www.newtonma.gov/home/showpublisheddocument/121247/638568036650370000) dates township independence to 1688. Consulted the [Dedham minutes](https://web.cortland.edu/wheeler/Genealogy/Appendices/appendix%2000%20V%202.pdf), especially the meetings of January 1649/50, 1656/57 and 1658/59, [Nahaton deed](https://www.dedhammuseum.org/lesson-plan/deed-1680-indigenous-peoples/), [Jauss reconstruction](https://upload.wikimedia.org/wikipedia/commons/9/98/A_New_England_Town_The_First_Hundred_Years_%28IA_in.ernet.dli.2015.213614%29.pdf#page=10) and [Tilden, pp. 34–46](https://archive.org/details/historyoftownofm00tild/page/34/mode/2up). Omitted the uncertain Natick side and avoided extending the central district across the later Wrentham grant.
@@ -30,7 +59,7 @@ Red represents a documented phase of settlement, estate management or colonial g
 - **Providence.** Compared the mill, Weybosset and Neck records, Pawtuxet compromise and the 1697–98 jurisdiction orders in the Harris papers and Rhode Island records III, p. 323. The disputed seven-mile line remains approximate. No completed outer survey is assumed by 1700.
 - The [northern](grants-north.md), [southern](grants-south.md) and [western](grants-west.md) reports document the parallel regional checks, including Billerica, Dunstable, the western Sound, Narragansett Bay, Long Island and the Hudson manors. The unregistered northern tracts, northwest Connecticut and incomplete Hudson lines still need survey work. This was a targeted extension of the inventory.
 
-### Local checks
+### Earlier local checks
 
 The browser tests verify that mapped records link to their recorded sources. External availability varies. Direct automated requests timed out on the Internet Archive viewers for Jackson p. 50, Massachusetts Bay Records I p. 342 and Tilden p. 34. Alternate copies consulted include [Jackson’s history](https://upload.wikimedia.org/wikipedia/commons/f/fa/A_history_of_the_early_settlement_of_Newton%2C_county_of_Middlesex%2C_Massachusetts_-_from_1639_to_1800_%28IA_cu31924025963376%29.pdf#page=56), [the collected court orders](https://law.justia.com/cases/massachusetts/supreme-court/volumes/75/75mass451.html) and [Tilden’s history](https://upload.wikimedia.org/wikipedia/commons/5/54/History_of_the_town_of_Medfield%2C_Massachusetts%2C_1650-1886_-_with_genealogies_of_the_families_that_held_real_estate_or_made_any_considerable_stay_in_the_town_during_the_first_%28IA_historyoftownofm00tild%29.pdf#page=57). Brookline Historical Society and Dedham Museum returned 503 and 403 to direct requests, respectively. Their indexed texts were readable. The [Dedham record editor’s account](https://ldsgenealogy.com/MA/The-early-records-of-the-town-of-Dedham-Massachusetts-1659-1673-Volume-4.htm) also gives the 1680 bounds.
 
